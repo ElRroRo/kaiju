@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Entities</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: 236px minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.12fr) minmax(0, 1fr); }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+#p-list { grid-row: 1 / 3; } #p-trade { grid-column: 2; grid-row: 1; } #p-series { grid-column: 2; grid-row: 2; } #p-sum { grid-column: 3; grid-row: 1; } #p-one { grid-column: 3; grid-row: 2; }
+.ents .er { display: grid; grid-template-columns: 1fr 54px 40px; gap: 8px; align-items: center; height: 26px; padding: 0 10px; font-size: 12.5px; cursor: pointer; }
+.ents .er:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.ents .er.on { background: color-mix(in oklab, var(--att) 10%, transparent); box-shadow: inset 2px 0 0 var(--att); color: var(--ink); }
+.ents .er.off { color: var(--mute); cursor: default; }
+.ents .er .b { height: 5px; background: var(--panel-2); border-radius: 1px; overflow: hidden; } .ents .er .b i { display: block; height: 100%; background: var(--ink-2); opacity: .5; }
+.ents .er .n { text-align: right; color: var(--mute); font-size: 11.5px; }
+.ents h3 { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 10px 10px 4px; }
+#trade svg { width: 100%; height: 100%; display: block; }
+#trade .spoke { cursor: pointer; } #trade .spoke:hover line { stroke-opacity: 1; } #trade .spoke.can text { text-decoration: underline; text-decoration-color: var(--frame-2); }
+.sum { padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+.sum h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.sum .said { max-width: 72ch; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; }
+.chan { display: grid; gap: 2px; }
+.chan .c { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 12px; padding: 5px 0; border-bottom: 1px solid color-mix(in oklab, var(--frame) 60%, transparent); cursor: pointer; }
+.chan .c:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.chan .k { color: var(--mute); }
+.chan .lb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag { font-size: 11px; color: var(--mute); }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-list"><div class="ph"><h2>Entities</h2><span class="sub">by series attached</span></div><div class="pb ents" id="list"></div></section>
+  <section class="panel" id="p-trade"><div class="ph"><h2>Who it buys from and sells to</h2><span class="sub" id="trade-sub"></span><span class="sp"></span><button class="act" data-max="p-trade">Expand</button></div><div class="pb" id="trade"></div></section>
+  <section class="panel" id="p-series"><div class="ph"><h2>Series about it</h2><span class="sub" id="ser-sub"></span><span class="sp"></span><div class="seg" id="srcseg"></div><button class="act" data-max="p-series">Expand</button></div><div class="pb" id="series"></div></section>
+  <section class="panel" id="p-sum"><div class="ph"><h2>What Kaiju holds</h2></div><div class="pb" id="sum"></div></section>
+  <section class="panel" id="p-one"><div class="ph"><h2 id="one-h">The series</h2></div><div class="pb" id="one"></div></section>
+</main>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot(["dense"], async () => {
+if (!KJ.dense || !KJ.dense.length) {
+  emptyScreen("Entities", "No entities yet", "No series in this store is attached to an economy or a sector yet. It is built by the weekly refit, which runs on Sundays and once at the end of the first download. If the first download has just finished, it may still be building: reload in a few minutes. Its log is <code>logs/first-download.log</code> in the store folder.");
+  return;
+}
+const S = { ent: LQ.get("e") || "USA", src: "all", sid: null };
+// The live dossier (/api/entity) carries the same facts as the design's saved copy under its own names.
+const NODE = Object.fromEntries(KJ.dense.map((d) => [d.code, d.node_id]));
+async function ensureEnt(code) {
+  if (KJ.entities[code]) return KJ.entities[code];
+  const d = await J(withAsof("/api/entity/" + encodeURIComponent(NODE[code] || "country:" + code)));
+  const ch = (d.channels && d.channels.channels) || {};
+  const e = { ...d, supplies: { upstream: (ch.supplies_to || {}).upstream || [], downstream: (ch.supplies_to || {}).downstream || [] },
+    measured: Object.fromEntries(["transmits_to", "responds_to", "exposed_to"].map((k) => [k, [...((ch[k] || {}).downstream || []).map((x) => ({ ...x, dir: "out" })), ...((ch[k] || {}).upstream || []).map((x) => ({ ...x, dir: "in" }))]])),
+    flagged: Object.fromEntries((d.contested || []).map((x) => [x.series_id, x.credibility || {}])),
+    overdue: (d.calendar && d.calendar.overdue) || [],
+    n_overdue: (d.calendar && (d.calendar.total_overdue ?? (d.calendar.overdue || []).length)) || 0,
+    notes: (d.prior_notes || []).map((n) => (n.path || "").split("/").pop().replace(/\.md$/, "").replace(/_/g, " ")) };
+  KJ.entities[code] = e;
+  await sparks(e.series.map((x) => x.series_id), KJ.spark);
+  return e;
+}
+const entName = (c) => { const d = (KJ.dense || []).find((x) => x.code === c || x.node_id === "country:" + c); return (d && (d.label || d.name)) || c; };
+async function go(code) {
+  try { await waitWhile("Opening " + esc(entName(code)), "Its series, its trade partners, the channels into and out of it, and what is overdue.", 6, ensureEnt(code)); }
+  catch (err) { Hold.fail("Kaiju could not open " + esc(code), esc(err.message) + ". Pick another economy, or reload."); setTimeout(() => Hold.hide(), 5000); return false; }
+  S.ent = code; S.src = "all"; S.sid = null; all(); history.replaceState(null, "", "?e=" + encodeURIComponent(code) + (ASOF ? "&as_of=" + ASOF : "")); return true;
+}
+try { await waitWhile("Opening " + esc(entName(S.ent)), "Its series, its trade partners, the channels into and out of it, and what is overdue.", 6, ensureEnt(S.ent)); }
+catch (err) { const alt = S.ent === "USA" ? "DEU" : "USA"; S.ent = alt; await waitWhile("Opening " + esc(entName(alt)), "", 6, ensureEnt(alt)); }
+const E = () => KJ.entities[S.ent];
+$("#foot").outerHTML = footbar("Entities");
+const SRC_COL = ["var(--f-series)", "var(--f-revision)", "var(--f-consensus)", "var(--f-contradiction)", "var(--f-convergence)"];
+
+function renderTop() {
+  const e = E();
+  const t = $("header.top"); const html = topbar("Entities", "Entities", `<b>${esc(e.label)}</b>: ${fmtInt(e.n_series)} series attached; ${esc(e.convergence.said)}`);
+  if (t) t.outerHTML = html; else $("#top").outerHTML = html;
+}
+function renderList() {
+  const max = KJ.dense[0]?.series || 1, byType = {};
+  KJ.dense.forEach((d) => (byType[d.node_type] = byType[d.node_type] || []).push(d));
+  $("#list").innerHTML = Object.entries(byType).map(([ty, rows]) => `<h3>${ty === "country" ? "Economies" : ty === "indicator" ? "Indicator families" : ty === "commodity" ? "Commodities" : ty === "country" ? "Economies" : ty[0].toUpperCase() + ty.slice(1) + "s"}</h3>` + rows.map((d) => {
+    const has = true;
+    return `<div class="er${S.ent === d.code ? " on" : ""}" data-ent="${esc(d.code)}"><span>${esc(d.label)}</span><span class="b"><i style="width:${(100 * Math.sqrt(d.series / max)).toFixed(0)}%"></i></span><span class="n">${fmtInt(d.series)}</span></div>`;
+  }).join("")).join("");
+}
+
+// The house radial: suppliers on the left half, customers on the right half.
+// Spoke width and dot area follow the input-output share; the label says it.
+function renderTrade() {
+  const e = E(), el = $("#trade"), r = el.getBoundingClientRect(), W = Math.max(420, r.width), H = Math.max(300, r.height);
+  const cx = W / 2, cy = H / 2, R = Math.min(W * 0.5 - 150, H * 0.5 - 26), r0 = 40;
+  const up = e.supplies.upstream, down = e.supplies.downstream, max = Math.max(...up.concat(down).map((x) => x.value || 0), 0.001);
+  const basis = (up[0] || down[0] || {}).basis || "";
+  $("#trade-sub").textContent = basis ? basis.replace(/share of .*$/, "shares of intermediate input bills") : "";
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--frame)"/><circle cx="${cx}" cy="${cy}" r="${R * 0.55}" fill="none" stroke="var(--frame)" stroke-opacity=".6"/>`;
+  s += `<text x="14" y="${H - 12}" fill="var(--f-revision)" font-size="11.5">\u25cf supplies ${esc(e.label)}</text><text x="${W - 14}" y="${H - 12}" text-anchor="end" fill="var(--f-series)" font-size="11.5">buys from ${esc(e.label)} \u25cf</text>`;
+  const side = (list, dir) => list.forEach((x, i) => {
+    const n = list.length, a = (dir < 0 ? Math.PI : 0) + (dir < 0 ? -1 : 1) * (-Math.PI * 0.42 + (n === 1 ? 0.5 : i / (n - 1)) * Math.PI * 0.84);
+    const k = Math.sqrt((x.value || 0) / max), rr = r0 + 14 + (R - r0 - 14) * (0.35 + 0.65 * k);
+    const px = cx + rr * Math.cos(a), py = cy + rr * Math.sin(a), lx = cx + (rr + 10) * Math.cos(a), ly = cy + (rr + 10) * Math.sin(a);
+    const can = !!x.code && x.code !== e.code, col = dir < 0 ? "var(--f-revision)" : "var(--f-series)";
+    s += `<g class="spoke${can ? " can" : ""}" data-ent="${can ? x.code : ""}" data-tip="${esc(x.label + ": " + x.about + (x.basis ? " (" + x.basis + ")" : ""))}"><line x1="${cx + r0 * Math.cos(a)}" y1="${cy + r0 * Math.sin(a)}" x2="${px}" y2="${py}" stroke="${col}" stroke-opacity=".6" stroke-width="${(0.8 + 5 * k).toFixed(1)}"/><circle cx="${px}" cy="${py}" r="${(3 + 6 * k).toFixed(1)}" fill="${col}"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.cos(a) < 0 ? "end" : "start"}" fill="var(--ink-2)" font-size="12">${esc(x.label)} <tspan fill="var(--mute)">${(100 * x.value).toFixed(1)}%</tspan></text></g>`;
+  });
+  side(up, -1); side(down, 1);
+  s += `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="var(--panel-2)" stroke="var(--ink-2)"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="600">${esc(e.code)}</text>`;
+  if (!up.length && !down.length) s += `<text x="${cx}" y="${cy + R * 0.7}" text-anchor="middle" fill="var(--mute)">No input-output links are held for ${esc(e.label)}</text>`;
+  el.innerHTML = s + `</svg>`;
+}
+function renderSeries() {
+  const e = E(), srcs = [...new Set(e.series.map((x) => x.source))];
+  const col = Object.fromEntries(srcs.map((s, i) => [s, SRC_COL[i % SRC_COL.length]]));
+  $("#srcseg").innerHTML = ["all", ...srcs].map((s) => `<button data-src="${s}" aria-pressed="${S.src === s}">${s === "all" ? "All" : esc(s)}</button>`).join("");
+  const list = e.series.filter((x) => S.src === "all" || x.source === S.src);
+  $("#ser-sub").textContent = list.length + " of " + e.series.length;
+  $("#series").innerHTML = `<table><thead><tr><th></th><th>Series</th><th>Role</th><th>Unit</th><th>Source</th></tr></thead><tbody>${list.map((x) => `<tr class="pick${S.sid === x.series_id ? " on" : ""}" data-sid="${x.series_id}"><td style="width:70px">${spark(KJ.spark[String(x.series_id)], 64, 18, col[x.source])}</td><td class="t" title="${esc(x.title + (e.flagged[x.series_id] ? " | credibility: " + String(e.flagged[x.series_id].state || "").replace(/_/g, " ") + (e.flagged[x.series_id].note ? ", " + e.flagged[x.series_id].note : "") : ""))}">${e.flagged[x.series_id] ? `<span style="color:var(--warn)" title="credibility flagged">⚑ </span>` : ""}${esc(x.title)}</td><td class="muted">${esc((x.role || "").replace(/_/g, " "))}</td><td class="muted">${esc((x.unit || "").slice(0, 14))}</td><td><code>${esc(x.source)}</code></td></tr>`).join("")}</tbody></table>`;
+}
+function renderSum() {
+  const e = E(), m = e.measured, kinds = { transmits_to: ["transmits to", "follows"], responds_to: ["responds to", "responds to"], exposed_to: ["moves with", "moves with"] };
+  const ch = Object.entries(m).flatMap(([k, v]) => [...v.filter((x) => x.dir === "out").slice(0, 3), ...v.filter((x) => x.dir === "in").slice(0, 2)].map((x) => ({ ...x, k }))).slice(0, 12);
+  $("#sum").innerHTML = `<div class="sum"><h3>${esc(e.label)} <span class="tag">${esc(e.node_id)}</span></h3>
+    <div class="said">${fmtInt(e.n_series)} series attached. ${esc(String(e.convergence.said || "").replace(/^./, (c) => c.toUpperCase()))}${e.convergence.tested ? " (one of " + e.convergence.tested + " entities tested)." : "."} ${e.n_overdue ? fmtInt(e.n_overdue) + (e.n_overdue === 1 ? " of its series is past due." : " of its series are past due.") : "None of its series is past due."}</div>
+    <div class="chan"><div class="tag">Measured channels (responses estimated on its series; never an input-output share)</div>${ch.length ? ch.map((x) => `<div class="c" data-tip="${esc(x.sentence || x.about || "")}"><span class="k">${(kinds[x.k] || [x.k, x.k])[x.dir === "in" ? 1 : 0]}</span><span class="lb">${esc(x.label || x.code)}${x.k === "exposed_to" && x.measures ? ` <span class="muted">${esc(String(x.measures).replace(/^.* - /, ""))}</span>` : ""}${x.survived_fdr === false ? ` <span class="tag">not significant</span>` : ""}${x.peak != null ? ` <span class="tag">peak ${esc(String(x.peak))}</span>` : ""}</span></div>`).join("") : `<div class="said">No measured channel is held for this entity.</div>`}</div>
+    ${e.notes.length ? `<div class="tag">In your vault: ${e.notes.map(esc).join("; ")}</div>` : ""}</div>`;
+}
+function renderOne() {
+  const e = E(), x = e.series.find((y) => y.series_id === S.sid);
+  if (!x) { $("#one-h").textContent = "Past due here"; $("#one").innerHTML = e.overdue.length ? `<table><thead><tr><th>Series</th><th class="num">Last print</th><th class="num">Days late</th></tr></thead><tbody>${e.overdue.slice(0, 14).map((o) => `<tr class="pick" data-sid="${o.series_id}"><td class="t" title="${esc(o.title)}">${esc(o.title)}</td><td class="num">${esc(o.last_ref_date)}</td><td class="num">${fmtInt(o.days_late)}</td></tr>`).join("")}</tbody></table>${e.n_overdue > Math.min(14, e.overdue.length) ? `<p class="note" style="padding:6px 12px">${Math.min(14, e.overdue.length)} of ${fmtInt(e.n_overdue)} shown, latest first; <a href="/upkeep">Upkeep</a> lists them all.</p>` : ""}` : `<div class="empty">Nothing here is past due.</div>`; return; }
+  $("#one-h").textContent = "The series";
+  $("#one").innerHTML = `<div class="case"><h3>${esc(x.title)}</h3><div>${spark(KJ.spark[String(x.series_id)], 420, 90, "var(--f-series)").replace('width="420"', 'width="100%" preserveAspectRatio="none"')}</div>
+    <dl><dt>Unit</dt><dd>${esc(x.unit || "")}</dd><dt>How often</dt><dd>${esc(({D: "daily", W: "weekly", M: "monthly", Q: "quarterly", A: "annual"})[x.freq] || x.freq || "")}</dd><dt>Attached as</dt><dd>${esc((x.role || "").replace(/_/g, " "))}</dd><dt>Source</dt><dd><code>${esc(x.source + "/" + x.code)}</code></dd></dl>
+    <div class="tag"><a href="/series?id=${x.series_id}" style="color:var(--ink-2)">Open the case file</a>, <a href="/explore?add=${x.series_id}" style="color:var(--ink-2)">open it in Explore</a>, or <a href="#" data-back="1" style="color:var(--ink-2)">go back to what is past due</a></div></div>`;
+}
+function all() { renderTop(); renderList(); renderTrade(); renderSeries(); renderSum(); renderOne(); }
+document.addEventListener("click", (ev) => {
+  const back = ev.target.closest("[data-back]"); if (back) { ev.preventDefault(); S.sid = null; renderSeries(); renderOne(); return; }
+  const en = ev.target.closest("[data-ent]"); if (en && en.dataset.ent) { go(en.dataset.ent); return; }
+  const r = ev.target.closest("tr.pick"); if (r) { const id = +r.dataset.sid; if (E().series.some((y) => y.series_id === id)) { S.sid = id; renderSeries(); renderOne(); } return; }
+  const sb = ev.target.closest("[data-src]"); if (sb) { S.src = sb.dataset.src; renderSeries(); }
+});
+document.addEventListener("mousemove", (ev) => { const g = ev.target.closest("[data-tip]"); tip(g ? esc(g.dataset.tip) : null, ev); });
+// Expand, as on Today: one panel takes the whole wall; Back restores it.
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-max]"); if (!m) return;
+  const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full");
+  document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full"));
+  document.querySelectorAll("[data-max]").forEach((b) => (b.textContent = "Expand"));
+  w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand";
+  dispatchEvent(new Event("resize"));
+});
+addEventListener("resize", renderTrade);
+all();
+});
+</script></body></html>

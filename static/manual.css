@@ -1,0 +1,21 @@
+/* The manual (8 December 2026): long reading, so a measure near 80 characters, a contents column, the v1 palette. */
+body.manual { overflow: auto; height: auto; }
+.manual header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.manual #mq { margin-left: 12px; width: 240px; height: 28px; padding: 0 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--frame-2); border-radius: 4px; font: inherit; font-size: 12.5px; }
+.mwrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 20px 24px 80px; max-width: 1280px; margin: 0 auto; }
+.mtoc { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 84px); overflow: auto; font-size: 12.5px; }
+.mtoc ol { list-style: none; margin: 0; padding: 0; } .mtoc li { margin: 0; }
+.mtoc li.l1 { margin-top: 12px; font-weight: 600; } .mtoc li.l2 { padding-left: 12px; }
+.mtoc a { display: block; padding: 2px 0; color: var(--ink-2); text-decoration: none; } .mtoc a:hover { color: var(--ink); }
+.mbody { max-width: 82ch; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.mbody section + section { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--frame); }
+.mbody h1 { font-size: 24px; color: var(--ink); margin: 0 0 12px; } .mbody h2 { font-size: 18px; color: var(--ink); margin: 32px 0 8px; }
+.mbody h3 { font-size: 15px; color: var(--ink); margin: 22px 0 6px; }
+.mbody a.hl { color: inherit; text-decoration: none; } .mbody a.hl:hover { text-decoration: underline; text-decoration-color: var(--att); }
+.mbody p, .mbody li { max-width: 80ch; } .mbody strong { color: var(--ink); }
+.mbody code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); padding: 1px 4px; border-radius: 3px; }
+.mbody table { width: auto; max-width: 100%; margin: 10px 0 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mbody th { position: static; background: var(--panel); } .mbody td { height: auto; padding: 5px 8px; white-space: normal; vertical-align: top; }
+.mbody blockquote { margin: 12px 0; padding: 8px 14px; border-left: 2px solid var(--frame-2); background: var(--panel); color: var(--ink-2); }
+.mbody [hidden] { display: none; }
+.manual .mqn { margin-left: auto; color: var(--ink-3, var(--ink-2)); font-size: 12px; font-variant-numeric: tabular-nums; }

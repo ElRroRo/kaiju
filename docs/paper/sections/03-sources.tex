@@ -1,0 +1,51 @@
+\section{Sources}\label{sec:sources}
+
+On 10 December 2026 the catalogue held 22,762 live series from 65 numeric sources (Table~\ref{tab:sources}): 6,931
+monthly, 6,020 daily, 4,423 annual, 3,112 weekly and 2,276 quarterly. 16,624 of them are registered as revising.
+The largest sources are FRED and ALFRED (4,859 series), the IMF (4,096), ICE Clear Credit's CDS settlement prices
+(2,495), Finviz (2,063), the EU agri-food portal (1,645), the World Bank (1,579) and UNCTAD (1,516). The public
+documents of Section~\ref{sec:text} come from a separate set of text sources.
+
+\paragraph{Each source carries four labels.} The registry (\texttt{kaiju/registry.py}) records, for each source:
+\begin{itemize}[nosep]
+\item \textbf{provenance}: the publisher's role, from an official statistical office to a vendor. It is shown
+beside every number and weights nothing.
+\item \textbf{access}: how the data is reached (a clean API, an API with a key, bulk files only, a browser, or
+blocked). It decides how the source is fetched and weights nothing.
+\item \textbf{epistemic grade}: how far the numbers can be trusted as measurements (\emph{strong}, \emph{adequate},
+\emph{consume only}, \emph{contested}, \emph{unvalidated}). This is the only label that affects a statistic: it sets
+the source's weight in the anomaly scan (Section~\ref{sec:scan}).
+\item \textbf{licence}: what the publisher's terms say, as read when the source was added (\emph{open}, \emph{attribution},
+\emph{internal only}, \emph{CC BY or public domain}, \emph{unstated}, or \emph{tos\_violation}, meaning the terms forbid automated access or keeping a
+copy).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{screens/setup.jpg}
+\caption{The Setup screen (opened from the start script on a first run, or at \texttt{/setup}). Each source is listed with its series count, where it comes from, and whether it needs a key. A tier-C source quotes its terms beside its switch. The column on the right counts the series a full install downloads.}\label{fig:setup}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{screens/explore.jpg}
+\caption{Explore: the whole catalogue. The left column narrows it by source, the middle lists the series with their frequency and last print, and dragging a row onto the right draws series side by side, rebased to 100 at their first shared date.}\label{fig:explore}
+\end{figure}
+
+\paragraph{What a new install fetches.} A separate inventory of each source's terms
+(\texttt{kaiju/\allowbreak source\_terms.py}) sorts them into four tiers:
+\begin{itemize}[nosep]
+\item \textbf{Tier A (47 entries):} open, free and storable. On by default.
+\item \textbf{Tier B (25 entries):} personal, research or non-commercial terms. On by default. The setup screen names
+each licence and says that it may not allow commercial use.
+\item \textbf{Tier C (14 entries):} the terms restrict automated access, keeping a copy, or putting the data into another
+database; the inventory quotes each. FRED, Yahoo, Finviz, Cboe, Polymarket and Kalshi are among them. (The registry's
+licence label for FRED reads \emph{open}; the inventory, which quotes FRED's terms, is what decides its tier.) These are \emph{off} in a new install. Setup quotes their terms and lets the
+user switch them on.
+\item \textbf{Tier D:} paid or blocked sources. They are only listed in the inventory, so nobody researches them again.
+\end{itemize}
+Kaiju's own licence covers its code, not the data it fetches. Selling analysis built on a source is subject to that
+source's terms.
+
+
+\input{sections/03-sources-table}

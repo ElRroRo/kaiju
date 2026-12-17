@@ -1,0 +1,101 @@
+<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:cb="http://www.cbwiki.net/wiki/index.php/Specification_1.2/" xmlns:georss="http://www.georss.org/georss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3.org/1999/02/22-rdf-syntax-ns# rdf.xsd">
+<channel rdf:about="https://www.bankofcanada.ca/content_type/press-releases/feed/?paged=30">
+    <title>Press Releases - Bank of Canada</title>
+    <link>https://www.bankofcanada.ca/rss-feeds/</link>
+    <description>Bank of Canada RSS Feeds</description>
+    <items>
+        <rdf:Seq>
+                        <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/12/bank-canada-introduces-governors-challenge/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/12/fad-press-release-2015-12-02/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/11/bank-canada-focuses-strategic-plan-innovation/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/10/deputy-governor-agathe-cote-to-retire/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/10/fad-press-release-2015-10-21/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/10/bank-canada-focusing-research-integrating-monetary/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/10/bank-canada-working-integrate-financial-stability-10102015/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/09/bank-canada-calls-nominations-2016-fellowship-governors-awards/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/09/canada-able-handle-swings-resource-prices/"/>
+                            <rdf:li rdf:resource="https://www.bankofcanada.ca/2015/09/bank-canada-unveils-issues-commemorative-20-bank-note/"/>
+                    </rdf:Seq>
+    </items>
+    <dc:language>en</dc:language>
+    <dc:date>2026-11-04T12:50:11+00:00</dc:date>
+</channel>
+<item rdf:about="https://www.bankofcanada.ca/2015/12/bank-canada-introduces-governors-challenge/">
+    <title>Bank of Canada introduces The Governor’s Challenge, a new student competition</title>
+    <link>https://www.bankofcanada.ca/2015/12/bank-canada-introduces-governors-challenge/</link>
+    <description>The Bank of Canada today announced a new student competition—The Governor’s Challenge—where teams simulate the role of monetary policy advisor to the Bank's Governing Council. Over 100 undergraduates from 22 universities across Canada are taking part in 2015–16, the competition’s inaugural year.</description>
+    <dc:date>2015-12-04T10:00:06+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Bank of Canada introduces The Governor’s Challenge, a new student competition</cb:simpleTitle>
+            <cb:occurrenceDate>2015-12-04</cb:occurrenceDate>
+        </cb:news>
+</item>
+<item rdf:about="https://www.bankofcanada.ca/2015/12/fad-press-release-2015-12-02/">
+    <title>Bank of Canada maintains overnight rate target at 1/2 per cent</title>
+    <link>https://www.bankofcanada.ca/2015/12/fad-press-release-2015-12-02/</link>
+    <description>The Bank of Canada today announced that it is maintaining its target for the overnight rate at 1/2 per cent. The Bank Rate is correspondingly 3/4 per cent and the deposit rate is 1/4 per cent.</description>
+    <dc:date>2015-12-02T10:00:13+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Bank of Canada maintains overnight rate target at 1/2 per cent</cb:simpleTitle>
+            <cb:occurrenceDate>2015-12-02</cb:occurrenceDate>
+        </cb:news>
+</item>
+<item rdf:about="https://www.bankofcanada.ca/2015/11/bank-canada-focuses-strategic-plan-innovation/">
+    <title>Bank of Canada Focuses Strategic Plan on Innovation, Says Senior Deputy Governor Wilkins</title>
+    <link>https://www.bankofcanada.ca/2015/11/bank-canada-focuses-strategic-plan-innovation/</link>
+    <description>The Bank of Canada is putting innovative thinking at the heart of its corporate strategy through an ambitious research agenda and initiatives to engage people outside the Bank, Senior Deputy Governor Carolyn Wilkins said today. “Confident as we are in how we do things now, the Bank keeps its eyes on the future,” she said [&amp;hellip;]</description>
+    <dc:date>2015-11-13T07:50:42+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Bank of Canada Focuses Strategic Plan on Innovation, Says Senior Deputy Governor Wilkins</cb:simpleTitle>
+            <cb:occurrenceDate>2015-11-13</cb:occurrenceDate>
+        </cb:news>
+</item>
+<item rdf:about="https://www.bankofcanada.ca/2015/10/deputy-governor-agathe-cote-to-retire/">
+    <title>Deputy Governor Agathe Côté to retire from the Bank of Canada</title>
+    <link>https://www.bankofcanada.ca/2015/10/deputy-governor-agathe-cote-to-retire/</link>
+    <description>The Bank of Canada announced today that Deputy Governor Agathe Côté will retire at the end of January 2016.</description>
+    <dc:date>2015-10-26T09:45:29+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Deputy Governor Agathe Côté to retire from the Bank of Canada</cb:simpleTitle>
+            <cb:occurrenceDate>2015-10-26</cb:occurrenceDate>
+        </cb:news>
+</item>
+<item rdf:about="https://www.bankofcanada.ca/2015/10/fad-press-release-2015-10-21/">
+    <title>Bank of Canada maintains overnight rate target at 1/2 per cent</title>
+    <link>https://www.bankofcanada.ca/2015/10/fad-press-release-2015-10-21/</link>
+    <description>The Bank of Canada today announced that it is maintaining its target for the overnight rate at 1/2 per cent. The Bank Rate is correspondingly 3/4 per cent and the deposit rate is 1/4 per cent.</description>
+    <dc:date>2015-10-21T10:01:42+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Bank of Canada maintains overnight rate target at 1/2 per cent</cb:simpleTitle>
+            <cb:occurrenceDate>2015-10-21</cb:occurrenceDate>
+        </cb:news>
+</item>
+<item rdf:about="https://www.bankofcanada.ca/2015/10/bank-canada-focusing-research-integrating-monetary/">
+    <title>Bank of Canada Focusing Research on Integrating Monetary Policy and Financial Stability, says Governor Poloz</title>
+    <link>https://www.bankofcanada.ca/2015/10/bank-canada-focusing-research-integrating-monetary/</link>
+    <description>The Bank of Canada is exploring the links between financial stability considerations and traditional central bank approaches to inflation targeting as part of its risk-management approach to achieving its monetary policy goals, Governor Stephen S. Poloz said today. As the Bank of Canada works toward renewing its inflation-targeting agreement with the federal government next year, [&amp;hellip;]</description>
+    <dc:date>2015-10-12T13:05:29+00:00</dc:date>
+    <dc:language>en</dc:language>
+
+        <cb:news rdf:parseType="Resource">
+            <rdf:type rdf:resource="http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#Announcement"/>
+            <cb:simpleTitle>Bank of Canada Focusing Research on Integrating Monetary Policy and Financial Stability, says Governor Poloz</cb:simpleTitle>
+            <cb:occurrenceDate>2015-10-12</cb:occurrenceDate>
+        </cb:news>
+</item>
+</rdf:RDF>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju series</title>
+<!-- The series case file, in the accepted v1 wall (rounds 1-4): it replaces the old cockpit's hidden case view
+     (8 December 2026). Same blocks as before: the history, past periods shaped like now and what is different this
+     time, where a shock travels, the vault notes, the provenance. -->
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.05fr) minmax(0, 1fr); }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+#hist { padding: 4px 6px 0; } #hist svg { display: block; width: 100%; }
+.facts { padding: 6px 12px 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 16px; font-size: 12px; }
+.facts div { min-width: 0; } .facts dt { color: var(--mute); font-size: 11px; } .facts dd { margin: 0; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.links { padding: 0 12px 10px; font-size: 12px; color: var(--mute); } .links a { color: var(--ink-2); margin-right: 12px; }
+.say { padding: 10px 12px; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; max-width: 76ch; }
+h4 { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 10px 12px 4px; }
+td.t { max-width: 0; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+td a { color: var(--ink); text-decoration: none; } td a:hover { text-decoration: underline; text-decoration-color: var(--att); }
+.notes a { display: block; padding: 4px 12px; font-size: 12px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in oklab, var(--frame) 60%, transparent); }
+.notes small { color: var(--mute); margin-left: 6px; }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-hist"><div class="ph"><h2>The series</h2><span class="sub" id="hist-sub"></span><span class="sp"></span><button class="act" data-max="p-hist">Expand</button></div><div class="pb"><div id="hist"></div><dl class="facts" id="facts"></dl><div class="links" id="links"></div></div></section>
+  <section class="panel" id="p-an"><div class="ph"><h2>When it last looked like this</h2><span class="sub" id="an-sub"></span><span class="sp"></span><button class="act" data-max="p-an">Expand</button></div><div class="pb" id="an"></div></section>
+  <section class="panel" id="p-tx"><div class="ph"><h2>Where a move here travels</h2><span class="sub" id="tx-sub"></span><span class="sp"></span><div class="seg" id="txseg"></div><button class="act" data-max="p-tx">Expand</button></div><div class="pb" id="tx"></div></section>
+  <section class="panel" id="p-prov"><div class="ph"><h2>Provenance and your notes</h2><span class="sp"></span><button class="act" data-max="p-prov">Expand</button></div><div class="pb" id="prov"></div></section>
+</main>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot([], async () => {
+const ID = +(LQ.get("id") || 0);
+let D;
+try { D = await waitWhile("Opening the case file", "Its history, when it last looked like this (a search through all of its past), where a move travels, and your notes.", 6, J(withAsof("/api/dossier?series_id=" + ID))); }
+catch (e) { $("#top").outerHTML = topbar("Series", "", `<b>No series ${esc(String(ID))}</b>: ${esc(e.message)}`); $("#foot").outerHTML = footbar(); $("#wall").innerHTML = `<div class="empty">Open a series from Today, Explore, Entities or Upkeep.</div>`; return; }
+await waitWhile("Drawing its history", "Every observation Kaiju holds for this series.", 3, loadDated([ID], 2000));
+const M = D.series, OBS = (K4.dated[String(ID)] || []).filter((x) => x[1] != null), AN = D.analogues || {};
+const FREQ = { D: "daily", W: "weekly", M: "monthly", Q: "quarterly", A: "annual" };
+const KINDS = [["supplies_to", "Input-output"], ["transmits_to", "Transmits to"], ["responds_to", "Responds to"], ["exposed_to", "Moves with"]];
+const CH = (D.transmission && D.transmission.channels) || {};
+const S = { kind: (KINDS.find(([k]) => ((CH[k] || {}).downstream || []).length + ((CH[k] || {}).upstream || []).length) || KINDS[0])[0] };
+document.title = "Kaiju: " + M.title;
+$("#top").outerHTML = topbar("Series", "", `<b>${esc(M.title)}</b>: ${esc(FREQ[M.freq] || M.freq)}, ${esc(M.unit || "")}, last print ${esc(M.last_ref_date || "")}`);
+$("#foot").outerHTML = footbar();
+
+// The whole history on a real date axis, with the past windows shaped like the last few periods shaded.
+function renderHist() {
+  const el = $("#hist"), W = Math.max(400, el.getBoundingClientRect().width - 12), H = Math.max(150, Math.min(330, $("#p-hist .pb").getBoundingClientRect().height - 150));
+  if (OBS.length < 2) { el.innerHTML = `<div class="empty">Fewer than two observations are held.</div>`; return; }
+  const pad = { l: 52, r: 10, t: 10, b: 22 }, t0 = +new Date(OBS[0][0]), t1 = +new Date(OBS[OBS.length - 1][0]);
+  const v = OBS.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v);
+  const X = (t) => pad.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - pad.l - pad.r), Y = (y) => pad.t + (1 - (y - lo) / (hi - lo || 1)) * (H - pad.t - pad.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(M.title)}, full history">`;
+  (AN.matches || []).forEach((m, i) => { const a = X(+new Date(m.from)), b = X(+new Date(m.to)); s += `<rect x="${a}" y="${pad.t}" width="${Math.max(2, b - a)}" height="${H - pad.t - pad.b}" fill="color-mix(in oklab, var(--f-consensus) ${i ? 8 : 16}%, transparent)" data-tip="${esc("Shaped like now: " + m.from + " to " + m.to)}"/>`; });
+  [lo, (lo + hi) / 2, hi].forEach((t) => { s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--frame)"/><text x="${pad.l - 6}" y="${Y(t) + 4}" text-anchor="end" fill="var(--mute)" font-size="10.5">${fmtVal(t)}</text>`; });
+  const n = Math.max(2, Math.min(8, Math.floor((W - 80) / 100))), span = (t1 - t0) / 864e5;
+  for (let k = 0; k < n; k++) { const t = t0 + (k / (n - 1)) * (t1 - t0), d = new Date(t).toISOString();
+    s += `<text x="${X(t)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === n - 1 ? "end" : "middle"}" fill="var(--mute)" font-size="10.5">${span > 1500 ? d.slice(0, 4) : span > 400 ? d.slice(0, 7) : d.slice(0, 10)}</text>`; }
+  s += `<polyline fill="none" stroke="var(--f-series)" stroke-width="1.4" points="${OBS.map((x) => X(+new Date(x[0])).toFixed(1) + "," + Y(x[1]).toFixed(1)).join(" ")}"/>`;
+  const last = OBS[OBS.length - 1]; s += `<circle cx="${X(t1)}" cy="${Y(last[1])}" r="2.5" fill="var(--att)"/>`;
+  s += `<rect id="hov" x="${pad.l}" y="${pad.t}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b}" fill="transparent"/></svg>`;
+  el.innerHTML = s;
+  el.onmousemove = (e) => { if (!e.target.closest("#hov")) return; const r = e.target.getBoundingClientRect(), f = (e.clientX - r.left) / r.width, t = t0 + f * (t1 - t0);
+    let best = OBS[0]; for (const o of OBS) { if (+new Date(o[0]) <= t) best = o; else break; } tip(`<b>${esc(best[0])}</b>: ${fmtVal(best[1])} ${esc(M.unit || "")}`, e); };
+  el.onmouseleave = () => tip(null);
+  $("#hist-sub").textContent = `${fmtInt(OBS.length)} observations, ${OBS[0][0]} to ${last[0]}`;
+}
+function renderFacts() {
+  const f = [["Source", `<code>${esc(M.source)}</code>`], ["Code", `<code>${esc(M.source_code)}</code>`], ["Unit", esc(M.unit || "")], ["How often", esc(FREQ[M.freq] || M.freq)],
+    ["Revises", M.revising ? "yes: every vintage is kept" : "single print"], ["First seen", esc(M.first_seen || "")], ["Last print", esc(M.last_ref_date || "")], ["Last checked", esc((M.last_sync_at || "").slice(0, 16).replace("T", " "))]];
+  $("#facts").innerHTML = f.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  const ents = (D.entities || []).filter((e) => e.code);
+  $("#links").innerHTML = `<a href="/explore?add=${ID}">Open in Explore</a>` + (ents.length ? "About: " + ents.filter((e) => e.node_type === "country" || e.node_type === "region").slice(0, 4).map((e) => `<a href="/entities?e=${encodeURIComponent(e.code)}">${esc(e.label)}</a>`).join("") : "");
+}
+function renderAn() {
+  const ms = AN.matches || [];
+  $("#an-sub").textContent = AN.window ? `the last ${AN.window} periods against all of its history` : "";
+  let h = `<div class="say">${ms.length ? `${ms.length} past ${ms.length === 1 ? "window looks" : "windows look"} like the last ${AN.window} periods (shaded on the chart). What followed is what happened then, not a forecast.` : esc(AN.note || "No past window looks like now.")}</div>`;
+  if (ms.length) h += `<table><thead><tr><th>Window</th><th class="num">Distance</th><th class="num">How rare</th><th class="num">What followed</th></tr></thead><tbody>${ms.map((m) => `<tr><td>${esc(m.from)} to ${esc(m.to)}</td><td class="num">${m.distance.toFixed(2)}</td><td class="num">${fmtP(m.unusualness_p)}</td><td class="num">${m.followed_by_pct == null ? "–" : sgn((m.followed_by_pct > 0 ? "+" : "") + m.followed_by_pct.toFixed(1)) + "% over " + m.follow_periods}</td></tr>`).join("")}</tbody></table>`;
+  if ((D.whats_different || []).length) h += `<h4>What is different this time</h4><div class="say" style="padding-top:0">Its peers that moved least like they did in the closest window.</div><table><tbody>${D.whats_different.map((r) => `<tr><td class="t" title="${esc(r.title)}">${esc(r.title || r.code)}</td><td class="num">${r.distance.toFixed(2)}</td></tr>`).join("")}</tbody></table>`;
+  $("#an").innerHTML = h;
+}
+// What a channel row says, with the marks the estimate carries: a sourced share's reach, a measured row that did not
+// survive the false-alarm control, and a pair that moves together within the month (likely one thing measured twice).
+function txSays(x) {
+  const tags = [];
+  if (x.reach && S.kind === "supplies_to") tags.push(String(x.reach).replace(/_/g, " "));
+  if (S.kind !== "supplies_to" && x.survived_fdr === false) tags.push("tested, did not pass the false-alarm control");
+  if (x.mechanical) tags.push("moves with it within the month: likely the same thing measured twice");
+  const said = x.survived_fdr === false && x.value == null ? "" : (x.sentence || (x.dir === "in" ? x.measures : x.about) || x.measures || "");
+  return esc(said) + (tags.length ? ` <span class="muted">(${tags.map(esc).join("; ")})</span>` : "");
+}
+function renderTx() {
+  $("#txseg").innerHTML = KINDS.map(([k, lab]) => { const c = CH[k] || {}, n = (c.downstream || []).length + (c.upstream || []).length; return `<button data-kind="${k}" aria-pressed="${S.kind === k}"${n ? "" : " disabled"}>${lab}</button>`; }).join("");
+  const c = CH[S.kind] || {}, rows = [...(c.downstream || []).map((x) => ({ ...x, dir: "out" })), ...(c.upstream || []).map((x) => ({ ...x, dir: "in" }))];
+  $("#tx-sub").textContent = D.transmission && D.transmission.reached_through ? "through " + D.transmission.reached_through : "";
+  if (!rows.length) { $("#tx").innerHTML = `<div class="empty">${esc((D.transmission && D.transmission.note) || "No measured or sourced channel reaches this series.")}</div>`; return; }
+  const ent = (x) => (/^[A-Z]{3}$/.test(x.code) ? `<a href="/entities?e=${x.code}">${esc(x.label)}</a>` : esc(x.label || x.code));
+  $("#tx").innerHTML = `<table><thead><tr><th>Direction</th><th>With</th><th>What it says</th><th class="num">Size</th></tr></thead><tbody>${rows.map((x) =>
+    `<tr data-tip="${esc(x.basis || "")}"><td class="muted">${x.dir === "out" ? "from here" : "into here"}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${ent(x)}</td><td class="t">${txSays(x)}</td><td class="num">${x.value == null ? "–" : S.kind === "supplies_to" ? (100 * x.value).toFixed(1) + "%" : sgn(x.value.toFixed(2))}</td></tr>`).join("")}</tbody></table>
+    <p class="note" style="padding:6px 12px">Input-output shares are sourced (the basis is on each row); the other kinds are estimated on the series and are forecastability, not proof that one moves the other. Hover a row for its basis.</p>`;
+}
+// A note called "report" says nothing; its folder names the research it belongs to.
+function noteName(path) { const parts = (path || "").split("/"), base = parts.pop().replace(/\.md$/, "");
+  return (/^(report|readme|index|notes?)$/i.test(base) && parts.length ? parts.pop().replace(/ - \d\d \d\d \d\d$/, "") : base).replace(/_/g, " "); }
+function renderProv() {
+  const notes = D.prior_notes || [];
+  $("#prov").innerHTML = `<div class="case" style="padding-bottom:4px"><dl><dt>Series id</dt><dd>${ID}</dd><dt>Source</dt><dd><code>${esc(M.source + "/" + M.source_code)}</code></dd><dt>Observations held</dt><dd>${fmtInt(M.n_obs)}</dd><dt>As of</dt><dd>${esc(AN.as_of || SCAN.as_of)}${ASOF ? " (rewound)" : ""}</dd></dl></div>
+    <h4>In your vault</h4>${notes.length ? `<div class="notes">${notes.slice(0, 40).map((n) => `<a title="${esc(n.path)}">${esc(noteName(n.path))}<small>matched ${esc((n.matched || []).join(", "))}</small></a>`).join("")}</div>` : `<div class="empty">No vault note mentions what this series is about.</div>`}`;
+}
+function all() { renderHist(); renderFacts(); renderAn(); renderTx(); renderProv(); }
+document.addEventListener("click", (e) => {
+  const k = e.target.closest("[data-kind]"); if (k && !k.disabled) { S.kind = k.dataset.kind; renderTx(); return; }
+  const m = e.target.closest("[data-max]"); if (m) { const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full"); document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full")); document.querySelectorAll("[data-max]").forEach((b) => (b.textContent = "Expand")); w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand"; renderHist(); }
+});
+document.addEventListener("mousemove", (e) => { if (e.target.closest("#hist")) return; const g = e.target.closest("[data-tip]"); tip(g ? esc(g.dataset.tip) : null, e); });
+addEventListener("resize", renderHist);
+all();
+});
+</script></body></html>

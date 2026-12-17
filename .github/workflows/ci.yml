@@ -1,0 +1,196 @@
+# A clean install on Linux, Windows and macOS: the packages, the test suite, the scheduler (dry run) and a
+# started server answering its pages. Every run starts from an empty store and no settings file.
+name: clean install
+
+on:
+  workflow_dispatch:
+    inputs:
+      linux_only:
+        description: "Run on ubuntu-latest only (skip Windows and macOS while iterating)"
+        type: boolean
+        default: false
+      readers:
+        description: "Also install the filing readers (PyTorch and both models, about 2 GB) and ask each a question"
+        type: boolean
+        default: false
+  pull_request:
+  push:
+    tags: ["v*"]
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((inputs.linux_only == true || github.event.inputs.linux_only == 'true') && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      KAIJU_DATA: ${{ github.workspace }}/../kaiju-data
+      KAIJU_SETTINGS: ${{ github.workspace }}/../kaiju.local.json
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Python 3.13 and the packages
+        shell: bash
+        run: |
+          uv venv -p 3.13 .venv
+          if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=.venv/Scripts/python.exe; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          uv pip install -p "$PY" -e ".[markets,dev]"
+      - name: Tests
+        shell: bash
+        run: $PY -m pytest -q -p no:cacheprovider
+      - name: Jobs and scheduler (dry run)
+        shell: bash
+        run: |
+          $PY -m kaiju.jobs list
+          $PY tools/schedule.py install --dry-run
+      - name: Server answers its pages
+        shell: bash
+        run: |
+          $PY -m kaiju.server > server.log 2>&1 &
+          for i in $(seq 1 90); do curl -fs http://127.0.0.1:8791/api/health >/dev/null && break; sleep 2; done
+          for p in /api/health /setup /date /quarter /today /explore /entities /spillover /canvases /upkeep /agents /manual; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "http://127.0.0.1:8791$p")
+            echo "$p $code"; [ "$code" = 200 ] || { cat server.log; exit 1; }
+          done
+
+  # start.bat as a new Windows user runs it (no uv, no .venv), then after an update: a newer pyproject.toml must
+  # reinstall, and an unchanged one must not.
+  windows-start:
+    if: github.event.inputs.linux_only != 'true' && inputs.linux_only != true
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      KAIJU_NO_BROWSER: "1"
+      KAIJU_DATA: ${{ github.workspace }}\..\kaiju-data
+      KAIJU_SETTINGS: ${{ github.workspace }}\..\kaiju.local.json
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Three starts of start.bat
+        shell: pwsh
+        run: |
+          # A deadline per start and a short timeout per try: the first run of this job waited 30 minutes in silence.
+          function Start-Kaiju($log, $minutes) {
+            Start-Process cmd.exe -ArgumentList "/c start.bat > $log 2>&1" -WindowStyle Hidden | Out-Null
+            $until = (Get-Date).AddMinutes($minutes)
+            while ((Get-Date) -lt $until) {
+              try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 http://127.0.0.1:8791/api/health | Out-Null; "$log answered"; return } catch { Start-Sleep 3 }
+            }
+            "---- $log"; Get-Content $log
+            "---- python processes"; Get-CimInstance Win32_Process -Filter "Name='python.exe'" | ForEach-Object { $_.CommandLine }
+            throw "Kaiju did not answer within $minutes minutes after start.bat ($log)"
+          }
+          function Stop-Kaiju {
+            Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -like '*kaiju.server*' } |
+              ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+            Start-Sleep 3
+          }
+          Start-Kaiju start1.log 15
+          foreach ($p in '/date', '/manual', '/setup') {
+            $r = Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:8791$p"; "$p $($r.StatusCode)"
+            if ($r.StatusCode -ne 200) { throw "$p answered $($r.StatusCode)" }
+          }
+          if (-not (Select-String -Quiet 'Installing the packages' start1.log)) { Get-Content start1.log; throw 'first start did not install' }
+          Stop-Kaiju
+          (Get-Item pyproject.toml).LastWriteTime = Get-Date
+          Start-Kaiju start2.log 10
+          if (-not (Select-String -Quiet 'Installing the packages' start2.log)) { Get-Content start2.log; throw 'an update did not reinstall' }
+          Stop-Kaiju
+          Start-Kaiju start3.log 5
+          if (Select-String -Quiet 'Installing the packages' start3.log) { Get-Content start3.log; throw 'an unchanged install reinstalled' }
+          Stop-Kaiju
+          'start.bat: installs, reinstalls after an update, and skips an unchanged install'
+
+  # start.command / start.sh as a new macOS user runs it, then after an update: a newer pyproject.toml must
+  # reinstall, and an unchanged one must not.
+  macos-start:
+    if: github.event.inputs.linux_only != 'true' && inputs.linux_only != true
+    runs-on: macos-latest
+    timeout-minutes: 40
+    env:
+      KAIJU_NO_BROWSER: "1"
+      KAIJU_DATA: ${{ github.workspace }}/../kaiju-data
+      KAIJU_SETTINGS: ${{ github.workspace }}/../kaiju.local.json
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Three starts of start.command
+        shell: bash
+        run: |
+          start_kaiju() {
+            local log="$1"
+            ./start.command > "$log" 2>&1 &
+            local pid=$!
+            for _ in $(seq 1 300); do
+              if curl -fs --max-time 3 http://127.0.0.1:8791/api/health >/dev/null 2>&1; then
+                echo "$log answered"
+                return 0
+              fi
+              if ! kill -0 "$pid" 2>/dev/null; then
+                cat "$log"
+                echo "start.command exited before server answered ($log)"
+                return 1
+              fi
+              sleep 2
+            done
+            cat "$log"
+            echo "Kaiju did not answer after start.command ($log)"
+            return 1
+          }
+          stop_kaiju() {
+            pkill -f "kaiju\.server" || true
+            for _ in $(seq 1 15); do
+              curl -fs --max-time 1 http://127.0.0.1:8791/api/health >/dev/null 2>&1 || break
+              sleep 1
+            done
+          }
+          start_kaiju start1.log
+          for p in /date /manual /setup; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "http://127.0.0.1:8791$p")
+            echo "$p $code"; [ "$code" = 200 ] || { cat start1.log; exit 1; }
+          done
+          grep -q 'Installing the packages' start1.log || { cat start1.log; echo 'first start did not install'; exit 1; }
+          stop_kaiju
+          sleep 2
+          touch pyproject.toml
+          start_kaiju start2.log
+          grep -q 'Installing the packages' start2.log || { cat start2.log; echo 'an update did not reinstall'; exit 1; }
+          stop_kaiju
+          start_kaiju start3.log
+          if grep -q 'Installing the packages' start3.log; then
+            cat start3.log; echo 'an unchanged install reinstalled'; exit 1
+          fi
+          stop_kaiju
+          echo 'start.command: installs, reinstalls after an update, and skips an unchanged install'
+
+  # The readers as Setup installs them for a new user, on the processor (Linux, Windows) or Apple silicon (macOS).
+  # About 2 GB of downloads, so only on request and on release tags.
+  readers:
+    if: github.event_name == 'push' || inputs.readers == true || github.event.inputs.readers == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((inputs.linux_only == true || github.event.inputs.linux_only == 'true') && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      KAIJU_DATA: ${{ github.workspace }}/../kaiju-data
+      KAIJU_SETTINGS: ${{ github.workspace }}/../kaiju.local.json
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Python 3.13 and the packages
+        shell: bash
+        run: |
+          uv venv -p 3.13 .venv
+          if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=.venv/Scripts/python.exe; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          uv pip install -p "$PY" -e ".[markets]"
+      - name: Install the readers and ask each a question
+        shell: bash
+        run: $PY tools/check_readers_install.py

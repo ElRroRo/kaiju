@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\graphicspath{{figures/}}
+
+\title{\textbf{Kaiju: A Bitemporal Research System for Macro and Meso Data}\\[4pt]
+\large Vintage-Correct Replay, False-Discovery-Controlled Anomaly Scanning,\\ an Entity Graph, and a Reader for Public Documents}
+\author{Eljon Rrodhe}
+\date{\textbf{Version 1.0.0a1} \quad\textbullet\quad December 2026}
+
+\newcommand{\asof}{\mathrm{as\_of}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\MAD}{\operatorname{MAD}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Kaiju is a local, open research system for macro and meso data. It keeps 22,762 series from 65 sources in a
+bitemporal store, so every date can be replayed as it was knowable, before later revisions. Its anomaly scan tests
+every series against its own history, its peers and its past relationships with empirical $p$-values, and ranks only
+what survives a weighted Benjamini--Hochberg control at $q=0.10$. An entity graph of 7,196 nodes holds input--output
+supply shares and measured responses from local projections, kept apart from assertions and agents' guesses. A store
+of 4.4 million public documents is grouped into events by fixed rules and read in an order set by a 421M-parameter
+model distilled from a 27B teacher, which passed four bars written before training. We report what was measured,
+including what failed: the text layer passed two of five sealed tests; its lines named the industries that moved no
+better than chance; and in a replay of five episodes from 2001 to 2022 only September 2008 cleared FDR, because the
+empirical $p$-value's floor makes the scan lose power as the store grows.
+\end{abstract}
+
+\input{sections/01-intro}
+\input{sections/02-store}
+\input{sections/03-sources}
+\input{sections/04-scan}
+\input{sections/05-graph}
+\input{sections/06-text}
+\input{sections/07-readers}
+\input{sections/08-validation}
+\input{sections/09-engineering}
+\input{sections/10-agents}
+\input{sections/11-limits}
+\input{sections/12-conclusion}
+
+\begin{thebibliography}{99}\small
+\bibitem{bh95} Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society: Series B}, 57(1), 289--300.
+\bibitem{by01} Benjamini, Y. and Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. \emph{The Annals of Statistics}, 29(4), 1165--1188.
+\bibitem{gen06} Genovese, C. R., Roeder, K. and Wasserman, L. (2006). False discovery control with $p$-value weighting. \emph{Biometrika}, 93(3), 509--524.
+\bibitem{jorda05} Jord\`a, \`O. (2005). Estimation and inference of impulse responses by local projections. \emph{American Economic Review}, 95(1), 161--182.
+\bibitem{nw87} Newey, W. K. and West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \emph{Econometrica}, 55(3), 703--708.
+\bibitem{dy12} Diebold, F. X. and Yilmaz, K. (2012). Better to give than to receive: predictive directional measurement of volatility spillovers. \emph{International Journal of Forecasting}, 28(1), 57--66.
+\bibitem{ps98} Pesaran, H. H. and Shin, Y. (1998). Generalized impulse response analysis in linear multivariate models. \emph{Economics Letters}, 58(1), 17--29.
+\bibitem{gz12} Gilchrist, S. and Zakraj\v{s}ek, E. (2012). Credit spreads and business cycle fluctuations. \emph{American Economic Review}, 102(4), 1692--1720.
+\bibitem{jk20} Jaroci\'nski, M. and Karadi, P. (2020). Deconstructing monetary policy surprises: the role of information shocks. \emph{American Economic Journal: Macroeconomics}, 12(2), 1--43.
+\bibitem{bs23} Bauer, M. D. and Swanson, E. T. (2023). A reassessment of monetary policy surprises and high-frequency identification. \emph{NBER Macroeconomics Annual}, 37, 87--155.
+\bibitem{k21} K\"anzig, D. R. (2021). The macroeconomic effects of oil supply news: evidence from OPEC announcements. \emph{American Economic Review}, 111(4), 1092--1125.
+\bibitem{hinton15} Hinton, G., Vinyals, O. and Dean, J. (2015). Distilling the knowledge in a neural network. arXiv:1503.02531.
+\bibitem{cao07} Cao, Z., Qin, T., Liu, T.-Y., Tsai, M.-F. and Li, H. (2007). Learning to rank: from pairwise approach to listwise approach. \emph{Proceedings of the 24th International Conference on Machine Learning}, 129--136.
+\bibitem{warner24} Warner, B. et al. (2024). Smarter, better, faster, longer: a modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference. arXiv:2412.13663.
+\bibitem{mcnemar47} McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. \emph{Psychometrika}, 12(2), 153--157.
+\end{thebibliography}
+
+\end{document}

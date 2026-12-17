@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Today</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .95fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#p-find { grid-row: 1 / 3; }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+.gate { padding: 8px 12px; display: grid; gap: 2px; }
+.gate .row { display: grid; grid-template-columns: 196px 1fr; align-items: center; gap: 10px; height: 38px; border-bottom: 1px solid color-mix(in oklab, var(--frame) 60%, transparent); }
+.gate .lab { font-size: 12.5px; } .gate .lab small { display: block; color: var(--mute); font-size: 11px; }
+@media (max-width: 1600px) { #find-sub { display: none; } #famseg button { padding: 2px 6px; } #find th:nth-child(6), #find td:nth-child(6) { display: none; } }
+#map { height: 100%; padding: 6px; } #map path { cursor: pointer; } #map path:hover { stroke: var(--ink-2); }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-find"><div class="ph"><h2>What moved</h2><span class="sub" id="find-sub"></span><span class="sp"></span><div class="seg" id="famseg"></div><button class="act" data-max="p-find">Expand</button></div><div class="pb" id="find"></div></section>
+  <section class="panel" id="p-case"><div class="ph"><h2>The finding</h2><span class="sp"></span><button class="act" data-max="p-case">Expand</button></div><div class="pb" id="case"></div></section>
+  <section class="panel" id="p-gate"><div class="ph"><h2>How close each question came</h2><span class="sp"></span><button class="act" data-max="p-gate">Expand</button></div><div class="pb" id="gate"></div></section>
+  <section class="panel" id="p-map"><div class="ph"><h2>Where it moved</h2><span class="sub" id="map-sub"></span><span class="sp"></span><button class="act" id="map-clear" hidden>Show all places</button><button class="act" data-max="p-map">Expand</button></div><div class="pb" id="map"></div></section>
+  <section class="panel" id="p-cov"><div class="ph"><h2>What the scan could not see</h2><span class="sp"></span><button class="act" data-max="p-cov">Expand</button></div><div class="pb" id="cov"></div></section>
+</main>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot(["scan"], () => {
+const ALL = allFindings();
+const S = { fam: "all", sel: ALL[0]?.idx, place: null };
+$("#top").outerHTML = topbar("A", "Today"); $("#foot").outerHTML = footbar("A");
+
+// The gate: one track per question, log p from 1 down to 1e-7. The bar a first
+// finding must pass (q/m), the floor the test cannot go below, and the best p
+// seen, in one cell: how far "nothing cleared" actually was.
+function gateHTML() {
+  const W = 260, lo = -7, x = (p) => ((Math.log10(Math.max(p, 1e-7)) - 0) / lo) * W;
+  return `<div class="gate">${FAMILIES.map((f) => {
+    const st = famStats(f.key), list = ALL.filter((t) => t.fam === f.key);
+    const best = list.reduce((m, t) => (t.p != null && t.p < m ? t.p : m), 1);
+    const bar = st.tested ? bh(1, st.tested, st.q) : null;
+    const floors = list.map((t) => floorOf(t.n_baseline)).filter(Boolean), floor = floors.length ? Math.min(...floors) : null;
+    const t = `${f.label}: ${fmtInt(st.tested)} ${f.unit} tested, ${st.sig ? "some cleared" : "none cleared"}. Best p ${fmtP(best)}; a first finding needs p below ${fmtP(bar)}` + (floor ? `; this test cannot go below ${fmtP(floor)}` : "");
+    return `<div class="row" data-fam="${f.key}" data-tip="${esc(t)}" style="cursor:pointer"><div class="lab"><span class="dot" style="background:${f.col}"></span>${f.label}<small>${fmtInt(st.tested)} ${f.unit}, ${st.sig ? "cleared" : "none cleared"}</small></div>
+      <svg width="100%" height="30" viewBox="0 0 ${W + 10} 30" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="15" x2="${W}" y2="15" stroke="var(--frame-2)"/>
+        ${bar ? `<rect x="${x(bar)}" y="6" width="${W - x(bar)}" height="18" fill="color-mix(in oklab, var(--up) 14%, transparent)"/><line x1="${x(bar)}" y1="4" x2="${x(bar)}" y2="26" stroke="var(--up)"/>` : ""}
+        ${floor ? `<line x1="${x(floor)}" y1="8" x2="${x(floor)}" y2="22" stroke="var(--mute)" stroke-dasharray="0.5 3.5" stroke-linecap="round"/>` : ""}
+        <circle cx="${x(best)}" cy="15" r="4.5" fill="${f.col}"/>
+      </svg></div>`;
+  }).join("")}<div class="row" style="height:26px;border:0"><span></span><svg width="100%" height="22" viewBox="0 0 ${W + 10} 22" preserveAspectRatio="none" aria-hidden="true">${[0, -2, -4, -6].map((e) => `<text x="${x(Math.pow(10, e))}" y="14" fill="var(--mute)" font-size="10.5" text-anchor="${e ? "middle" : "start"}">${e ? "10" : "p = 1"}${e ? `<tspan dy="-4" font-size="8">\u2212${-e}</tspan>` : ""}</text>`).join("")}</svg></div>
+  <p class="note" style="margin:4px 0 0"><span class="dot" style="background:var(--ink-2)"></span>best p today; <span style="color:var(--up)">green</span>: the bar a first finding must pass; dotted: the smallest p that test can return. Click a question to list only its findings.</p></div>`;
+}
+
+function renderFind() {
+  let list = ALL.filter((t) => S.fam === "all" || t.fam === S.fam);
+  if (S.place) { const ids = new Set((SCAN.geo.series && Object.entries(SCAN.geo.series).filter(([, v]) => (v || []).includes(S.place)).map(([k]) => k)) || []); list = list.filter((t) => ids.has(String(t.series_id))); }
+  $("#find").innerHTML = list.length ? findingsTable(list, null, S.sel) : `<div class="empty">No finding sits in ${esc(S.place)} today.</div>`;
+  $("#find-sub").textContent = list.length + " shown" + (S.place ? " in " + S.place : "");
+}
+function renderSeg() {
+  $("#famseg").innerHTML = [{ key: "all", label: "All" }, ...FAMILIES].map((f) => `<button data-fam="${f.key}" aria-pressed="${S.fam === f.key}">${f.key === "all" ? "All" : f.label.split(" ")[0]}</button>`).join("");
+}
+function renderCase() { $("#case").innerHTML = caseHTML(ALL.find((t) => t.idx === S.sel)); }
+function renderMap() {
+  const counts = SCAN.geo.countries || {};
+  $("#map").innerHTML = worldSVG(WORLD, counts, 640, 252);
+  $("#map-sub").textContent = Object.keys(counts).length + " places, " + (SCAN.geo.unplaced || 0) + " findings with no place";
+  $("#map-clear").hidden = !S.place;
+}
+function all() { renderSeg(); renderFind(); renderCase(); $("#gate").innerHTML = gateHTML(); $("#cov").innerHTML = coverageHTML(); renderMap(); }
+
+document.addEventListener("click", (e) => {
+  const r = e.target.closest("tr.pick"); if (r) { S.sel = r.dataset.idx; renderFind(); renderCase(); return; }
+  const b = e.target.closest("[data-fam]"); if (b) { S.fam = b.dataset.fam; renderSeg(); renderFind(); return; }
+  const m = e.target.closest("[data-max]"); if (m) { const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full"); document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full")); w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand"; return; }
+  const c = e.target.closest("#map path[data-n]"); if (c && +c.dataset.n) { S.place = S.place === c.dataset.iso ? null : c.dataset.iso; renderFind(); renderMap(); return; }
+  if (e.target.id === "map-clear") { S.place = null; renderFind(); renderMap(); }
+});
+document.addEventListener("mousemove", (e) => {
+  const g = e.target.closest("[data-tip]"); if (g) return tip(g.dataset.tip, e);
+  const c = e.target.closest("#map path"); if (c) return tip(`<b>${esc(c.dataset.name)}</b>: ${+c.dataset.n ? c.dataset.n + " findings, click to filter" : "no finding today"}`, e);
+  tip(null);
+});
+let WORLD = { features: [] };
+fetch("/static/vendor/geo/world-50m.json").then((r) => r.json()).then((g) => { WORLD = g; renderMap(); }).catch(() => {});
+all();
+});
+</script></body></html>

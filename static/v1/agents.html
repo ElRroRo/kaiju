@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Agents</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr); }
+#p-queue { grid-column: 1; grid-row: 1 / 3; } #p-sugg { grid-column: 2; grid-row: 1; } #p-int { grid-column: 2; grid-row: 2; }
+.card { padding: 12px 14px; border-bottom: 1px solid var(--frame); display: grid; gap: 6px; }
+.card .op { font-size: 13px; font-weight: 600; } .card .who { font-size: 11.5px; color: var(--mute); }
+.card .what { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; max-width: 76ch; }
+.card .sample { font-size: 12px; color: var(--ink-2); display: grid; gap: 1px; }
+.card .row2 { display: flex; gap: 8px; align-items: center; }
+.card .act { font: 500 12px var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 3px 10px; cursor: pointer; }
+.card .act.go { color: var(--ink); border-color: var(--att); }
+.card .done { font-size: 12px; color: var(--mute); }
+.empty2 { padding: 18px 16px; display: grid; gap: 8px; color: var(--ink-2); font-size: 12.5px; line-height: 1.5; max-width: 72ch; }
+.empty2 b { color: var(--ink); font-weight: 600; }
+.ops { display: flex; flex-wrap: wrap; gap: 6px; } .ops code { border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 1px 6px; }
+.illus { color: var(--warn); font-size: 11.5px; }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-queue"><div class="ph"><h2>Waiting for you</h2><span class="sub" id="q-sub"></span><span class="sp"></span><div class="seg"><button id="ex" aria-pressed="false">Show an example queue</button></div></div><div class="pb" id="queue"></div></section>
+  <section class="panel" id="p-sugg"><div class="ph"><h2>Links agents suggested</h2><span class="sub">never evidence; ranked below every sourced link</span></div><div class="pb" id="sugg"></div></section>
+  <section class="panel" id="p-int"><div class="ph"><h2>What agents kept opening</h2><span class="sub">past 7 days</span></div><div class="pb" id="int"></div></section>
+</main>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot([], async () => {
+// The live queue on 2026-11-01 is empty: no pending writes, no suggested
+// links, no agent opens this week. That is the screen's ordinary state, so it
+// is designed first; the example is opt-in and labelled on every card.
+const LIVE = { queue: [], sugg: [], interest: { series: [], entities: [] } };
+// The live queue, suggestions and opens, in the shapes the screen draws.
+const label = (x) => (x == null ? "" : typeof x === "string" ? x : x.title || x.label || x.name || x.code || x.node_id || x.series_id || JSON.stringify(x));
+async function loadLive() {
+  const [p, g, i] = await Promise.all([J("/api/pending?status=pending"), J("/api/suggested").catch(() => ({})), J("/api/agent-interest").catch(() => ({}))]);
+  LIVE.queue = (p.writes || []).map((w) => {
+    const pv = w.preview || {}, pl = w.payload || {};
+    const sample = (pv.sample || pv.examples || pv.series || (pl.series_ids || []).map((x) => "series " + x) || []).slice(0, 6).map(label);
+    return { id: w.pending_id, op: w.op, who: w.author || "an agent", when: (w.created_at || "").replace("T", " ").slice(0, 16), what: w.summary || w.op,
+      sample, n: pv.would_retire || pv.n || (pl.series_ids || []).length || 1, live: true, sweepDue: w.op === "retire_category" && pl.category === "overdue", bulk: w.op === "retire" && (pl.series_ids || []).length > 25 };
+  });
+  LIVE.ever = ((await J("/api/pending?status=").catch(() => ({}))).writes || []).length;
+  LIVE.sugg = (g.suggested || []).map((x) => ({ from: label(x.source_label || x.source_id || x.from), to: label(x.target_label || x.target_id || x.to), type: x.edge_type || x.type,
+    strength: x.strength, who: x.author || x.who || "", note: x.note || "" }));
+  LIVE.interest = { series: (i.series || []).map((x) => ({ title: label(x), n: x.n || x.opens || x.count || 0 })),
+    entities: (i.entities || []).map((x) => ({ label: label(x), n: x.n || x.opens || x.count || 0 })) };
+}
+await waitWhile("Reading what agents queued", "Writes waiting for you, links they suggested, and what they have been looking at.", 4, loadLive());
+const OPS = ["retire", "restore", "retire_category", "assert", "retract", "promote_suggested", "publish_canvas"];
+const EX = {
+  queue: [
+    { id: "p1", op: "retire_category", who: "Claude (claude-code), research session", when: "2026-10-31 18:02", what: "Retire the 195 series that look discontinued: past due by more than six of their own periods and silent for two years.", sample: ["Inflation, consumer prices, Aruba (last 2019-12)", "Lending interest rate, Myanmar (last 2020-12)", "GDP per capita, constant USD, Syria (last 2022-12)"], n: 195 },
+    { id: "p2", op: "assert", who: "Gemini CLI, market research", when: "2026-10-30 09:41", what: "Assert that Taiwan semiconductors supply US computer assembly, with 'TSMC 10-K 2025: 62% of revenue from North America' as the basis.", sample: ["sector:TW.C26 supplies_to sector:US.C26"], n: 1 },
+    { id: "p3", op: "publish_canvas", who: "Claude (claude-code), thesis session", when: "2026-10-29 16:20", what: "Publish the canvas 'Germany Reindustrialization' to the vault as a dated note.", sample: ["Kaiju / Germany Reindustrialization (2026-08-17).md"], n: 1 },
+  ],
+  sugg: [{ from: "TWN activity", to: "USA activity", type: "transmits_to", strength: 0.18, who: "Gemini CLI", note: "TSMC capacity cycle leads US electronics output" }],
+  interest: { series: [{ title: "Industrial Production: Computer and Other Board Assemblies", n: 14 }, { title: "Exchange rate, COL", n: 6 }], entities: [{ label: "United States", n: 22 }, { label: "Germany", n: 9 }] },
+};
+const S = { ex: false, confirm: null, decided: {} };
+$("#top").outerHTML = topbar("Agents", "Agents", LIVE.queue.length ? `<b>${LIVE.queue.length} waiting for you.</b> Agents can only describe a write; this screen is the only place one is carried out.` : `<b>Nothing is waiting.</b> Agents can only describe a write; this screen is the only place one is carried out.`);
+$("#foot").outerHTML = footbar("Agents");
+const D = () => (S.ex ? EX : LIVE);
+function renderQueue() {
+  const q = D().queue, open = q.filter((p) => !S.decided[p.id]);
+  $("#q-sub").textContent = S.ex ? `${open.length} waiting (example)` : `${open.length} waiting`;
+  if (!q.length) { $("#queue").innerHTML = `<div class="empty2"><div><b>Nothing is waiting for you.</b> When an agent working in Claude or Gemini wants to change Kaiju, it cannot do it itself: it describes the change and it lands here, with who asked, when, and exactly what would change. You apply or bin each one.</div><div>What an agent can ask for:</div><div class="ops">${OPS.map((o) => `<code>${o}</code>`).join("")}</div><div class="muted">${LIVE.ever ? `${fmtInt(LIVE.ever)} asked so far, all decided.` : "Nothing has been asked since the queue was built (2026-08-18)."}</div></div>`; return; }
+  $("#queue").innerHTML = q.map((p) => {
+    const d = S.decided[p.id];
+    const ctrl = d ? `<span class="done">${d === "apply" ? "Applied" : d === "bin" ? "Binned" : esc(d)}${p.live ? "" : " (example: nothing changed)"}</span>`
+      : S.confirm === p.id ? `<span class="what">Apply this${p.n > 1 ? " to " + fmtInt(p.n) + " series" : ""}? ${p.op === "retire" || p.op === "restore" || p.op === "retire_category" ? "It can be undone from Upkeep." : p.op === "publish_canvas" ? "The note is written outside Kaiju: delete it in the notes folder to undo it." : "It can be withdrawn later, never deleted."}</span>${p.sweepDue || p.bulk ? `<input id="ack-${esc(p.id)}" data-words="${p.sweepDue ? "overdue" : "overdue discontinued undo"}" placeholder='${p.sweepDue ? 'type "overdue" to mean it' : 'type "discontinued" to mean it'}' aria-label="Type the word to confirm" style="width:170px;margin:0 6px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--frame-2);border-radius:3px;padding:2px 6px">` : ""}<button class="act go" data-go="${esc(p.id)}">Apply</button><button class="act" data-cancel="1">Cancel</button>`
+      : `<button class="act go" data-apply="${esc(p.id)}">Apply…</button><button class="act" data-bin="${esc(p.id)}">Bin</button>`;
+    return `<div class="card">${p.live ? "" : `<div class="illus">Illustrative example</div>`}<div class="op"><code>${esc(p.op)}</code></div><div class="who">${esc(p.who)}, ${esc(p.when)}</div><div class="what">${esc(p.what)}</div><div class="sample">${p.sample.map((x) => `<span>· ${esc(x)}</span>`).join("")}${p.n > p.sample.length ? `<span class="muted">and ${fmtInt(p.n - p.sample.length)} more</span>` : ""}</div><div class="row2">${ctrl}</div></div>`;
+  }).join("");
+}
+function renderSugg() {
+  const s = D().sugg;
+  $("#sugg").innerHTML = s.length ? `${S.ex ? `<div class="illus" style="padding:8px 12px 0">Illustrative example</div>` : ""}<table><thead><tr><th>From</th><th>To</th><th>Type</th><th class="num">Strength</th><th>Who</th></tr></thead><tbody>${s.map((x) => `<tr data-tip="${esc(x.note)}"><td>${esc(x.from)}</td><td>${esc(x.to)}</td><td class="muted">${esc((x.type || "").replace(/_/g, " "))}</td><td class="num">${(typeof x.strength === "number" ? x.strength.toFixed(2) : "–")}</td><td class="muted">${esc(x.who)}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="empty2"><div><b>No suggested links.</b> An agent that finds a relationship Kaiju does not hold can suggest it. A suggestion is walked by the spillover routes and marked wherever it appears, but it always ranks below every sourced link, and only you can promote it.</div></div>`;
+}
+function renderInt() {
+  const i = D().interest, mx = Math.max(1, ...i.series.concat(i.entities).map((x) => x.n));
+  const bar = (n) => `<span style="display:inline-block;width:${(70 * n / mx).toFixed(0)}px;height:6px;background:var(--ink-2);opacity:.5;border-radius:1px;margin-right:8px;vertical-align:1px"></span>`;
+  $("#int").innerHTML = (i.series.length || i.entities.length) ? `${S.ex ? `<div class="illus" style="padding:8px 12px 0">Illustrative example</div>` : ""}<table><tbody>${i.entities.map((x) => `<tr><td>${esc(x.label)}</td><td class="num">${bar(x.n)}${x.n}</td></tr>`).join("")}${i.series.map((x) => `<tr><td class="t">${esc(x.title)}</td><td class="num">${bar(x.n)}${x.n}</td></tr>`).join("")}</tbody></table><div class="empty2" style="padding-top:8px">This never changes what Today ranks first. To make an entity count, declare it in your profile.</div>`
+    : `<div class="empty2"><div><b>No agent opened anything this week.</b> What agents open is shown here and kept apart from what you open, so one unattended sweep cannot change what Today ranks first.</div></div>`;
+}
+function all() { renderQueue(); renderSugg(); renderInt(); }
+document.addEventListener("click", (e) => {
+  if (e.target.id === "ex") { S.ex = !S.ex; S.decided = {}; S.confirm = null; e.target.setAttribute("aria-pressed", S.ex); e.target.textContent = S.ex ? "Show the live queue" : "Show an example queue"; all(); return; }
+  const a = e.target.closest("[data-apply]"); if (a) { S.confirm = a.dataset.apply; renderQueue(); return; }
+  const g = e.target.closest("[data-go]"); if (g) { const id = g.dataset.go; S.confirm = null;
+    if (S.ex) { S.decided[id] = "apply"; renderQueue(); return; }
+    const ackEl = document.getElementById("ack-" + id), ack = ackEl ? ackEl.value.trim().toLowerCase() : undefined;
+    if (ackEl && !(ackEl.dataset.words || "overdue").split(" ").includes(ack)) { const words = ackEl.dataset.words; S.confirm = id; renderQueue(); const n = document.getElementById("ack-" + id); if (n) { n.placeholder = words === "overdue" ? 'type "overdue": this hides series that are merely late' : 'type "discontinued": this hides more than 25 series'; n.focus(); } return; }
+    g.disabled = true; POST("/api/pending/apply", { pending_id: id, ...(ack ? { acknowledge: ack } : {}) }).then(() => { S.decided[id] = "apply"; renderQueue(); }).catch((err) => { S.decided[id] = "Not applied: " + err.message; renderQueue(); }); return; }
+  const b = e.target.closest("[data-bin]"); if (b) { const id = b.dataset.bin;
+    if (S.ex) { S.decided[id] = "bin"; renderQueue(); return; }
+    POST("/api/pending/bin", { pending_id: id }).then(() => { S.decided[id] = "bin"; renderQueue(); }).catch((err) => { S.decided[id] = "Not binned: " + err.message; renderQueue(); }); return; }
+  if (e.target.closest("[data-cancel]")) { S.confirm = null; renderQueue(); }
+});
+document.addEventListener("mousemove", (e) => { const g = e.target.closest("[data-tip]"); tip(g ? esc(g.dataset.tip) : null, e); });
+all();
+});
+</script></body></html>

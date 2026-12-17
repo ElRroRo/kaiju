@@ -1,0 +1,60 @@
+\section{Readers}\label{sec:readers}
+
+A busy filing day has around 300 8-Ks (bar D below). The date page lists ten lines and five ``honorable mentions'', so something
+must decide which companies are read first. That decision is the \emph{read order}, and it is made by a small model
+running on the user's own machine. Nothing on a page is generated text: the models score and rank, and every line
+quotes the filing.
+
+\subsection{Choosing a teacher}
+Four candidate readers were measured on development firm days before any was chosen. The measure was the mean
+reciprocal rank (MRR) of the company whose event the day is remembered for, and the bar was to ``rescue'' at least four
+of eight days that the rule-based order missed:
+
+\begin{center}
+\begin{tabular}{p{7.2cm}rr}
+\toprule
+Reader & MRR & Days rescued (of 8) \\
+\midrule
+Laya, the published checkpoint (ModernBERT-large, 421M) & 0.258 & 1 \\
+Claude Haiku & 0.574 & 1 \\
+Elephant-1 (9B), two input lengths & 0.481, 0.586 & 1, 3 \\
+Mammoth-1 (27B), short input & 0.588 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+None met the rescue bar. Mammoth-1 ranked best, but a 27B model needs far more than the 6 GB of graphics memory on the author's laptop (about 14 GB
+even at 4-bit precision). The
+author's decision (5 December 2026) was to let Mammoth-1 teach and Laya learn.
+
+\subsection{kaiju-distill-1}
+Its order decides which filings become the date page's lines (Figure~\ref{fig:dateday}).
+
+\paragraph{Training.} The student is Laya's typed-decisions checkpoint (ModernBERT-large \cite{warner24}, 421M parameters), trained by distillation \cite{hinton15}. Mammoth-1
+read 53,241 8-Ks (the first 2,500 characters of each) from 120 full trading days between 2006 and 2025, plus a tail of
+rare-code and common-code filings from about 400 other days. Its raw score $z$ was kept, and the soft target was its probability at temperature 2,
+$\sigma(z/2)$; the student never saw a 0/1 label. Fifteen whole days were held out (5,210 filings). Every date within five trading days of
+sealed lists 1 to 6 (160 dates), the six calm quarters already used, and three quarters reserved for the calm test
+(2015Q3, 2018Q2, 2023Q3) were left out before the set was built. The loss was a soft binary
+cross-entropy at temperature 2 plus $0.5$ times a ListNet ranking term \cite{cao07}. Training ran on one A100 (40 GB) for two
+epochs: 3,416 steps in 3,224 seconds, with a parameter change $\lVert\Delta\theta\rVert=9.02$.
+
+\paragraph{The four bars, written before training.}
+\begin{description}[nosep]
+\item[A, fidelity] Spearman correlation with the teacher on the held-out days of at least $0.80$, and the same first
+company on at least 7 of 15 days. Result: $0.923$ (an untrained head gave $0.449$), and 10 of 15. The epoch kept was
+chosen on these same days, so A checks that the student learned its teacher; B and C are the tests.
+\item[B, calm days] On 60 calm days from three reserved quarters, at least ten more lines judged clearly serious than
+the published Laya checkpoint Kaiju used before, with McNemar's test \cite{mcnemar47} at $p<0.05$ for each of two judges. Result: 41 against 22 by Claude Haiku
+($p=1.0\times10^{-5}$) and 41 against 25 by a Gemini Flash model ($p=7\times10^{-5}$).
+\item[C, firm events] An MRR gain of at least $0.12$ over the same Laya checkpoint, on the firm events of sealed list 7
+and a companion sealed list (35 reachable of 37), by an exact Wilcoxon signed-rank test. Result: $0.339$
+against $0.188$ (better on 28 events, worse on 5, tied on 2; $p=9\times10^{-5}$). On the 32 events an independent
+check confirmed: $0.358$ against $0.204$ ($p=0.0003$).
+\item[D, speed] A 300-filing day in 30 seconds on an RTX 3060 laptop GPU. Result: 298 filings in 13.3 seconds, with
+2.37 GiB of graphics memory.
+\end{description}
+All four passed. The model was deployed on 6 December 2026 and is published under MIT, with Laya's Apache-2.0 notice,
+as \texttt{RoRoJon/kaiju-distill-1}. When it is not running, Kaiju falls back to the published Laya checkpoint; when
+neither is, the read order uses item codes alone and the page says so.
+

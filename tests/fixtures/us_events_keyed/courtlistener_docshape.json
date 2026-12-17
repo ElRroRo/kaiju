@@ -1,0 +1,4 @@
+{"results": [
+ {"cluster_id": 4700001, "caseName": "Acme Corp. v. Smith", "court": "Court of Appeals for the Second Circuit", "court_id": "ca2", "dateFiled": "2020-03-16", "docketNumber": "19-1234", "absolute_url": "/opinion/4700001/acme-corp-v-smith/", "citation": ["950 F.3d 100"], "status": "Published", "docket_id": 9000001},
+ {"cluster_id": 4700002, "caseName": "In re Widget Antitrust Litigation", "court": "United States District Court, N.D. California", "court_id": "cand", "dateFiled": "2020-03-16", "docketNumber": "3:18-cv-0001", "absolute_url": "/opinion/4700002/in-re-widget/", "citation": [], "status": "Published", "docket_id": 9000002}
+], "next": null}

@@ -1,0 +1,1477 @@
+{
+ "_fetched_utc": "2026-10-08T11:32:35",
+ "_note": "real responses, trimmed; see tools/record_fixtures.py lei_v2",
+ "submissions": {
+  "cik": "0000002488",
+  "name": "ADVANCED MICRO DEVICES INC",
+  "formerNames": [],
+  "addresses": {
+   "mailing": {
+    "street1": "2485 AUGUSTINE DRIVE",
+    "street2": null,
+    "city": "SANTA CLARA",
+    "stateOrCountry": "CA",
+    "zipCode": "95054",
+    "stateOrCountryDescription": "CA",
+    "isForeignLocation": 0,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   },
+   "business": {
+    "street1": "2485 AUGUSTINE DRIVE",
+    "street2": null,
+    "city": "SANTA CLARA",
+    "stateOrCountry": "CA",
+    "zipCode": "95054",
+    "stateOrCountryDescription": "CA",
+    "isForeignLocation": null,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   }
+  },
+  "stateOfIncorporation": "DE",
+  "lei": null,
+  "ein": "941692300",
+  "tickers": [
+   "AMD"
+  ],
+  "entityType": "operating"
+ },
+ "gleif_candidates": [
+  {
+   "type": "lei-records",
+   "id": "R2I72C950HOYXII45366",
+   "attributes": {
+    "lei": "R2I72C950HOYXII45366",
+    "entity": {
+     "legalName": {
+      "name": "ADVANCED MICRO DEVICES, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O THE CORPORATION TRUST COMPANY",
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "711524",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1969-05-01T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2012-06-06T15:52:00Z",
+     "lastUpdateDate": "2025-12-22T21:30:00Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2026-12-22T21:30:00Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "711524",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_de/711524",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "168864"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-parent-reporting-exception"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-children"
+     }
+    },
+    "ultimate-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-children"
+     }
+    },
+    "isins": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/isins"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "254900DJ3OGPLLLTLI50",
+   "attributes": {
+    "lei": "254900DJ3OGPLLLTLI50",
+    "entity": {
+     "legalName": {
+      "name": "AKEM INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O CORPORATION SERVICE COMPANY",
+       "251 LITTLE FALLS DRIVE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19808"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "655 Cortona Drive"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Westlake Hills",
+      "region": "US-TX",
+      "country": "US",
+      "postalCode": "78746"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "2486021",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2023-10-13T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-10-06T19:59:47Z",
+     "lastUpdateDate": "2026-10-06T19:59:47Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-10-06T19:59:47Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "2486021",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": null,
+    "conformityFlag": null
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900DJ3OGPLLLTLI50"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "984500BZDAA13AD97011",
+   "attributes": {
+    "lei": "984500BZDAA13AD97011",
+    "entity": {
+     "legalName": {
+      "name": "ANCHORZERO, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "3500 S DUPONT HWY"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o INCORPORATING SERVICES, LTD.",
+      "city": "DOVER",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19901"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "221 River St, Floor 9"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Hoboken",
+      "region": "US-NJ",
+      "country": "US",
+      "postalCode": "07030"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6352105",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2021-11-03T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-10-06T06:45:34Z",
+     "lastUpdateDate": "2026-10-06T06:47:07Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-10-06T06:45:37Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6352105",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": null,
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/984500BZDAA13AD97011"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "2549007ON8V04J1WTN89",
+   "attributes": {
+    "lei": "2549007ON8V04J1WTN89",
+    "entity": {
+     "legalName": {
+      "name": "ASSURED INC.",
+      "language": "en"
+     },
+     "otherNames": [
+      {
+       "name": "Assured Allies",
+       "language": "en",
+       "type": "TRADING_OR_OPERATING_NAME"
+      }
+     ],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O COGENCY GLOBAL INC.",
+       "850 NEW BURTON ROAD",
+       "SUITE 201"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "DOVER",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19904"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "160 Gould",
+       "Suite 207"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Needham",
+      "region": "US-MA",
+      "country": "US",
+      "postalCode": "02494"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6535423",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2017-09-07T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-10-05T13:03:25Z",
+     "lastUpdateDate": "2026-10-05T13:03:25Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-10-05T13:03:25Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6535423",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": null,
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/2549007ON8V04J1WTN89"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "984500F964CC94S77966",
+   "attributes": {
+    "lei": "984500F964CC94S77966",
+    "entity": {
+     "legalName": {
+      "name": "MOVIONE, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "16192 COASTAL HWY"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o HARVARD BUSINESS SERVICES, INC.",
+      "city": "LEWES",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19958"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "16192 COASTAL HWY"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o HARVARD BUSINESS SERVICES, INC.",
+      "city": "LEWES",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19958"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6517393",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2022-01-04T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-10-01T19:43:33Z",
+     "lastUpdateDate": "2026-10-01T19:43:33Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-10-01T19:43:35Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6517393",
+     "otherValidationAuthorities": [
+      {
+       "validatedAt": {
+        "id": "RA000628"
+       },
+       "validatedAs": "6478332"
+      }
+     ]
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1823512715"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/984500F964CC94S77966"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "9845005T295915298705",
+   "attributes": {
+    "lei": "9845005T295915298705",
+    "entity": {
+     "legalName": {
+      "name": "POLLYEX, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER 1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o THE CORPORATION TRUST COMPANY",
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER 1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o THE CORPORATION TRUST COMPANY",
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6370389",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2017-04-05T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-29T15:38:03Z",
+     "lastUpdateDate": "2026-09-29T15:38:03Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-29T15:38:06Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6370389",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "637737943"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/9845005T295915298705"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "25490033HP90G4XWGT75",
+   "attributes": {
+    "lei": "25490033HP90G4XWGT75",
+    "entity": {
+     "legalName": {
+      "name": "VALA INC.",
+      "language": "en"
+     },
+     "otherNames": [
+      {
+       "name": "CWIZ, INC.",
+       "language": "en",
+       "type": "PREVIOUS_LEGAL_NAME"
+      }
+     ],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O HARVARD BUSINESS SERVICES, INC.",
+       "16192 COASTAL HWY"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "LEWES",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19958"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "53325 AVENIDA MADERO"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "LA QUINTA",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "92253"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "10108017",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2025-02-21T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": [
+      {
+       "groupType": "STANDALONE",
+       "events": [
+        {
+         "validationDocuments": "SUPPORTING_DOCUMENTS",
+         "effectiveDate": "2025-04-07T00:00:00Z",
+         "recordedDate": "2026-09-29T00:00:00Z",
+         "type": "CHANGE_LEGAL_NAME",
+         "status": "COMPLETED"
+        }
+       ]
+      }
+     ]
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-29T08:23:35Z",
+     "lastUpdateDate": "2026-09-29T08:23:35Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-29T08:23:35Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "10108017",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1976005408"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/25490033HP90G4XWGT75"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "254900X5VC354SQ62Q56",
+   "attributes": {
+    "lei": "254900X5VC354SQ62Q56",
+    "entity": {
+     "legalName": {
+      "name": "FULLSTORY, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O CORPORATION SERVICE COMPANY",
+       "251 LITTLE FALLS DRIVE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19808"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "1745 PEACHTREE ST NE STE N"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "ATLANTA",
+      "region": "US-GA",
+      "country": "US",
+      "postalCode": "30309"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "5125369",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2012-05-02T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-28T14:51:11Z",
+     "lastUpdateDate": "2026-09-28T14:51:11Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-28T14:51:11Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "5125369",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "268383288"
+    ],
+    "conformityFlag": "NON_CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900X5VC354SQ62Q56"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "2549004Q3FKT3MQ8CC30",
+   "attributes": {
+    "lei": "2549004Q3FKT3MQ8CC30",
+    "entity": {
+     "legalName": {
+      "name": "MurrCloud Inc.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O LEGALINC CORPORATE SERVICES INC.",
+       "131 CONTINENTAL DRIVE",
+       "SUITE 305"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "NEWARK",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19713"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "131 Continental Dr",
+       "Suite 305"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Newark",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19713"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "10640785",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2026-05-28T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-28T14:29:29Z",
+     "lastUpdateDate": "2026-09-28T14:29:29Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-28T14:29:29Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "10640785",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "2023577998"
+    ],
+    "conformityFlag": "NON_CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/2549004Q3FKT3MQ8CC30"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "5299000V5SUHRBPEUA93",
+   "attributes": {
+    "lei": "5299000V5SUHRBPEUA93",
+    "entity": {
+     "legalName": {
+      "name": "TILLY'S, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "c/o CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19808"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "c/o CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19808"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "4782013",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2011-05-03T22:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-28T09:50:54Z",
+     "lastUpdateDate": "2026-09-28T09:50:55Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-28T09:50:54Z",
+     "managingLou": "5299000J2N45DDNE4Y28",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "4782013",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "4307505"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/5299000V5SUHRBPEUA93"
+   }
+  }
+ ],
+ "wikidata_corroboration": {
+  "R2I72C950HOYXII45366": "Q128896"
+ },
+ "gleif_by_lei": [
+  {
+   "type": "lei-records",
+   "id": "R2I72C950HOYXII45366",
+   "attributes": {
+    "lei": "R2I72C950HOYXII45366",
+    "entity": {
+     "legalName": {
+      "name": "ADVANCED MICRO DEVICES, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O THE CORPORATION TRUST COMPANY",
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "711524",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1969-05-01T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2012-06-06T15:52:00Z",
+     "lastUpdateDate": "2025-12-22T21:30:00Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2026-12-22T21:30:00Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "711524",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_de/711524",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "168864"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-parent-reporting-exception"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-children"
+     }
+    },
+    "ultimate-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-children"
+     }
+    },
+    "isins": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/isins"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366"
+   }
+  }
+ ]
+}

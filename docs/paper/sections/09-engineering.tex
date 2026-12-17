@@ -1,0 +1,66 @@
+\section{Engineering}\label{sec:engineering}
+
+Kaiju is a Python package (\texttt{kaiju-macro}) with a local web server, Parquet files and DuckDB as the query engine.
+It needs no database server, no account and no paid data; a few sources ask for a free key. Continuous integration
+tests a clean install on Linux, Windows and macOS for every pull request and release tag; clean installs by hand were
+done on Linux and Windows, and macOS has not been tried by hand.
+
+\subsection{The nightly jobs}
+Data arrives through jobs that run every night, among them:
+\begin{enumerate}[nosep]
+\item \textbf{finviz}: industry and sector prices from Finviz's public pages (switched on only in the author's build; its
+terms are tier C);
+\item \textbf{snapshot}: every numeric source whose release is due;
+\item \textbf{capture}: the day's documents, the 8-K index first, then the incremental event build;
+\item \textbf{quarters}: the quarter pages, with the burst test over the quarter's trading days;
+\item \textbf{preload}: the pages most likely to be opened next (below);
+\item \textbf{refit} on Sundays: every fitted edge and the spillover index (Section~\ref{sec:graph}).
+\end{enumerate}
+Every install, the author's included, runs them locally through the operating system's own scheduler (systemd timers, Task Scheduler or
+launchd), installed by one runner so the three systems cannot drift apart.
+
+\subsection{Where the readers run}
+The two readers of Section~\ref{sec:readers} run on the user's own computer by default, and the first download
+installs them there; Setup's only other choice is to switch them off. A separate process holds the models in
+its own Python environment, one at a time on a graphics card under 8 GB, and a day's filings go to it in batches of
+300. The readers start when a day that was never read is opened and stop 15 seconds after the last day is read; each day's reading is kept, so a day is read once.
+With the readers off, filings are ordered by their item codes alone and the page says so.
+
+Measured on 11 December 2026: on the RTX 3060, the new local reader gave the
+same scores as the service it replaced, to five decimals, on 76 8-Ks of 4 December 2026; its small-group answers
+differed by at most 0.0036, with none near the 0.50 bar.
+
+\subsection{Speed}
+The release pass rebuilt the slow paths. Every change had to return the same output as before, checked on real days;
+differences at floating-point noise were accepted, but never a changed number on screen, ranking or significance flag.
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Page or job & Before & What changed \\
+\midrule
+A day on the date page & 14--28 s & last ten trading days preloaded \\
+Across days (nine days) & about 178 s & preloaded with the days \\
+Today's scan after a restart & 57 s & saved to disk and preloaded \\
+Upkeep (release calendar) & 38--39 s & a narrow query; preloaded \\
+An entity page & about 5 s & first five economies preloaded \\
+Weekly refit & 3,731 s & 146 s, direct regressions and batched writes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Preloaded files record the store state they were built from and are used only if it still matches. A rewound request
+never uses them. The event build became incremental: one file per calendar quarter, rewritten only when its rows
+change. Its parity test compared 6,959,227 events and 5,022,778 members with the full rebuild, including reads
+rewound to 15 September 2008, 30 June 2024 and 1 December 2026, and found no difference. (It ran on the test store, whose counts differ slightly from the live store's in
+Section~\ref{sec:text}.)
+
+The ``before'' timings were measured on the live server on 9 December 2026 (the development repository's records),
+the refit's in September 2026 (the release before the speed-up). A preloaded page is read from a file and answers in
+milliseconds; the nightly preload started after this paper's measurements, so no ``after'' timing on the live server is claimed here.
+
+\subsection{Tests}
+The suite held 1,349 tests on 17 December 2026: 1,347 passed and 2 were skipped. It covers the as-of read, the
+statistics in this paper (the scan's families and their FDR step, projections, connectedness, the explain ranking,
+scenarios) and the event build's parity. A separate browser check
+(\texttt{tools/check\_ui.py}) confirms that no page contacts another server and that a check changes nothing.

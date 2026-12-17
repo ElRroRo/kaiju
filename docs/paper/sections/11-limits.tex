@@ -1,0 +1,43 @@
+\section{Limits}\label{sec:limits}
+
+\paragraph{The scan loses power as the store grows.} Section~\ref{sec:episodes} showed that the empirical $p$-value's
+floor of $1/1000$ caps what Benjamini--Hochberg can clear: about one series in a hundred must sit at its floor at once.
+On the store of 9 December 2026 (16,555 series tested) that is about 166 series, so only a crisis on the scale of September 2008 clears. Three changes would
+restore power, and each has a cost:
+\begin{itemize}[nosep]
+\item a longer history per series lowers the floor, but most monthly series have far fewer than 1,000 observations (the median is 316), so the
+floor is set by the data and not by a parameter;
+\item a parametric tail fitted to the history (a generalised Pareto beyond a high quantile) can give $p$ below the
+floor, at the price of the very assumption the empirical form was adopted to avoid;
+\item testing smaller families (one per source, or per economy) raises power in each, at the price of more families
+and a weaker statement about the whole.
+\end{itemize}
+None is in this release. The scan's answer stays honest: when nothing clears, it says so.
+
+\paragraph{Explaining a move is weak outside monetary policy.} The explain ranking's weights are defaults that were never fitted.
+It names the FOMC meeting reliably and little else; in September 2008 it missed the AIG rescue for the VIX. The explain tools
+tell an agent that their ranking is a baseline, not a causal claim.
+
+\paragraph{The text layer is bounded by its sources.} On sealed list 6, 17 of 26 missed events were acts of offices
+Kaiju did not read. Reading more of them (rounds 3 and 3b) gained one event on list 9 and did not ship. The release
+reads US text only; foreign text is held but hidden.
+
+\paragraph{Text and numbers do not yet meet.} The one measured bridge (Section~\ref{sec:validation}) found that the date
+page's lines do not name the industries that move better than chance. The graph's links from a line to an industry
+fund are drawn, not tested.
+
+\paragraph{Structure is not rewound.} Edges carry their own history, but it begins in August 2026, when the graph was
+first built: rewinding it to 2008 would empty every page. The screens and the structural agent tools therefore read
+which economy a series describes, the input--output shares and the spillover index as of today, and say so when the
+session is rewound. A rewound scan is vintage-correct in its numbers, not in the map it places them on.
+
+\paragraph{Small, model-written tests.} Each sealed list holds 25 to 40 events, written by a language model and checked by
+two independent verifier runs of another. The lists are small, so a gain of one or two events is within noise, and a model writing events may favour
+events that models find easy. Judged scores used two model families, which agreed on nearly every item, but neither is
+a human reader.
+
+\paragraph{Not measured.} No nowcast accuracy, no forecasting performance and no trading result is claimed here. The
+spillover index has no significance test. Scenarios give timing, never size.
+
+\paragraph{Data terms.} Kaiju's licence covers its code. Many sources' own terms limit reuse, and 14 of them forbid
+automated access or keeping a copy; those are off in a new install.

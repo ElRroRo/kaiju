@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju setup</title>
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/date.css">
+<style>
+/* direction: the RoRo signature, Kaiju v1 accepted set; the setup screen as accepted 1 November 2026, built live */
+body { overflow: auto; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 8px; padding: 8px; max-width: 1480px; margin: 0 auto; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--frame); border-radius: var(--r2); }
+.body { padding: 18px 22px 22px; }
+h2 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+.lede { color: var(--ink-2); margin: 0 0 18px; max-width: 70ch; }
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+ol.steps > li { counter-increment: st; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--frame); }
+ol.steps > li::before { content: counter(st); width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--frame-2); display: grid; place-items: center; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+ol.steps > li.ok::before { content: "\2713"; border-color: var(--up); color: var(--up); }
+.st > b { display: block; font-size: 14px; margin-bottom: 2px; }
+.st > span { display: block; color: var(--ink-2); max-width: 75ch; }
+.field { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+input[type=text], input[type=password] { font: 400 13px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 6px 8px; min-width: 0; }
+input[type=text] { flex: 1 1 340px; max-width: 520px; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--att); outline-offset: 1px; }
+button.sec, button.go { font: 500 12.5px var(--sans); border-radius: var(--r2); padding: 6px 12px; cursor: pointer; }
+button.sec { color: var(--ink); background: transparent; border: 1px solid var(--frame-2); }
+button.sec:hover { border-color: var(--att); }
+button.go { color: var(--bg); background: var(--ink); border: 1px solid var(--ink); font-weight: 600; }
+button.go:disabled { background: var(--frame-2); border-color: var(--frame-2); color: var(--ink-2); cursor: default; }
+.muted { color: var(--mute); font-size: 12px; }
+.warn { color: var(--warn); font-size: 12px; }
+.src { margin-top: 10px; }
+.src td { height: auto; padding: 7px 8px; vertical-align: top; white-space: normal; }
+.src .nm small { display: block; color: var(--mute); font-size: 11.5px; }
+.src .terms { margin-top: 4px; color: var(--ink-2); font-size: 12px; max-width: 70ch; }
+.src input[type=password] { width: 200px; }
+.src input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--ink); margin-top: 2px; }
+.more { margin-top: 8px; }
+pre.cfg { font: 500 11.5px/1.5 var(--code); color: var(--ink-2); background: var(--bg); border: 1px solid var(--frame); border-radius: var(--r2); padding: 10px 12px; margin: 10px 0 0; overflow-x: auto; white-space: pre; }
+.prog { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 150px; gap: 4px 10px; align-items: center; font-size: 12px; }
+.prog .tr { height: 6px; background: var(--frame); border-radius: 3px; overflow: hidden; }
+.prog .tr i { display: block; height: 100%; background: var(--ink-2); }
+.prog .tr i.run { background: var(--att); }
+.prog .s { color: var(--ink-2); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prog .s.bad { color: var(--down); }
+.side .body { padding: 16px 18px; }
+.total { font-size: 34px; font-weight: 700; line-height: 1.05; }
+.total small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-2); margin-top: 2px; }
+.bars { margin-top: 14px; display: grid; gap: 3px; }
+.bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 46px; gap: 8px; align-items: center; font-size: 11.5px; }
+.bar > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.bar .t { display: block; height: 6px; background: var(--frame); border-radius: 1px; } .bar .t i { display: block; height: 100%; background: var(--ink-2); border-radius: 1px; }
+.bar.off > span:first-child { color: var(--mute); } .bar.off .t i { background: var(--frame-2); }
+.bar .n { text-align: right; color: var(--mute); }
+.sum { margin-top: 12px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+.err { color: var(--down); }
+.rd { margin-top: 10px; display: grid; gap: 6px; max-width: 78ch; }
+.rd .chk { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 12.5px; }
+.rd .chk > i { font-style: normal; font-weight: 700; color: var(--mute); }
+.rd .chk.y > i { color: var(--up); }
+.rd .chk.n > i { color: var(--down); }
+.rd .chk > em { font-style: normal; color: var(--ink-2); white-space: nowrap; }
+.rd p { margin: 2px 0 0; color: var(--ink-2); font-size: 12.5px; }
+.rd code { font: 500 12px var(--code); }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); } .prog { grid-template-columns: minmax(0, 1fr) 90px; } .prog .tr { display: none; } }
+</style></head>
+<body>
+<header class="top">
+  <h1>Kaiju</h1>
+  <span class="verdict" id="verdict">Setting up</span>
+  <span class="sp"></span>
+  <span class="asof" id="file"></span>
+</header>
+<main class="wrap">
+  <section class="card"><div class="body">
+    <h2>Set up Kaiju</h2>
+    <p class="lede">Six steps. Everything here is saved in one settings file on this computer, and can be changed later on this screen or in the file. Keys stay on this computer.</p>
+    <p class="err" id="err" hidden></p>
+    <ol class="steps">
+      <li id="s1"><div class="st"><b>Where Kaiju keeps its store</b><span>Every number Kaiju downloads is kept here with the date it was seen, so it can show any past day as it looked then. On one full install the numbers take about 3 GB; company filing text, if you add it later, takes far more (23 GB there).</span>
+        <div class="field"><input type="text" id="path" aria-label="Store folder"><button class="sec" id="path-ok">Use this folder</button><span class="muted" id="path-note"></span></div></div></li>
+      <li id="s2"><div class="st"><b>Which sources to download</b><span>Most need no key. A few do; each has a link to the page where you get one, free. Sources whose terms limit what a tool may do with their data start switched off: read the quoted terms, then decide.</span>
+        <table class="src"><tbody id="src"></tbody></table>
+        <div class="field"><button class="sec" id="more"></button><button class="sec" id="src-ok">Save sources and keys</button><span class="muted" id="src-note"></span></div></div></li>
+      <li id="s3"><div class="st"><b>Two more settings</b><span>A contact for automated requests, and the folder a canvas is written to when you publish it. SEC refuses requests that do not name a contact, so the three SEC sources need one; other offices only like to see it.</span>
+        <div class="field"><input type="text" id="contact" placeholder="Contact for requests, for example you@example.org (needed for SEC)" aria-label="Contact"></div>
+        <div class="field"><input type="text" id="notes" placeholder="Folder for published canvases, for example ~/Notes/Kaiju (optional)" aria-label="Notes folder"><button class="sec" id="opt-ok">Save</button><span class="muted" id="opt-note"></span></div></div></li>
+      <li id="sr"><div class="st"><b>Kaiju's filing readers</b><span>Two small models read a day's 8-Ks: Kaiju's own reader puts the filings in order of how serious they read, and Laya decides whether a few companies saying the same new thing deserve a line. They run on this computer; the first download installs them. Without them a day's lines come from item codes alone, and the page says so.</span>
+        <div class="field"><div class="seg" id="rmode"><button data-rmode="local" aria-pressed="false">This computer (default)</button><button data-rmode="off" aria-pressed="false">Off</button></div><button class="sec" id="rmode-ok">Use this</button><span class="muted" id="rmode-note"></span></div>
+        <div class="rd" id="rd"></div></div></li>
+      <li id="s4"><div class="st"><b>Let your agents read Kaiju</b><span>Kaiju answers agents over MCP. They can read everything and change nothing: anything they want to change waits for you. Copy the block for the client you use.</span>
+        <div class="field"><div class="seg" id="cli"><button data-cli="code" aria-pressed="true">Claude Code</button><button data-cli="desktop" aria-pressed="false">Claude Desktop</button><button data-cli="gemini" aria-pressed="false">Gemini CLI</button></div><button class="sec" id="copy">Copy</button><span class="muted" id="copied"></span></div>
+        <pre class="cfg" id="cfg"></pre></div></li>
+      <li id="s5"><div class="st"><b>The first download</b><span>Kaiju fetches each switched-on source's full history once, one source at a time; large sources take a while. Revision history starts today: from now on, every restated number is kept beside what it replaced. Kaiju can stay open while it runs, and closing this page does not stop it.</span>
+        <div class="field"><button class="go" id="start">Start the first download</button><span class="muted" id="start-note"></span></div>
+        <div class="prog" id="prog"></div></div></li>
+    </ol>
+  </div></section>
+  <aside class="card side"><div class="body">
+    <div class="total" id="total"></div>
+    <div class="sum" id="sumtext"></div>
+    <div class="bars" id="bars"></div>
+  </div></aside>
+</main>
+<footer class="foot"><span id="foot"></span></footer>
+<script src="/static/setup.js"></script>
+</body></html>

@@ -1,0 +1,85 @@
+\section{Validation}\label{sec:validation}
+
+Every rule in Sections~\ref{sec:text} and~\ref{sec:readers} was tuned on development days. A score on the same days
+that chose the rules says little, so the text layer was judged on \emph{sealed lists}: events written by another model
+before any run, frozen by a SHA-256 hash, and opened once by a script. Each list has a gate written before the list
+existed. A list that has been run becomes development data, and a failed gate means the change does not ship.
+
+\subsection{The sealed lists}
+A list holds 40 events from many years, at most five a year: 16 industry events, 12 firm events, 8 policy events and
+4 control days on which nothing happened. Two independent checkers (Claude Haiku) verified each event against public
+sources before the run, and results are reported both for all events and for the confirmed subset. An event counts
+as found on a \emph{strict match}: the event's company or office, and its act, are on the date page's ten lines.
+
+\begin{center}
+\begin{tabular}{p{2.2cm}p{4.7cm}p{6.6cm}}
+\toprule
+List & What it tested & Result \\
+\midrule
+2--4 & development & alpha 1 found 21 of 54 events on record (22 after a later repair of the Fed statements), official
+releases alone 14 \\
+5 & round 1 against alpha 1 & \textbf{failed}: 9 against 7, at least 11 needed \\
+6 & round 2 against alpha 1 & \textbf{failed}: 10 against 7, at least 11 needed. 17 of the 26 misses were acts of
+offices Kaiju did not read \\
+7 + 25 firm events & the distilled reader (bar C) & \textbf{passed}: MRR $0.339$ against $0.188$; ten lines 15 against 14 \\
+8 (25 firm events) & five honorable mentions below the ten lines & \textbf{passed}: the mentions added 6 events where
+chance gives $0.25$ (exact $p=6.5\times10^{-8}$) \\
+9 & rounds 3 and 3b: more offices read & \textbf{failed}: 13 against 12, at least 14 needed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On lists 5, 6, 7 and 9, no version claimed a control day. Round 2 was already live when list 6 was run, and it
+stays: it keeps round 1's gain of three events over alpha 1 on list 6, on the strict match and on a blind judged score, without
+more alarms on calm days. Rounds 3 and 3b, which read courts, the CDC, the EPA and several trade and energy offices,
+did not ship.
+
+\subsection{Calm days}
+A reader that finds more events by raising more alarms has learned nothing. Each change was also run on calm days with
+nothing to find, and had to raise no more alarms than the version before it. On 60 calm days from fresh quarters, the
+phrase test raised alarms on 6 days and the small-group lines appeared on 5 days (budget 15). One alarm was news: on 7
+May 2024 fourteen companies' filings said the SEC had barred their auditor, BF Borgers. It is still counted as an
+alarm. On the calm days of the list-9 run, the
+new rounds and the shipped reader raised the same numbers: phrase alarms on 4 days and small-group lines on 11 days each.
+
+\subsection{Do the lines meet the numbers?}
+A line that names a filer is linked on the date page's graph to the filer's industry fund. Whether that link carries
+information was measured once (6 December 2026): on 293 trading days of five development quarters, a fund ``moved''
+when its log return minus the S\&P 500's was at least 2.5 times its standard deviation over the year before. Of the 67
+(day, fund) pairs where a fund moved, the ten lines named a filer in that industry in 16, against 16.1 expected for ten
+random companies of the same day ($p=0.57$). With the mentions it was 25 against 21.6 ($p=0.19$). The lines do not predict which industries move, and the release does
+not claim they do.
+
+\subsection{Five episodes}\label{sec:episodes}
+The whole system was run as it would have been on the last day of five months: June 2001, September 2008, August
+2011, March 2020 and June 2022, on a copy of the store, with the code of this release. For each date the scan ran rewound,
+the top ten tiles were explained, and one or more landmark events were checked
+(\texttt{docs/\allowbreak research/\allowbreak five-episodes-2026-12/}).
+
+\begin{center}
+\begin{tabular}{lrcrc}
+\toprule
+Episode & Tested & FDR cleared & Stopped series & Fed/Treasury event in top 3 \\
+\midrule
+June 2001 & 342 & no & 9 & 9 of 10 tiles \\
+September 2008 & 599 & \textbf{yes, 57} & 9 & 0 of 10 \\
+August 2011 & 765 & no & 7 & 2 of 10 \\
+March 2020 & 2,353 & no & 9 & 4 of 10 \\
+June 2022 & 3,102 & no & 10 & 0 of 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The scan.} Only September 2008 cleared FDR. March 2020 did not. This is structural, not bad luck (Figure~\ref{fig:fdr}): with every $p$ at least $1/1000$,
+Benjamini--Hochberg at $q=0.10$ clears nothing until about one series in a hundred sits at its floor together. That
+is about 6 of 599 series in September 2008 and about 24 of 2,353 in March 2020. On the live store it is about 166 of
+16,555. The scan's results are honest but its power falls as the store grows. Section~\ref{sec:limits} discusses the
+options.
+
+\paragraph{Explaining a move.} Asked to explain the 2-year Treasury yield on an FOMC day, Kaiju ranked the meeting first
+in all six cases. Elsewhere the word-overlap ranking often returns unrelated documents: in September 2008 a paediatric
+trial registration came first for the Treasury moves, and the Federal Reserve's loan to AIG was not in the top 50 for
+the VIX, although it was in the store.
+
+\paragraph{The date reader.} It found 13 significant episodes of many companies filing the same item in March 2020
+(and 3 mechanical ones), and one in September 2008. It found nothing in the other three months.

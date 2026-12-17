@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaiju date</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The date room: redesign round 1, take A (three columns), picked by the owner on 4 December 2026.
+     Prototype and its checks: docs/design/r1/. -->
+<link rel="stylesheet" href="/static/date.css"><link rel="stylesheet" href="/static/wait.css"></head>
+<body>
+<header class="top" id="top"></header>
+<main class="wall">
+  <section class="panel" id="p-lines"><div class="ph"></div><div class="pb"></div></section>
+  <section class="panel" id="p-graph"><div class="ph"></div><div class="pb" style="overflow:hidden"><svg id="graph" role="img" aria-label="The day's graph"></svg></div><div class="legend"></div></section>
+  <section class="panel" id="p-detail"><div class="ph"><h2>Selected</h2></div><div class="pb"></div></section>
+  <section class="panel" id="p-moves"><div class="ph"><h2>What moved in the markets</h2><span class="sub"></span></div><div class="pb"></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<div class="pop" id="pop"><h3>How good this is (alpha 1, measured on dates it had never seen)</h3><ul>
+<li>Finding the day's event: on three lists of 18 real events written by others, the ten lines named the event in 21 of 54. A plain list of that day's official releases named 14, rare filings alone 10.</li>
+<li>False alarms: about one calm day in nine raises an alarm (7 of 60; the limit was 6).</li>
+<li>Wording: every quote checked (87) stands word for word in its source.</li>
+<li>The day's graph counts companies by the industry they file under (SEC SIC code). The tie from an industry to a sector fund is Kaiju's own table, an approximation, not the fund's holdings.</li>
+<li>So: a reading aid that puts the day's official acts and rare filings in order. It does not reliably name what happened.</li></ul></div>
+<script src="/static/wait.js"></script><script src="/static/months.js"></script>
+<script src="/static/date.js"></script>
+</body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Spillover</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, .9fr); grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); }
+#p-map { grid-column: 1 / 3; grid-row: 1; } #p-link { grid-column: 3; grid-row: 1; } #p-net { grid-column: 1; grid-row: 2; } #p-fam { grid-column: 2; grid-row: 2; } #p-links { grid-column: 3; grid-row: 2; }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+#map { height: 100%; padding: 4px 8px; position: relative; } #map path.land { cursor: pointer; } #map path.land:hover { stroke: var(--ink-2); } #map path.land.on { stroke: var(--att); stroke-width: 1.4; }
+#map .arc { fill: none; stroke: var(--ink); stroke-opacity: .45; cursor: pointer; } #map .arc:hover { stroke-opacity: .85; } #map .arc.on { stroke: var(--att); stroke-opacity: 1; }
+#map .hit:hover + .arc { stroke-opacity: 1; stroke-width: 2.6; }
+#links tr { cursor: pointer; } #links tr:hover td { background: color-mix(in oklab, var(--ink) 4%, transparent); } #links tr.on td { background: color-mix(in oklab, var(--att) 10%, transparent); } #links tr.on td:first-child { box-shadow: inset 2px 0 0 var(--att); }
+.strip { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--frame); }
+.strip .big { font-size: 18px; font-weight: 600; } .strip .big small { display: block; font-size: 11px; color: var(--mute); font-weight: 400; }
+.strip svg { width: 100%; height: 40px; display: block; }
+.lk { padding: 10px 12px; display: grid; gap: 10px; }
+.lk .say { font-size: 13px; color: var(--ink); line-height: 1.45; max-width: 70ch; } .lk .say b { font-weight: 600; }
+.lk .ser { display: grid; gap: 2px; } .lk .ser .nm { font-size: 12.5px; color: var(--ink-2); } .lk .ser svg { width: 100%; height: 56px; display: block; }
+.lk .more { font-size: 12px; color: var(--mute); }
+.key { position: absolute; left: 14px; bottom: 10px; display: flex; gap: 14px; font-size: 11.5px; color: var(--mute); }
+.key i { display: inline-block; width: 22px; height: 8px; border-radius: 1px; margin-right: 6px; vertical-align: 0; }
+.tci { padding: 10px 12px; display: grid; gap: 8px; height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; }
+.tci .big { font-size: 26px; font-weight: 600; } .tci .big small { font-size: 12.5px; color: var(--mute); font-weight: 400; margin-left: 8px; }
+.tci svg { width: 100%; height: 100%; display: block; }
+.netrow { display: grid; grid-template-columns: minmax(0, 1fr) 150px 52px; gap: 10px; align-items: center; height: 26px; padding: 0 12px; cursor: default; }
+.netrow .lb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.netrow .bar { position: relative; height: 10px; } .netrow .bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--frame-2); }
+.netrow .bar i { position: absolute; top: 0; height: 100%; border-radius: 1px; }
+.netrow .n { text-align: right; color: var(--ink-2); }
+.netrow.dim { opacity: .35; }
+.heat td { text-align: right; padding: 0 5px; height: 28px; }
+.heat th { padding: 6px 5px; }
+.heat th.r { text-align: left; color: var(--ink-2); position: static; }
+.caveat { max-width: 72ch; padding: 8px 12px; font-size: 12px; color: var(--ink-2); border-bottom: 1px solid var(--frame); max-width: 76ch; }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-map"><div class="ph"><h2>Who sends, who receives</h2><span class="sub" id="map-sub"></span><span class="sp"></span><button class="act" id="map-clear" hidden>Every place</button><div class="seg" id="arcseg"><button data-arcs="1" aria-pressed="true">Links</button></div><button class="act" data-max="p-map">Expand</button></div><div class="pb" id="map"></div></section>
+  <section class="panel" id="p-link"><div class="ph"><h2>The spillover</h2><span class="sub">click a line on the map or a row in strongest links</span><span class="sp"></span></div><div class="pb"><div id="tci"></div><div id="link"></div></div></section>
+  <section class="panel" id="p-net"><div class="ph"><h2>Net senders and receivers</h2><span class="sub" id="net-sub"></span><span class="sp"></span><button class="act" data-max="p-net">Expand</button></div><div class="pb" id="net"></div></section>
+  <section class="panel" id="p-fam"><div class="ph"><h2>Between families</h2><span class="sub">share of each row's forecast variance that comes from each column</span><span class="sp"></span><button class="act" data-max="p-fam">Expand</button></div><div class="pb" id="fam"></div></section>
+  <section class="panel" id="p-links"><div class="ph"><h2>Strongest links</h2><span class="sp"></span><button class="act" data-max="p-links">Expand</button></div><div class="pb" id="links"></div></section>
+</main>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot(["conn"], async () => {
+if (!CONN || CONN.error || CONN.tci == null) {
+  emptyScreen("Spillover", "No spillover estimate yet", "Kaiju has no spillover estimate in this store yet. It is built by the weekly refit, which runs on Sundays and once at the end of the first download. If the first download has just finished, it may still be building: reload in a few minutes. Its log is <code>logs/first-download.log</code> in the store folder.");
+  return;
+}
+// The two series behind each drawn link, by the codes the stored decomposition uses.
+{
+  const byCode = {};
+  [...(CONN.transmitters || []), ...(CONN.receivers || [])].forEach((n) => (byCode[n.code] = n));
+  const codes = [...new Set((CONN.strongest_links || []).flatMap((l) => [l.from, l.to]))];
+  Hold.show({ title: "Reading the strongest links", body: "The two series behind each link the spillover table draws, with their history.", expected: 8 });
+  await Promise.all(codes.filter((c) => !byCode[c]).map(async (c) => {
+    const r = await J("/api/series?limit=5&q=" + encodeURIComponent(c)).catch(() => ({ series: [] }));
+    const hit = (r.series || []).find((x) => x.source_code === c); if (hit) byCode[c] = hit;
+  }));
+  const ids = codes.map((c) => byCode[c] && byCode[c].series_id).filter((x) => x != null);
+  await loadDated(ids, 240); Hold.hide();
+  codes.forEach((c) => { const n = byCode[c]; if (n) K4.links[c] = { series_id: n.series_id, title: n.title, unit: n.unit, freq: n.freq, source: n.source, spark: K4.dated[String(n.series_id)] || [] }; });
+}
+const C = CONN, S = { place: null, arcs: true, link: 0 };
+const SEND = "var(--f-series)", RECV = "var(--f-revision)";
+$("#top").outerHTML = topbar("Spillover", "Spillover", `Total connectedness <b>${C.tci.toFixed(1)}%</b> over ${C.n_nodes} series; ${esc(C.rolling_note)}. Forecastability, not causation.`);
+$("#foot").outerHTML = footbar("Spillover").replace("</footer>", `<span>Stored decomposition, estimated ${esc(C.window_from)} to ${esc(C.window_to)}, as of ${esc(C.as_of)}. Forecastability, not causation.</span></footer>`);
+const nodes = C.transmitters.concat(C.receivers);
+const placeOfGroup = (g) => (g || "").split(" ")[0];
+function byPlace() {
+  const m = {}; nodes.forEach((n) => { if (!n.place) return; (m[n.place] = m[n.place] || { net: 0, k: 0 }); m[n.place].net += n.net; m[n.place].k++; });
+  return m;
+}
+function renderMap() {
+  const el = $("#map"), W = 640, H = 252, agg = byPlace(), mx = Math.max(1, ...Object.values(agg).map((v) => Math.abs(v.net)));
+  const px = ([lon, lat]) => [((lon + 180) / 360) * W, ((84 - lat) / 142) * H];
+  const ring = (r) => "M" + r.map((c) => px(c).map((n) => n.toFixed(1)).join(",")).join("L") + "Z";
+  const cent = {};
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">`;
+  WORLD.features.forEach((f) => {
+    const id = f.properties.code, g = f.geometry; if (!g) return;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    let best = null, ba = -1; polys.forEach((p) => { const pts = p[0].map(px); let a = 0; for (let i = 0; i < pts.length; i++) { const q = pts[(i + 1) % pts.length]; a += pts[i][0] * q[1] - q[0] * pts[i][1]; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = pts; } });
+    if (best) { let x = 0, y = 0; best.forEach((p) => { x += p[0]; y += p[1]; }); cent[id] = [x / best.length, y / best.length]; }
+    const v = agg[id], t = v ? Math.abs(v.net) / mx : 0;
+    const fill = v ? `color-mix(in oklab, ${v.net >= 0 ? SEND : RECV} ${(22 + 60 * Math.sqrt(t)).toFixed(0)}%, var(--panel-2))` : "var(--panel-2)";
+    s += `<path class="land${S.place === id ? " on" : ""}" d="${polys.map((p) => p.map(ring).join("")).join("")}" fill="${fill}" stroke="var(--frame)" stroke-width=".4" data-iso="${id}" data-name="${esc(f.properties.name)}" data-net="${v ? v.net.toFixed(1) : ""}" data-k="${v ? v.k : 0}"/>`;
+  });
+  // One arc per pair of places: several links between the same two economies
+  // (activity, energy, prices) would otherwise draw the same line, and only
+  // the top copy could be clicked. The arc opens the strongest of them.
+  const pairs = new Map();
+  C.strongest_links.forEach((l, idx) => { const k = placeOfGroup(l.from_group) + ">" + placeOfGroup(l.to_group); if (!pairs.has(k)) pairs.set(k, []); pairs.get(k).push(idx); });
+  if (S.arcs) [...pairs.values()].slice(0, 24).forEach((ids) => {
+    const l = C.strongest_links[ids[0]], idx = ids[0];
+    const a = cent[placeOfGroup(l.from_group)], b = cent[placeOfGroup(l.to_group)]; if (!a || !b || a === b) return;
+    // Bow to the left of the direction of travel, so A->B and B->A separate.
+    const dx = b[0] - a[0], dy = b[1] - a[1], mxp = (a[0] + b[0]) / 2 + dy * 0.25, myp = (a[1] + b[1]) / 2 - dx * 0.25;
+    const tipText = ids.map((i) => { const x = C.strongest_links[i]; return x.from_group + " \u2192 " + x.to_group + ": " + x.share.toFixed(1) + "%"; }).join("; ");
+    const on = ids.includes(S.link);
+    // A wide invisible twin takes the click: a 2 px line is too thin to hit.
+    s += `<path class="hit" data-link="${idx}" d="M${a[0]},${a[1]}Q${mxp},${myp} ${b[0]},${b[1]}" fill="none" stroke="transparent" stroke-width="8" style="cursor:pointer;pointer-events:stroke" data-tip="${esc(tipText)}"/>`;
+    s += `<path class="arc${on ? " on" : ""}" d="M${a[0]},${a[1]}Q${mxp},${myp} ${b[0]},${b[1]}" stroke-width="${(0.6 + l.share / 3).toFixed(2)}" style="pointer-events:none"/>`;
+  });
+  el.innerHTML = s + `</svg><div class="key"><span><i style="background:color-mix(in oklab, ${SEND} 70%, var(--panel-2))"></i>net sender</span><span><i style="background:color-mix(in oklab, ${RECV} 70%, var(--panel-2))"></i>net receiver</span><span>lines: the strongest directed links</span></div>`;
+  $("#map-sub").textContent = Object.keys(agg).length + " places among the " + (CONN.transmitters.length + CONN.receivers.length) + " largest senders and receivers";
+  $("#map-clear").hidden = !S.place;
+}
+// A strip, not a panel (owner, round 3): one number and its recent path.
+function renderTci() {
+  const r = C.rolling_tci, vals = r.map((x) => x.tci), lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 40;
+  const sorted = [...vals].sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)], last = r[r.length - 1];
+  const X = (i) => (i / (r.length - 1)) * (W - 4) + 2, Y = (v) => 4 + (1 - (v - lo) / (hi - lo || 1)) * (H - 8);
+  $("#tci").innerHTML = `<div class="strip" data-tip="${esc(C.rolling_note + ". " + C.caveat.split(".")[0] + ".")}"><div class="big">${last.tci.toFixed(1)}%<small>total connectedness, ${esc(last.date.slice(0, 7))}</small></div>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${Y(med)}" y2="${Y(med)}" stroke="var(--frame-2)"/><polyline fill="none" stroke="${SEND}" stroke-width="1.3" points="${r.map((x, i) => X(i).toFixed(1) + "," + Y(x.tci).toFixed(1)).join(" ")}"/><circle cx="${X(r.length - 1)}" cy="${Y(last.tci)}" r="2.5" fill="var(--att)"/><text x="${W - 2}" y="${Y(med) - 3}" text-anchor="end" fill="var(--mute)" font-size="9">median ${med.toFixed(1)}</text></svg></div>`;
+}
+function dated(series, col, w, h) {
+  const s = (series || []).filter((x) => x[1] != null); if (s.length < 2) return "";
+  const t0 = +new Date(s[0][0]), t1 = +new Date(s[s.length - 1][0]), v = s.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v);
+  const X = (t) => 2 + ((t - t0) / Math.max(1, t1 - t0)) * (w - 4), Y = (y) => 4 + (1 - (y - lo) / (hi - lo || 1)) * (h - 18);
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="1.3" points="${s.map((x) => X(+new Date(x[0])).toFixed(1) + "," + Y(x[1]).toFixed(1)).join(" ")}"/><text x="2" y="${h - 2}" fill="var(--mute)" font-size="9.5">${s[0][0].slice(0, 7)}</text><text x="${w - 2}" y="${h - 2}" text-anchor="end" fill="var(--mute)" font-size="9.5">${s[s.length - 1][0].slice(0, 7)}</text></svg>`;
+}
+// What one link IS: the two series, the share, and what the share means.
+function renderLink() {
+  const l = C.strongest_links[S.link] || C.strongest_links[0]; if (!l) { $("#link").innerHTML = ""; return; }
+  const a = K4.links[l.from] || {}, b = K4.links[l.to] || {};
+  const pk = (x) => placeOfGroup(x.from_group) + ">" + placeOfGroup(x.to_group);
+  const same = C.strongest_links.filter((x) => x !== l && pk(x) === pk(l));
+  const more = C.strongest_links.filter((x) => x.from === l.from && x !== l).slice(0, 3);
+  $("#link").innerHTML = `<div class="lk"><div class="say"><b>${l.share.toFixed(1)}%</b> of the 12-month forecast-error variance of <b>${esc(b.title || l.to)}</b> is attributed to shocks in <b>${esc(a.title || l.from)}</b>. That is forecastability, not proof that one moves the other.</div>
+    <div class="ser"><div class="nm"><span class="dot" style="background:${SEND}"></span>From: ${esc(a.title || l.from)} <code>${esc(a.source || "")}</code></div>${dated(a.spark, SEND, 360, 56)}</div>
+    <div class="ser"><div class="nm"><span class="dot" style="background:${RECV}"></span>To: ${esc(b.title || l.to)} <code>${esc(b.source || "")}</code></div>${dated(b.spark, RECV, 360, 56)}</div>
+    ${same.length ? `<div class="more">Also between ${esc(placeOfGroup(l.from_group))} and ${esc(placeOfGroup(l.to_group))}: ${same.map((x) => `<a href="#" data-link="${C.strongest_links.indexOf(x)}" style="color:var(--ink-2)">${esc(x.from_group)} \u2192 ${esc(x.to_group)} ${x.share.toFixed(1)}%</a>`).join(", ")}</div>` : ""}
+    <div class="more">${more.length ? "Also strong from the same series: " + more.map((x) => esc(x.to_group) + " " + x.share.toFixed(1) + "%").join(", ") + "." : ""} Estimated ${esc(C.window_from)} to ${esc(C.window_to)}; ${esc(C.method.split(",")[0])}.</div></div>`;
+}
+function renderNet() {
+  const list = nodes.slice().sort((a, b) => b.net - a.net), mx = Math.max(...list.map((n) => Math.abs(n.net)));
+  $("#net-sub").textContent = S.place ? "in " + S.place : C.transmitters.length + " senders, " + C.receivers.length + " receivers";
+  $("#net").innerHTML = list.map((n) => {
+    const w = (50 * Math.abs(n.net) / mx).toFixed(1), dim = S.place && n.place !== S.place;
+    return `<div class="netrow${dim ? " dim" : ""}" data-tip="${esc(n.title + ": sends " + n.to.toFixed(1) + ", receives " + n.from.toFixed(1) + " (family " + n.family + ")")}"><span class="lb"><code>${esc(n.place || "")}</code> ${esc(n.title)}</span><span class="bar"><i style="${n.net >= 0 ? `left:50%;width:${w}%;background:${SEND}` : `right:50%;width:${w}%;background:${RECV}`}"></i></span><span class="n">${sgn((n.net > 0 ? "+" : "") + n.net.toFixed(1))}</span></div>`;
+  }).join("");
+}
+function renderFam() {
+  const f = C.by_family, mx = Math.max(...f.matrix.flat());
+  const SHORT = { activity: "act.", agriculture: "agri.", energy: "energy", fx: "fx", labour: "labour", money: "money", prices: "prices", rates: "rates", sentiment: "sent.", trade: "trade" };
+  $("#fam").innerHTML = `<table class="heat"><thead><tr><th>from →</th>${f.names.map((n) => `<th class="num" title="${esc(n)}">${esc(SHORT[n] || n)}</th>`).join("")}</tr></thead><tbody>${f.matrix.map((row, i) => `<tr><th class="r">${esc(f.names[i])}</th>${row.map((v, j) => `<td style="background:${i === j ? "var(--panel-2)" : `color-mix(in oklab, ${SEND} ${(4 + 70 * v / mx).toFixed(0)}%, var(--panel))`}${i === j ? ";color:var(--mute)" : ""}" data-tip="${esc(f.names[i] + ": " + v.toFixed(1) + "% of its forecast variance from " + f.names[j] + (i === j ? " (within the family)" : ""))}">${v.toFixed(0)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function renderLinks() {
+  $("#links").innerHTML = `<table><thead><tr><th>From</th><th>To</th><th class="num">Share</th></tr></thead><tbody>${C.strongest_links.map((l, i) => `<tr data-link="${i}" class="${S.link === i ? "on" : ""}" data-tip="${esc(l.from + " → " + l.to)}"><td>${esc(l.from_group)}</td><td>${esc(l.to_group)}</td><td class="num">${l.share.toFixed(1)}%</td></tr>`).join("")}</tbody></table>`;
+}
+function all() { renderMap(); renderTci(); renderLink(); renderNet(); renderFam(); renderLinks(); }
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-max]"); if (m) { const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full"); document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full")); document.querySelectorAll("[data-max]").forEach((b) => (b.textContent = "Expand")); w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand"; return; }
+  const lk = e.target.closest("[data-link]");
+  if (lk && lk.classList.contains("hit")) {
+    // Arcs can cross: a second click on the same spot moves to the next link under the pointer.
+    const under = document.elementsFromPoint(e.clientX, e.clientY).filter((x) => x.classList && x.classList.contains("hit")).map((x) => +x.dataset.link);
+    const at = under.indexOf(S.link); S.link = at >= 0 ? under[(at + 1) % under.length] : under[0];
+    renderMap(); renderLinks(); renderLink(); return;
+  }
+  if (lk) { e.preventDefault(); S.link = +lk.dataset.link; renderMap(); renderLinks(); renderLink(); return; }
+  const a = e.target.closest("[data-arcs]"); if (a) { S.arcs = !S.arcs; a.setAttribute("aria-pressed", S.arcs); renderMap(); return; }
+  const c = e.target.closest("#map path.land"); if (c && +c.dataset.k) { S.place = S.place === c.dataset.iso ? null : c.dataset.iso; renderMap(); renderNet(); return; }
+  if (e.target.id === "map-clear") { S.place = null; renderMap(); renderNet(); }
+});
+document.addEventListener("mousemove", (e) => {
+  const c = e.target.closest("#map path.land"); if (c) return tip(`<b>${esc(c.dataset.name)}</b>: ${+c.dataset.k ? `net ${sgn((+c.dataset.net > 0 ? "+" : "") + c.dataset.net)} across ${c.dataset.k} series` : "not among the largest senders or receivers"}`, e);
+  const g = e.target.closest("[data-tip]"); tip(g ? esc(g.dataset.tip) : null, e);
+});
+
+let WORLD = { features: [] };
+fetch("/static/vendor/geo/world-50m.json").then((r) => r.json()).then((g) => { WORLD = g; renderMap(); }).catch(() => {});
+all();
+});
+</script></body></html>

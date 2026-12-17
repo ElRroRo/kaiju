@@ -1,0 +1,365 @@
+{
+ "_fetched_utc": "2026-09-22T22:09:34",
+ "_note": "real responses, trimmed; see tools/record_fixtures.py",
+ "submissions": {
+  "cik": "0000019617",
+  "name": "JPMORGAN CHASE & CO",
+  "formerNames": [
+   {
+    "name": "JPMORGAN CHASE & CO",
+    "from": "2009-02-02T00:00:00.000Z",
+    "to": "2026-09-22T00:00:00.000Z"
+   },
+   {
+    "name": "J P MORGAN CHASE & CO",
+    "from": "2001-02-08T00:00:00.000Z",
+    "to": "2011-10-06T00:00:00.000Z"
+   },
+   {
+    "name": "CHASE MANHATTAN CORP /DE/",
+    "from": "1996-10-17T00:00:00.000Z",
+    "to": "2000-11-21T00:00:00.000Z"
+   },
+   {
+    "name": "CHEMICAL BANKING CORP",
+    "from": "1994-02-02T00:00:00.000Z",
+    "to": "1996-03-28T00:00:00.000Z"
+   }
+  ],
+  "addresses": {
+   "mailing": {
+    "street1": "270 PARK AVENUE",
+    "street2": null,
+    "city": "NEW YORK",
+    "stateOrCountry": "NY",
+    "zipCode": "10017",
+    "stateOrCountryDescription": "NY",
+    "isForeignLocation": 0,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   },
+   "business": {
+    "street1": "270 PARK AVENUE",
+    "street2": null,
+    "city": "NEW YORK",
+    "stateOrCountry": "NY",
+    "zipCode": "10017",
+    "stateOrCountryDescription": "NY",
+    "isForeignLocation": null,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   }
+  },
+  "stateOfIncorporation": "DE",
+  "lei": null,
+  "ein": "132624428",
+  "tickers": [
+   "JPM",
+   "JPM-PC",
+   "AMJB",
+   "JPM-PD",
+   "JPM-PJ",
+   "JPM-PK",
+   "JPM-PL",
+   "JPM-PM",
+   "VYLD"
+  ],
+  "entityType": "operating"
+ },
+ "gleif_candidates": [
+  {
+   "type": "lei-records",
+   "id": "8I5DZWZKVSZI1NUHU748",
+   "attributes": {
+    "lei": "8I5DZWZKVSZI1NUHU748",
+    "entity": {
+     "legalName": {
+      "name": "JPMORGAN CHASE & CO.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o THE CORPORATION TRUST COMPANY",
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "383 MADISON AVENUE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "postalCode": "10179"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "691011",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "XTIQ",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1968-10-28T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2012-06-06T15:53:00Z",
+     "lastUpdateDate": "2026-01-12T10:41:29Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-01-22T16:26:28Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "691011",
+     "otherValidationAuthorities": [
+      {
+       "validatedAt": {
+        "id": "RA000628"
+       },
+       "validatedAs": "271359"
+      }
+     ]
+    },
+    "bic": [
+     "HAMQUS31XXX"
+    ],
+    "mic": [
+     "JPBX",
+     "JPMI",
+     "JPMX"
+    ],
+    "ocid": "us_de/691011",
+    "qcc": null,
+    "gem": "E100000001534",
+    "spglobal": [
+     "658776"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/ultimate-parent-reporting-exception"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/direct-children"
+     }
+    },
+    "ultimate-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/ultimate-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/ultimate-children"
+     }
+    },
+    "managed-funds": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/managed-fund-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/managed-funds"
+     }
+    },
+    "isins": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748/isins"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "549300HQ0HUMZCYQSR60",
+   "attributes": {
+    "lei": "549300HQ0HUMZCYQSR60",
+    "entity": {
+     "legalName": {
+      "name": "JPMORGAN CHASE HOLDINGS LLC",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "CORPORATION TRUST CENTER",
+       "1209 ORANGE ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o THE CORPORATION TRUST COMPANY",
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19801"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "270 Park Avenue, New York,"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "postalCode": "10017"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6138543",
+     "jurisdiction": "US-DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "HZEH",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2016-09-01T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2016-10-13T19:55:00Z",
+     "lastUpdateDate": "2026-03-23T13:32:18Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-03-30T13:31:35Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6138543",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_de/6138543",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "404722164"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/direct-parent-relationship",
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/direct-parent"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/ultimate-parent-relationship",
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/ultimate-parent"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60/direct-children"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/549300HQ0HUMZCYQSR60"
+   }
+  }
+ ]
+}

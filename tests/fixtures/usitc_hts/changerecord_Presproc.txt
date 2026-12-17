@@ -1,0 +1,40 @@
+                  Harmonized Tariff Schedule of the United States (2015) (Rev. 2)
+                                       Annotated for Statistical Reporting Purposes
+
+
+
+                                                CHANGE RECORD
+
+This change record contains substantive and technical changes in the HTS since September 10, 2015. See the
+Preface for more information. Please note that this change record is not cumulative of all prior issuances since
+January 29, 2015. Such changes are reflected in change records available on the Commission’s web site.
+
+
+     Item changed                       Nature of change                        Effective date          Comment
+ General note 4(a)         Modified (country name of ?Macedonia?)           October 1, 2015          PP 9333
+ General note 4(d)         Modified                                         October 1, 2015          PP 9333
+ General stat. note        Modified (symbol for goods of Canada             October 1, 2015          Technical
+ 1(c)(i)                   corrected)                                                                correction
+ 2306.30.00                Modified (A* changed to A)                       October 1, 2015          PP 9333
+ 2804.29.00                Modified (A* changed to A)                       October 1, 2015          PP 9333
+ 3204.17.9018              Modified (added unit “kg”)                       October 1, 2015          Technical
+                                                                                                     correction
+ 3204.17.9046              Modified (added unit “kg”)                       October 1, 2015          Technical
+                                                                                                     correction
+ 3402.11.40                Modified (added indent)                          October 1, 2015          Technical
+                                                                                                     correction
+ 3402.11.5000              Modified (added indent)                          October 1, 2015          Technical
+                                                                                                     correction
+ 3501.10.5000              Modified (2nd unit changed to “kg msc”)          October 1, 2015          Technical
+                                                                                                     correction
+ 3501.90.6000              Modified (2nd unit changed to “kg msc”)          October 1, 2015          Technical
+                                                                                                     correction
+ 3501.20.0000              Modified (2nd unit changed to “kg msc”)          October 1, 2015          Technical
+                                                                                                     correction
+ 4412.31.40                Modified (A changed to A*)                       October 1, 2015          PP 9333
+ 5201.00.18                Modified (A changed to A+)                       October 1, 2015          PP 9333
+ 5201.00.28                Modified (A changed to A+)                       October 1, 2015          PP 9333
+ 5201.00.38                Modified (A changed to A+)                       October 1, 2015          PP 9333
+ 5202.99.30                Modified (A changed to A+)                       October 1, 2015          PP 9333
+ 5203.00.30                Modified (A changed to A+)                       October 1, 2015          PP 9333
+ 7403.11.00                Restored “CL” in special rate column for         October 1, 2015          Technical

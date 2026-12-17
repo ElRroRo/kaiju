@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Upkeep</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#p-src { grid-row: 1 / 3; } #p-due { grid-column: 2; grid-row: 1 / 3; } #p-dead { grid-column: 3; grid-row: 1; } #p-ret { grid-column: 3; grid-row: 2; }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+.fr { display: grid; grid-template-columns: 1fr 70px 46px; align-items: center; gap: 8px; height: 26px; cursor: pointer; padding: 0 12px; font-size: 12.5px; }
+.fr:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.fr.on { background: color-mix(in oklab, var(--att) 12%, transparent); }
+.fr .b { height: 6px; background: var(--panel-2); border-radius: 1px; overflow: hidden; display: flex; } .fr .b i { display: block; height: 100%; }
+.fr .n { text-align: right; color: var(--mute); font-size: 11.5px; }
+.lg { padding: 10px 12px; font-size: 11.5px; color: var(--mute); display: grid; gap: 4px; }
+.lg i { display: inline-block; width: 10px; height: 6px; border-radius: 1px; margin-right: 6px; }
+td .act { font: 500 11.5px var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 1px 8px; cursor: pointer; }
+td .act:hover { color: var(--ink); border-color: var(--att); }
+.sweep { padding: 10px 12px; border-bottom: 1px solid var(--frame); display: grid; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
+.sweep .row2 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sweep button { font: 500 12px var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 3px 10px; cursor: pointer; }
+.sweep button.go { color: var(--ink); border-color: var(--down); }
+.toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 7px 12px; font-size: 12.5px; color: var(--ink-2); display: none; gap: 12px; align-items: center; z-index: 70; }
+.toast button { font: 600 12px var(--sans); color: var(--ink); background: transparent; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--att); }
+.illus { color: var(--warn); }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-src"><div class="ph"><h2>By source</h2><span class="sp"></span><button class="act" id="src-clear" hidden>All</button></div><div class="pb"><div id="src"></div><div class="lg"><span><i style="background:var(--warn)"></i>past due</span><span><i style="background:var(--down)"></i>looks discontinued</span><span><i style="background:var(--mute)"></i>retired</span></div></div></section>
+  <section class="panel" id="p-due"><div class="ph"><h2>Past due</h2><span class="sub" id="due-sub"></span><span class="sp"></span><button class="act" data-max="p-due">Expand</button><button class="act" data-all="due">Retire all</button></div><div class="pb" id="due"></div></section>
+  <section class="panel" id="p-dead"><div class="ph"><h2>Looks discontinued</h2><span class="sub" id="dead-sub"></span><span class="sp"></span><button class="act" data-max="p-dead">Expand</button><button class="act" data-all="dead">Retire all</button></div><div class="pb" id="dead"></div></section>
+  <section class="panel" id="p-ret"><div class="ph"><h2>Retired</h2><span class="sub" id="ret-sub"></span><span class="sp"></span><button class="act" data-max="p-ret">Expand</button><button class="act" data-all="ret">Restore all</button></div><div class="pb" id="ret"></div></section>
+</main>
+<div class="toast" id="toast"><span id="toast-t"></span><button id="undo">Undo</button></div>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot(["upkeep"], () => {
+const U = K4.upkeep, S = { src: null, gone: new Set(), back: new Set(), sweep: false, all: null, last: null };
+$("#top").outerHTML = topbar("Upkeep", "Upkeep", `<b>${fmtInt(U.total_overdue)}</b> past due, <b>${fmtInt(U.total_discontinued)}</b> look discontinued, <b>${fmtInt(U.retired_count)}</b> retired, of ${fmtInt(U.checked)} checked`);
+$("#foot").outerHTML = footbar("Upkeep");
+// Every act here is real and reversible: retire hides a series and stops its fetch, restore brings it back whole.
+async function act(verb, ids, ack) { const body = { series_ids: ids, ...(ack ? { acknowledge: ack } : {}) }; return ids.length > 20 ? waitWhile(`${verb === "retire" ? "Retiring" : "Restoring"} ${fmtInt(ids.length)} series`, "Writing the change to the store; Today and the calendar are refreshed after.", 10, POST(verb === "retire" ? "/api/retire" : "/api/restore", body)) : POST(verb === "retire" ? "/api/retire" : "/api/restore", body); }
+function bySource() {
+  const m = {}; const add = (s, k) => { m[s] = m[s] || { due: 0, dead: 0, ret: 0 }; m[s][k]++; };
+  U.overdue.forEach((x) => add(x.source, "due")); U.discontinued.forEach((x) => add(x.source, "dead"));
+  Object.entries(U.retired_by_source).forEach(([s, n]) => { m[s] = m[s] || { due: 0, dead: 0, ret: 0 }; m[s].ret = n; });
+  return Object.entries(m).sort((a, b) => (b[1].due + b[1].dead + b[1].ret) - (a[1].due + a[1].dead + a[1].ret));
+}
+function renderSrc() {
+  const rows = bySource(), mx = Math.max(...rows.map(([, v]) => v.due + v.dead + v.ret));
+  $("#src").innerHTML = rows.map(([s, v]) => `<div class="fr${S.src === s ? " on" : ""}" data-src="${s}" data-tip="${esc(s + ": " + v.due + " past due, " + v.dead + " look discontinued, " + v.ret + " retired")}"><code>${esc(s)}</code><span class="b"><i style="width:${(100 * v.due / mx).toFixed(1)}%;background:var(--warn)"></i><i style="width:${(100 * v.dead / mx).toFixed(1)}%;background:var(--down)"></i><i style="width:${(100 * v.ret / mx).toFixed(1)}%;background:var(--mute)"></i></span><span class="n">${fmtInt(v.due + v.dead + v.ret)}</span></div>`).join("");
+  $("#src-clear").hidden = !S.src;
+}
+const keep = (x) => !S.src || x.source === S.src;
+// Bulk acts ask first, inline, at the top of their own list; one-row acts do not.
+function bulkBar(kind, n, total, verb) {
+  if (S.all !== kind) return "";
+  const what = { due: "past due", dead: "that look discontinued", ret: "retired" }[kind];
+  return `<div class="sweep"><div>${verb} all <b>${fmtInt(n)}</b> series ${what}${S.src ? " from " + esc(S.src) : ""}? ${kind === "ret" ? "They are fetched again from tonight and return to Today's scan." : "They stop being fetched and leave Today's scan; their history stays, and each can be restored."}</div><div class="row2">${kind === "due" ? `<input id="ack" placeholder='type "overdue" to mean it' aria-label="Type overdue to confirm" style="font:inherit;background:var(--panel-2);color:var(--ink);border:1px solid var(--frame-2);border-radius:var(--r2);padding:2px 6px;width:170px">` : ""}<button class="go" data-allgo="${kind}">${verb} ${fmtInt(n)}</button><button data-allno="1">Cancel</button><span class="illus" id="bulk-note">${kind === "due" ? "A late print is often just late: a daily series a few days between prints is here too." : ""}</span></div></div>`;
+}
+function renderDue() {
+  const list = U.overdue.filter(keep).filter((x) => !S.gone.has(x.series_id));
+  $("#due-sub").textContent = `${fmtInt(list.length)} shown of ${fmtInt(U.total_overdue)}, latest first by how late`;
+  $("#due").innerHTML = bulkBar("due", list.length, U.total_overdue, "Retire") + `<table><thead><tr><th>Series</th><th class="num">Last print</th><th class="num">Late by</th><th>Judged by</th><th></th></tr></thead><tbody>${list.map((x) => `<tr><td class="t" title="${esc(x.title)}"><a href="/series?id=${x.series_id}" style="color:inherit;text-decoration:none">${esc(x.title)}</a></td><td class="num">${esc(x.last_ref_date)}</td><td class="num">${fmtInt(x.days_late)} d</td><td class="muted">${/arrived/.test(x.basis) ? "when it arrives" : "its periods"}</td><td><button class="act" data-retire="${x.series_id}">Retire</button></td></tr>`).join("")}</tbody></table>`;
+}
+function renderDead() {
+  const list = U.discontinued.filter(keep).filter((x) => !S.gone.has(x.series_id));
+  $("#dead-sub").textContent = `${fmtInt(list.length)} shown of ${fmtInt(U.total_discontinued)}`;
+  const sweep = S.sweep
+    ? `<div class="sweep"><div>Retire all <b>${fmtInt(U.total_discontinued)}</b> series that look discontinued? They stop being fetched and leave Today's scan; their history stays, and each can be restored. For example: ${U.discontinued.slice(0, 3).map((x) => esc(x.title)).join("; ")}.</div><div class="row2"><button class="go" id="sweep-go">Retire ${fmtInt(U.total_discontinued)}</button><button id="sweep-no">Cancel</button><span class="illus">Each can be restored from the retired list.</span></div></div>`
+    : `<div class="sweep"><div class="row2"><button id="sweep-ask">Retire all that look discontinued…</button><span class="muted">past due by six of their own periods and silent for two years</span></div></div>`;
+  $("#dead").innerHTML = (S.all === "dead" ? bulkBar("dead", list.length, U.total_discontinued, "Retire") : sweep) + `<table><thead><tr><th>Series</th><th class="num">Last print</th><th class="num">Late by</th><th></th></tr></thead><tbody>${list.map((x) => `<tr><td class="t" title="${esc(x.title || x.code)}"><a href="/series?id=${x.series_id}" style="color:inherit;text-decoration:none">${esc(x.title || x.code)}</a></td><td class="num">${esc(x.last_ref_date)}</td><td class="num">${fmtInt(x.days_late)} d</td><td><button class="act" data-retire="${x.series_id}">Retire</button></td></tr>`).join("")}</tbody></table>`;
+}
+function renderRet() {
+  const list = U.retired.filter(keep).filter((x) => !S.back.has(x.series_id));
+  $("#ret-sub").textContent = `${fmtInt(list.length)} shown of ${fmtInt(U.retired_count)}`;
+  $("#ret").innerHTML = bulkBar("ret", list.length, U.retired_count, "Restore") + `<table><thead><tr><th>Series</th><th class="num">Last print</th><th class="num">Retired</th><th></th></tr></thead><tbody>${list.map((x) => `<tr><td class="t" title="${esc(x.title)}"><a href="/series?id=${x.series_id}" style="color:inherit;text-decoration:none">${esc(x.title)}</a></td><td class="num">${esc((x.last_ref_date || "").slice(0, 10))}</td><td class="num">${esc((x.retired_at || "").slice(0, 10))}</td><td><button class="act" data-restore="${x.series_id}">Restore</button></td></tr>`).join("")}</tbody></table>`;
+}
+// Reversible, so no dialog: act at once and offer Undo for a few seconds.
+let toastTimer = null;
+function toast(text, undo) { S.last = undo; $("#toast-t").textContent = text; if ($("#undo")) $("#undo").hidden = !undo; $("#toast").style.display = "flex"; clearTimeout(toastTimer); toastTimer = setTimeout(() => ($("#toast").style.display = "none"), 6000); }
+function all() { renderSrc(); renderDue(); renderDead(); renderRet(); }
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-max]"); if (m) { const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full"); document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full")); document.querySelectorAll("[data-max]").forEach((b) => (b.textContent = "Expand")); w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand"; return; }
+  const s = e.target.closest("[data-src]"); if (s) { S.src = S.src === s.dataset.src ? null : s.dataset.src; all(); return; }
+  if (e.target.id === "src-clear") { S.src = null; all(); return; }
+  const r = e.target.closest("[data-retire]"); if (r) { const id = +r.dataset.retire;
+    act("retire", [id]).then(() => { S.gone.add(id); all(); toast("Retired 1 series.", () => act("restore", [id]).then(() => { S.gone.delete(id); all(); })); }).catch((err) => toast("Not retired: " + err.message)); return; }
+  const b = e.target.closest("[data-restore]"); if (b) { const id = +b.dataset.restore;
+    act("restore", [id]).then(() => { S.back.add(id); all(); toast("Restored 1 series.", () => act("retire", [id]).then(() => { S.back.delete(id); all(); })); }).catch((err) => toast("Not restored: " + err.message)); return; }
+  const al = e.target.closest("[data-all]"); if (al) { S.all = al.dataset.all; S.sweep = false; all(); return; }
+  if (e.target.closest("[data-allno]")) { S.all = null; all(); return; }
+  const ag = e.target.closest("[data-allgo]"); if (ag) {
+    const k = ag.dataset.allgo, src = k === "due" ? U.overdue : k === "dead" ? U.discontinued : U.retired, set = k === "ret" ? S.back : S.gone;
+    const ids = src.filter(keep).filter((x) => !set.has(x.series_id)).map((x) => x.series_id);
+    if (k === "due" && ($("#ack")?.value || "").trim().toLowerCase() !== "overdue") { $("#bulk-note").textContent = 'Type "overdue" first: this sweep hides series that are merely late.'; return; }
+    const verb = k === "ret" ? "restore" : "retire", undo = k === "ret" ? "retire" : "restore"; ag.disabled = true;
+    act(verb, ids, k === "due" ? "overdue" : k === "dead" ? "discontinued" : undefined).then(() => { ids.forEach((i) => set.add(i)); S.all = null; all();
+      toast(`${k === "ret" ? "Restored" : "Retired"} ${fmtInt(ids.length)} series.`, () => act(undo, ids, "undo").then(() => { ids.forEach((i) => set.delete(i)); all(); })); })
+      .catch((err) => { ag.disabled = false; $("#bulk-note").textContent = "Nothing changed: " + err.message; }); return; }
+  if (e.target.id === "sweep-ask") { S.sweep = true; renderDead(); return; }
+  if (e.target.id === "sweep-no") { S.sweep = false; renderDead(); return; }
+  if (e.target.id === "sweep-go") { const ids = U.discontinued.filter((x) => !S.gone.has(x.series_id)).map((x) => x.series_id); e.target.disabled = true;
+    act("retire", ids, "discontinued").then(() => { S.sweep = false; ids.forEach((i) => S.gone.add(i)); all(); toast(`Retired ${fmtInt(ids.length)} series.`, () => act("restore", ids, "undo").then(() => { ids.forEach((i) => S.gone.delete(i)); all(); })); })
+      .catch((err) => { e.target.disabled = false; toast("Nothing changed: " + err.message); }); return; }
+  if (e.target.id === "undo" && S.last) { S.last(); S.last = null; $("#toast").style.display = "none"; }
+});
+document.addEventListener("mousemove", (e) => { const g = e.target.closest("[data-tip]"); tip(g ? esc(g.dataset.tip) : null, e); });
+all();
+});
+</script></body></html>

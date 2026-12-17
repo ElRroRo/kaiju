@@ -1,0 +1,30 @@
+\section{Agents}\label{sec:agents}
+
+Much research is now done with a language model at the keyboard. A model asked for a macro number will usually find
+today's restated figure on the web, with no vintage, no significance and no source. Kaiju offers the same store to an
+assistant through 50 tools over the Model Context Protocol (MCP), and the tools carry the store's rules with them.
+
+\paragraph{What an agent reads.} Every answer carries its $\asof$ date. A session can be \emph{rewound}: every tool
+that reads data then answers as of that date, and the answer is marked \texttt{REWOUND}. Tools that read structure or
+Kaiju's own records (the entity list, the input--output links, canvases, queues) cannot rewind; when the session is
+rewound they say so in the answer and stamp it with today's date, so an agent cannot pass today's structure off as the
+past. A scan result carries \texttt{fdr\_significant}, and when it is false the note says that the tiles are not
+significant. A fitted coefficient carries its basis (method, window, sample size, estimation date), and a measured
+response profile is labelled as measured. Links in the \emph{suggested} layer are labelled as an agent's guess.
+
+\paragraph{The widest tool.} \texttt{kaiju\_query} runs one read-only \texttt{SELECT} over the store, by default on a
+view that is vintage-correct at the session's $\asof$. Reading the raw layers is allowed and returns a warning
+saying what it costs. DuckDB's access to anything outside the store is switched off. A second escape hatch,
+\texttt{kaiju\_api}, may only \texttt{GET} Kaiju's own endpoints.
+
+\paragraph{What an agent may write.} Three writes land directly, because they cannot change a number or a page the
+owner relies on: a suggested link (kept in its own layer, never evidence), creating a canvas (a dated thesis anchored
+to series), and updating one. Seven others are only \emph{queued}: retiring series or a whole category, restoring them, asserting or
+retracting a link, promoting a suggested link, and publishing a canvas to the owner's notes. A queued write changes
+nothing until a person applies it in the Agents screen, and the queue records which client, version and model asked.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/agents.jpg}
+\caption{The Agents screen, the only place a queued write can be applied, shown with its illustrative example queue. Each entry names the tool, the client that asked and when, and what it would change; on the right, links agents suggested (never evidence) and what agents opened most.}\label{fig:agents}
+\end{figure}

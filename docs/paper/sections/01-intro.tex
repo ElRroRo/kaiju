@@ -1,0 +1,30 @@
+\section{Introduction}\label{sec:intro}
+
+A macro researcher who wants to know whether a turn was visible at the time faces three problems. The data they can
+download today has been revised, so a backtest on it uses numbers that nobody saw. Among thousands of series, some will
+always have moved a lot, so a list of large moves is mostly noise. And the reason a series moved is usually written in
+a document (a central bank statement, a company's filing) that sits in a different system from the number.
+
+Kaiju is an open, local research system built around those three problems. It is used through a browser and through
+the tools an AI assistant can call, and it runs on a laptop on free data (a few sources ask for a free key).
+\begin{itemize}[nosep]
+\item A \textbf{bitemporal store} keeps every value with the day it became known, so any date can be replayed as it
+was knowable (Section~\ref{sec:store}). It held 22,762 series from 65 sources on 10 December 2026
+(Section~\ref{sec:sources}).
+\item An \textbf{anomaly scan} ranks only what survives a weighted false-discovery-rate control, and says plainly when
+nothing does (Section~\ref{sec:scan}).
+\item An \textbf{entity graph} links series to economies, sectors and firms through input--output shares and measured
+responses, and keeps estimates, assertions and guesses apart (Section~\ref{sec:graph}).
+\item A store of \textbf{public documents}, 4.4 million of them, is read by fixed rules and a small distilled model
+that decides which filings to read first (Sections~\ref{sec:text} and~\ref{sec:readers}).
+\end{itemize}
+
+The paper describes each layer as built, with its constants, and then what was measured: sealed tests of the text
+layer, calm-day tests of its alarms, a test of whether documents and prices meet, and a replay of five episodes from
+2001 to 2022 (Section~\ref{sec:validation}). Several of those measurements failed, and Section~\ref{sec:limits} says
+what follows from them. Engineering and the agent interface close the description (Sections~\ref{sec:engineering}
+and~\ref{sec:agents}).
+
+Every figure in this paper comes from the code or the store at version 1.0.0a1. Screenshots of Kaiju throughout the paper show where each part described here sits on screen. The source table, Figure~\ref{fig:fdr}
+and the store's sizes are produced by the scripts in \texttt{docs/paper/}; the tests' own records are kept in the
+development repository.

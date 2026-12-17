@@ -1,0 +1,61 @@
+[
+ {
+  "id": {
+   "timestamp": 1793041562,
+   "date": 1793041562000
+  },
+  "name": "2026HTSRev22",
+  "description": "2026 HTS Revision 22",
+  "date": "10/26/2026",
+  "time": "03:06:02",
+  "title": "Revision 22 (2026)",
+  "creator": "Philip Stone",
+  "status": "current",
+  "target": "10/30/2026",
+  "releaseStartDate": "10/30/2026",
+  "releaseEndDate": null,
+  "mergedRevisions": [
+   "6adfa54f72a34e4434ed5c2f",
+   "6ae20e0c72a34e4434ed5c51"
+  ]
+ },
+ {
+  "id": {
+   "timestamp": 1581368430,
+   "date": 1581368430000
+  },
+  "name": "2020HTSARev3",
+  "description": "2020 Revision 3",
+  "date": "02/10/2020",
+  "time": "04:00:30",
+  "title": "(2020) Revision 3",
+  "creator": "Donnette Rimmer",
+  "status": "archive",
+  "target": "02/13/2020",
+  "releaseStartDate": "02/13/2020",
+  "releaseEndDate": "02/21/2020",
+  "mergedRevisions": [
+   "5e41c6d4e4b0d6321e9bad5b",
+   "5e42e314e4b0d6321e9bad92"
+  ]
+ },
+ {
+  "id": {
+   "timestamp": 1443730772,
+   "date": 1443730772000
+  },
+  "name": "Presproc",
+  "description": "2015 HTSA Revision 2 Edition",
+  "date": "10/01/2015",
+  "time": "04:19:32",
+  "title": "(2015)(Rev.2)",
+  "creator": "Barbara Elkins",
+  "status": "archive",
+  "target": "10/08/2015",
+  "releaseStartDate": "10/07/2015",
+  "releaseEndDate": "12/31/2015",
+  "mergedRevisions": [
+   "560d9690e4b0c3044ba95cd3"
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+{"data": [
+ {"id": "SEC-2020-0001-0001", "type": "documents", "attributes": {"documentType": "Proposed Rule", "title": "Amendments to Regulation  S-X", "postedDate": "2020-03-16T04:00:00Z", "agencyId": "SEC", "docketId": "SEC-2020-0001", "frDocNumber": "2020-05000", "commentEndDate": "2020-05-15T03:59:59Z"}},
+ {"id": "EPA-HQ-OAR-2020-0002-0001", "type": "documents", "attributes": {"documentType": "Rule", "title": "Air Quality Standards", "postedDate": "2020-03-16T04:00:00Z", "agencyId": "EPA", "docketId": "EPA-HQ-OAR-2020-0002", "frDocNumber": null, "commentEndDate": null}},
+ {"id": "FDA-2020-N-0003-0001", "type": "documents", "attributes": {"documentType": "Notice", "title": "Request for comments", "postedDate": "2020-03-16T04:00:00Z", "agencyId": "FDA", "docketId": "FDA-2020-N-0003", "frDocNumber": null, "commentEndDate": null}}
+], "meta": {"hasNextPage": false, "totalElements": 3, "pageNumber": 1, "pageSize": 250, "totalPages": 1}}

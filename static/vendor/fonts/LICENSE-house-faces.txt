@@ -1,0 +1,8 @@
+familjen-grotesk-latin-variable.woff2
+  Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+spline-sans-mono-latin-500.woff2
+  Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
+
+Both are licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL), the same licence
+whose full text is in LICENSE.txt beside this file. Both files are the Latin subsets Google Fonts serves, kept here
+so Kaiju draws its own faces without the network.

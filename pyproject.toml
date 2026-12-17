@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Kaiju is the product; kaiju-macro is the install name (PyPI "kaiju" is taken).
+# The import package stays `kaiju`.
+name = "kaiju-macro"
+version = "1.0.0a1"
+description = "A macro and meso research system: a bitemporal store over official statistics, an FDR-controlled anomaly scan, shock propagation and an MCP agent surface."
+readme = "README.md"
+license = {file = "LICENSE"}   # Apache-2.0 with the "Kaiju stays free" condition
+# scipy 1.18 needs 3.12+. The running venv is 3.14; 3.13 is the version every
+# dependency ships wheels for on Linux, Windows and both Macs (docs/research,
+# branch research/cross-platform-install).
+requires-python = ">=3.12"
+# 3.13 is the build target: every pinned wheel exists for it on Linux,
+# Windows and both Macs.
+# Pinned to the venv v0.5.0 runs on (Kaiju's venv, 2026-10-31). Before this
+# file existed that venv was the only record of what Kaiju needs.
+dependencies = [
+    "duckdb==1.5.5",
+    "fastapi==0.141.1",
+    "starlette==1.6.0",
+    "uvicorn==0.52.3",
+    "pydantic==2.13.4",
+    "mcp==2.0.0",
+    "numpy==2.4.6",
+    "pandas==2.3.3",
+    "pyarrow==25.0.1",
+    "scipy==1.18.0",
+    "scikit-learn==1.7.2",
+    "statsmodels==0.14.6",
+    # Excel workbooks some sources publish (EPU, WUI: .xlsx; one shock file: .xls)
+    "openpyxl==3.1.5",
+    "xlrd==2.0.2",
+    # the manual (/manual) is Markdown in docs/manual, rendered by the server
+    "markdown-it-py==4.2.0",
+    # certificates checked by the operating system (Windows fetches missing roots; see kaiju/__init__.py)
+    "truststore==0.10.5",
+    # UNCTAD publishes 7z archives; Windows, Macs and Colab have no 7z command (a cloud night failed on it, 10 Dec)
+    "py7zr==1.1.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/ElRroRo/kaiju"
+Repository = "https://github.com/ElRroRo/kaiju"
+Issues = "https://github.com/ElRroRo/kaiju/issues"
+
+[project.optional-dependencies]
+# Market prices through yfinance (source "yahoo") and finvizfinance (source "finviz"), tier C: off by default for a
+# new install;).
+markets = ["yfinance==1.7.0", "finvizfinance==1.7.1"]
+# Sources that only render in a browser (ICE CDS), and the headless UI check.
+browser = ["playwright==1.62.0"]
+dev = ["pytest==9.1.1", "playwright==1.62.0"]
+
+[project.scripts]
+# `pip install kaiju-macro` then `kaiju` starts the server (the start scripts do the same for a git clone)
+kaiju = "kaiju.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["kaiju*"]
+
+[tool.setuptools.package-data]
+# data files read at run time (SIC tables, the setup screen's series counts)
+kaiju = ["*.txt", "*.csv", "*.json"]
+
+[tool.setuptools.data-files]
+# The screens, the manual and the scripts the jobs run live outside the package; a wheel carries them as data files
+# into <prefix>/share/kaiju-macro, where kaiju/paths.py looks when there is no checkout.
+"share/kaiju-macro/static" = ["static/*.*"]
+"share/kaiju-macro/static/v1" = ["static/v1/*.*"]
+"share/kaiju-macro/static/vendor" = ["static/vendor/*.*"]
+"share/kaiju-macro/static/vendor/fonts" = ["static/vendor/fonts/*.*"]
+"share/kaiju-macro/static/vendor/geo" = ["static/vendor/geo/*.*"]
+"share/kaiju-macro/docs/manual" = ["docs/manual/*.md"]
+"share/kaiju-macro/tools" = ["tools/*.py"]
+"share/kaiju-macro/tools/colab_jobs" = ["tools/colab_jobs/*.py"]

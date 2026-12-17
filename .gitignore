@@ -1,0 +1,61 @@
+# The interest profile defines what "you" are for reach ranking. It is personal.
+# Never commit it, private repo or not.
+kaiju.local.json
+profile.local.*
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Data. Kaiju syncs its own store; nothing under here belongs in git.
+data/
+warehouse/
+cache/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+# Anchored to the root on purpose. A bare `dist/` would also swallow
+# static/vendor/perspective/**/dist/, and git cannot re-include a file whose
+# parent directory is excluded - so the vendored browser assets would vanish
+# from the repo with no error anywhere. Those assets ARE source: Kaiju must
+# render with no network.
+/dist/
+.vite/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# the store itself is data, not source
+kaiju-data/
+*.duckdb
+
+# Planning material for other projects that gets parked here. `.scratch` is
+# the name promising it is not source; excel-desk's map belongs to that repo.
+.scratch/
+
+# Editable-install metadata
+*.egg-info/
+.venv/
+kaiju.local.json.bak*
+/build/

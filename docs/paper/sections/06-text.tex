@@ -1,0 +1,114 @@
+\section{Public Documents}\label{sec:text}
+
+Numbers say that something moved; documents often say why. Kaiju keeps a second store of public documents
+(\texttt{kaiju/textstore.py}) under the same rule as the numbers: a document is visible on a rewound date only if it
+was published by then.
+
+\subsection{What is held}
+On 10 December 2026 the text store held 4,372,237 documents, 5,019,875 mentions and 6,956,324 events. The largest
+sources are:
+\begin{itemize}[nosep]
+\item SEC 8-K current reports: 1,911,111 from May 2000, plus 70,161 amendments;
+\item the Federal Register: 779,303;
+\item federal courts of appeals opinions, via GovInfo: 347,865;
+\item other GovInfo collections (public laws, presidential documents): 304,855;
+\item Department of Justice press releases: 238,189;
+\item 10-K and 10-Q risk factors and management discussion: 103,040;
+\item FDA enforcement reports: 88,310; clinical trial registrations: 76,998;
+\item the Federal Reserve, Treasury and FDIC releases, FOMC statements and minutes, and the Beige Book.
+\end{itemize}
+Forty-three collector modules feed it. Since 23 November 2026 the release reads US text only. Foreign and global text
+(Korean and French filings, EU law, GDELT news, central bank speeches) is paused and hidden, never deleted, behind
+one setting, and the US view holds 3,614,440 documents and 6,198,527 events. Numeric sources are not affected.
+
+\subsection{Documents, mentions and events}
+A document is stored once, with its publication time and a content hash. A \emph{mention} is something a document
+states about an entity, with a modality (happened, announced, expected, a projection, a view, pending, denied). An
+\emph{event} groups mentions. Events are built by fixed rules (\texttt{kaiju/eventbuild.py}), not by a learned model:
+\begin{itemize}[nosep]
+\item an 8-K is one event, with one part per item code (1.01 a material agreement, 2.02 results, 5.02 a change of
+officers, and so on);
+\item an FOMC meeting is one event, and a Beige Book edition is one event with a part per district;
+\item any other document is an event of its own.
+\end{itemize}
+Fixed rules give the same events every time they run on the same documents.
+
+\subsection{Bursts: many companies filing the same thing}
+The quarter page asks which item codes many companies in one industry filed at once
+(\texttt{kaiju/bursts.py}). A \emph{cell} is a source, an industry group (the first three digits of the SIC code)
+and a code. On each trading day and for windows of 1, 5 and 10 trading days, the count $k$ is the number of distinct
+companies filing that code. Its expectation is
+\[
+\mu=\max\bigl(0.5,\;\mu_{\text{season}},\;\mu_{\text{neighbour}},\;\mu_{\text{trailing}}\bigr),
+\]
+where the terms are the same window in the previous five years, the windows beside it, and the 60 trading days
+before a 10-day guard. All are scaled to today's number of active filers in the industry (those that filed in the
+last 252 trading days). The count is tested against a negative binomial with mean $\mu$ and dispersion $\phi$, estimated
+from the cell's own past windows (the largest 10\% of excess terms trimmed, never below $0.03$) and shrunk towards $0.20$
+with a prior weight of five windows:
+\[
+p=\Pr(K\ge k),\qquad K\sim\mathrm{NB}\bigl(r=1/\phi,\;\tfrac{r}{r+\mu}\bigr).
+\]
+The $p$-values of a day enter Benjamini--Hochberg over three times the number of eligible cells (one test per window)
+at $q=0.10$. Overlapping windows and neighbouring cells are positively dependent, where Benjamini--Hochberg holds;
+Benjamini--Yekutieli's correction would cost a factor of about 12 in power without need.
+
+Bursts that are \emph{mechanical} (government-sponsored credit agencies, asset-backed trusts, commodity pools and pooled investment offices, a
+structured-product pool, a code in its first year,
+a filer whose filings follow a calendar) are labelled and kept, but left out of the ranking. On three calm quarters
+(2013Q2, 2017Q2, 2019Q3) the rule gave 0.47, 0.32 and 0.00 non-mechanical alarms a fortnight when its dispersion was frozen
+(24 November 2026), and 0.31, 0.16 and 0.00 under the Benjamini--Hochberg control it ships with, measured the same day.
+The budget is one.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/quarter.jpg}
+\caption{The quarter page (2025Q2): the bursts that passed the false-alarm control on the left, each drawn on the day-by-day chart with the S\&P~500 and an industry fund; the selected burst's filings and the words they share below; markets and industry funds over the quarter on the right.}\label{fig:quarter}
+\end{figure}
+
+\subsection{Stories: the same new wording from several filers}
+The date page asks a different question: which \emph{new wording} did several unrelated filers use on the same day
+(\texttt{kaiju/dayreader.py})? The units are companies (near-copies of one 8-K count once) and the offices that
+publish official releases. A phrase is a candidate when at least three units used it, including an office or an 8-K, or when two did and they
+are an 8-K and an office.
+Its expected count $\mu$ is the day's number of units times the phrase's past rate: the highest of three references
+(the previous quarter, the same quarter a year earlier, and 800 8-Ks from the 4th to the 25th trading day before), and
+the publisher's own past year. A phrase common in any reference (rate above $0.02$, or $0.05$ for a press
+source) is dropped. A candidate needs $k\ge10\mu$ (with $\mu\ge0.25$) and a Poisson deviance
+\[
+D=k\ln\frac{k}{\mu}-(k-\mu)\;\ge\;25.
+\]
+This is a fixed threshold, not a $p$-value, and no FDR is claimed for it. On 60 calm development days it raised four
+alarms, one of them real. A ``small group'' line, for at least four companies below the threshold, needs a model to
+agree that their quotes say the same thing (Section~\ref{sec:readers}).
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/date-day.jpg}
+\caption{The date page on 13 March 2023, the Monday after Silicon Valley Bank failed. The ten lines are on the left; the day's graph in the middle links each line to the industries that filed it and their funds; the markets that moved are on the right. The panel on the right says how much of the day Kaiju read: here all 422 8-Ks, none left unread.}\label{fig:dateday}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/date-across.jpg}
+\caption{The same day, ``Across days'': nine weekdays, each day's lines in a column, joined where the same companies, filings or wording carry on.}\label{fig:dateacross}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/date-months.jpg}
+\caption{The same day, ``Over months'': how one wording (``silicon valley bank'') built up week by week, a year either side, with the firms saying it for the first time, the industries that joined, and the companies of the selected week.}\label{fig:datemonths}
+\end{figure}
+
+\subsection{Explaining a move}
+Given a series and a date, \texttt{kaiju/explain.py} ranks the events of the ten days before (with three days' grace
+after) that might explain a move:
+\begin{itemize}[nosep]
+\item \textbf{v1}: $0.6$ times a prior for the event's kind given the series' family, plus $0.4$ times word overlap;
+a place factor; and a time decay $1/(1+d/3)$ in days $d$;
+\item \textbf{v2}, when an embedding index exists: $0.50$ concept similarity, $0.30$ industry overlap and $0.20$ the
+same time decay.
+\end{itemize}
+The weights are defaults; no fit of them is recorded. Section~\ref{sec:episodes} measures what they do.

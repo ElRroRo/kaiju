@@ -1,0 +1,24 @@
+{
+  "category": "press-releases",
+  "total": 14915,
+  "shards": [
+    {
+      "count": 1981,
+      "endOffset": 1981,
+      "endYear": 2026,
+      "name": "2026-2023",
+      "offset": 0,
+      "path": "/news-data/press-releases/2026-2023.json",
+      "startYear": 2023
+    },
+    {
+      "count": 1574,
+      "endOffset": 3555,
+      "endYear": 2022,
+      "name": "2022-2019",
+      "offset": 1981,
+      "path": "/news-data/press-releases/2022-2019.json",
+      "startYear": 2019
+    }
+  ]
+}

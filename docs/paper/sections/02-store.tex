@@ -1,0 +1,71 @@
+\section{The Bitemporal Store}\label{sec:store}
+
+A macro number has two dates: the period it describes (the \emph{reference date}) and the day it became known (the
+\emph{vintage}). Most research stores keep only the first and silently overwrite revised values, so any backtest run on
+them uses figures that nobody could have seen at the time. Kaiju keeps both dates for every observation
+(architecture decision record 0001), and every read resolves through an $\asof$ date: the session's, or one given
+with the request.
+
+\subsection{Two layers}
+Observations live in Parquet files partitioned by source, in two layers:
+\begin{itemize}[nosep]
+\item \textbf{\texttt{obs\_flat}} holds series that are never revised: \texttt{series\_id}, \texttt{ref\_date},
+\texttt{value}. Treasury auction results belong here; most market prices are registered as revising and sit in the other layer.
+\item \textbf{\texttt{obs\_rev}} holds revising series with one row per vintage: \texttt{series\_id},
+\texttt{ref\_date}, \texttt{vintage\_date}, \texttt{value}, \texttt{vintage\_kind} and \texttt{ingested\_at}.
+\end{itemize}
+A vintage is either \emph{published} (the source dated it, as ALFRED does) or \emph{observed} (Kaiju noticed the value
+on a given day and does not know when it was first published). A published vintage without a date is refused at
+ingest. Storage is sparse: an ingest writes only points that were appended or changed, and a payload whose hash
+matches the last one is skipped entirely.
+
+When a series registered as non-revising changes a value it had already published, Kaiju does not overwrite it.
+It promotes the series to \texttt{obs\_rev}, migrates its history (stamped at the series' first sighting and labelled
+\emph{observed}). A silent revision older than the source's revision window is also logged to an append-only
+\texttt{restatements} table.
+
+\subsection{Reading as of a date}
+The value of series $s$ for reference date $r$ as known on date $a$ is the newest row with
+\[
+\texttt{vintage\_date} \le a,\qquad \texttt{ref\_date} \le a,
+\]
+ordered by \texttt{vintage\_date} and then \texttt{ingested\_at}, newest first. The second key breaks ties when a
+source republishes on the same day. The non-revising layer has no vintages, so a weekly, monthly, quarterly or annual
+value becomes visible only once its period has ended: a monthly value for March counts as known from 31 March. This
+rule is still optimistic about publication lags, and the code says so. A series that was promoted to the revising
+layer is read from that layer only.
+
+Every screen and every agent tool accepts a rewind date and resolves through this one path, so a rewound session
+sees the catalogue, the values and the retirements as they stood on that day.
+
+\subsection{Retirement is not deletion}
+Series stop being published. Kaiju \emph{retires} such a series: it leaves the scan, the relationships, the nowcasts,
+the release calendar and the pickers, and it is no longer fetched, but every observation is kept. A retirement records
+its reason and time. A rewound read shows a series as live until the day it was retired, and a retirement can be
+undone.
+
+\subsection{The release calendar}
+Whether a series is late, and whether it has stopped, is learned from the series itself
+(\texttt{kaiju/calendar.py}). When at least four arrivals of new reference periods have been seen, the typical gap is
+the median gap between the last 41 arrival dates. Otherwise it is the median gap between the last 40 reference dates.
+A series with fewer than eight observations has no expectation. With $g$ the typical gap and $\sigma$ the median absolute
+deviation of the gaps, a series is
+\begin{itemize}[nosep]
+\item \textbf{overdue} when it is late by more than $\max(2g,\; g+\sigma,\; 14\text{ days})$ (the 14-day floor applies
+only when the expectation falls back on the spacing of reference dates and the series reports more often than weekly;
+a rhythm of arrivals has no floor), and
+\item \textbf{apparently discontinued} when it is late by more than $6g$ \emph{and} by more than 730 days.
+\end{itemize}
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/upkeep.jpg}
+\caption{Upkeep, the release calendar of Section~\ref{sec:store}. Past-due series (late by their own rhythm), series that look discontinued (late by more than $6g$ and two years), and retired series, each with a button to retire or restore. Nothing is deleted.}\label{fig:upkeep}
+\end{figure}
+
+\subsection{Size}
+On 10 December 2026 the store held 26\,GiB (\texttt{docs/paper/store\_stats.py}). The numbers themselves are small: 53\,MiB in \texttt{obs\_rev} and 13\,MiB
+in \texttt{obs\_flat}. The bulk is text: 17\,GiB of filing text and 5.3\,GiB of the text store described in
+Section~\ref{sec:text}. Architecture decision record 0001 expected the store to stay under a gigabyte; that held for
+the numbers and not once documents were added.

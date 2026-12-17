@@ -1,0 +1,106 @@
+\section{The Anomaly Scan}\label{sec:scan}
+
+The home screen answers one question: \emph{what just moved that should not have?} A list of the largest moves across
+some twenty-two thousand series is mostly noise, and testing each one at 5\% would raise over a thousand false alarms a day if the tests were independent. The scan
+therefore ranks only what survives a false-discovery-rate (FDR) control, and says so plainly when nothing does
+(\texttt{kaiju/anomaly.py}, \texttt{kaiju/family.py}).
+
+\subsection{From a series to its changes}
+Forecast archives (the Survey of Professional Forecasters and the Livingston Survey) are left out, because a vintage
+of forecasts is not a time series. Series with fewer than 24 observations are skipped. Each remaining series is read
+as known on the scan date and turned into changes by one shared rule (\texttt{kaiju/transform.py}):
+\begin{itemize}[nosep]
+\item the lag is the seasonal period where there is one (52 weeks, 12 months, 4 quarters) and one period otherwise;
+\item the change is a log change for strictly positive levels, and a level difference when the unit says the values
+are already a percentage, rate, balance, percentage-point change or temperature, or when the window contains a value a logarithm cannot take.
+\end{itemize}
+
+\subsection{Three yardsticks}
+\paragraph{Own history.} Let $x_t$ be the latest change and $h_1,\dots,h_n$ the up to $n=999$ changes before it (at
+least 23 and at least 10 distinct values). With $m=\med(h)$,
+\[
+s=\max\bigl(1.4826\,\MAD(h),\;0.10\,\med|h|\bigr),\qquad z=\frac{x_t-m}{s},
+\]
+with $z$ clipped to $\pm 50$. The evidence is not the normal tail of $z$ but the series' own record:
+\[
+p=\frac{1+\#\{i:\,|h_i-m|\ge|x_t-m|\}}{1+n}.
+\]
+An earlier version used the normal tail and produced $z=-7{,}942$ on a series whose MAD had collapsed to almost zero;
+every such series then cleared FDR. The empirical form cannot claim more than its record shows. Its price is a floor
+of $1/(n+1)$, about $0.001$ at $n=999$, whose consequence Section~\ref{sec:episodes} measures.
+
+\paragraph{Peers.} A measurement published across a cross-section (the same indicator for many countries) is
+compared with its cohort. The cohort needs at least eight members with the same latest date. Each member's own-history
+$z$ is standardised by the cohort's median and MAD; a candidate needs $|z'|\ge1$, and its $p$ is its empirical
+share of the cohort's deviations.
+
+\paragraph{Relationships.} A pair of series that has moved together breaks when it stops doing so. A pair qualifies
+when its correlation is at least $0.45$ in absolute value in both halves of its history, with the same sign and halves
+no more than $0.35$ apart, over at least 120 daily (or 80 weekly, 60 monthly, 28 quarterly, 20 annual) paired
+observations. The recent window is 60 days, 26 weeks, 24 months, 8 quarters or 5 years. A break needs the recent
+correlation to be weaker than the fitted one, and its $p$ is one-sided over at least twelve historical rolling windows.
+
+\subsection{Weighted Benjamini--Hochberg}
+The procedure is Benjamini and Hochberg's \cite{bh95}.
+All three yardsticks enter one pooled family of $m$ tests. Series the release calendar judges discontinued
+(Section~\ref{sec:store}) are left out first. Each test carries the weight of its source's epistemic grade
+$w\in\{1.3, 1.0, 0.7, 0.5, 0.4\}$ (strong to unvalidated; 0.8 when unknown). Following Genovese, Roeder and
+Wasserman (2006) \cite{gen06}, weights are normalised to mean one and
+\[
+p^{w}_i=\min\!\Bigl(1,\;\frac{p_i}{w_i/\bar w}\Bigr).
+\]
+With $p^{w}_{(1)}\le\dots\le p^{w}_{(m)}$, the survivors are the first $k^\ast$, where $k^\ast$ is the largest $k$
+with $p^{w}_{(k)}\le qk/m$ and $q=0.10$. Each survivor reports the adjusted value
+$q_{(k)}=\min_{j\ge k}\,p^{w}_{(j)}\,m/j$, which never exceeds $q$.
+
+When nothing survives, the screen does not go blank and does not invent significance. It shows the largest moves by
+$p^{w}$, marks every one as not significant, and reports zero survivors. The note travels with the result into every
+agent tool.
+
+\subsection{Ranking and the serendipity reserve}
+Survivors are ranked by evidence first and size second: $\bigl(-\log_{10}p^{w},\;|z|\bigr)$. A user may declare
+what they follow (economies, sectors, series); this gives each series a \emph{reach} between zero and one. Reach decides
+which findings fill the screen, never a series' $p$ or its rank, and a fixed 30\% of the screen is reserved for findings
+of low reach (below $0.34$), so personalisation can never hide the unexpected. On a day when nothing clears the
+control, the screen lists the largest moves instead, marked not significant, with the same reserve. Credibility notes on a source (a disputed
+statistic, say) are shown on its tiles and change no number.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/today.jpg}
+\caption{Today, the scan's home screen (10 December 2026). The banner states that nothing cleared the false-discovery bar, so the list on the left is the largest moves, marked not significant. ``How close each question came'' shows each family's best $p$ against the bar it had to pass; ``What the scan could not see'' lists sources too late to be tested.}\label{fig:today}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/series.jpg}
+\caption{A series' case file (here German manufacturing output), opened from any finding. It shows the whole history, the source and how often it revises, whether its recent shape matches an earlier period, and where a move would travel through the input--output shares of Section~\ref{sec:graph}.}\label{fig:series}
+\end{figure}
+
+\subsection{Four further families}
+Four other questions are each tested as a separate family, with their own weighted Benjamini--Hochberg step and
+their own verdict:
+\begin{description}[nosep]
+\item[Consensus] an outturn against the forecast published before the year began. It needs three earlier forecast
+errors of the same series, or twelve pooled across countries.
+\item[Revision] a restatement within the last seven days against at least twelve earlier revisions of the same series.
+\item[Contradiction] two sources measuring the same quantity in the same country (consumer prices, unemployment,
+industrial production, effective exchange rates; monthly) disagreeing more than they usually do, over at least 24
+months of overlap. Pairs where one source republishes the other are excluded.
+\item[Convergence] many series about one entity moving at once: at least eight members, hits at $p\le0.10$ in at least
+two indicator families, compared with at least eight entities of the same type and similar size.
+\end{description}
+A family's verdict is never folded into another's. ``Nothing significant in the series scan'' and ``a revision cleared''
+can both be true on the same day, and the screen and the agent tools report them separately.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fdr_requirement.png}
+\caption{With every $p$ at least $1/1000$ and $q=0.10$, Benjamini--Hochberg can clear the first finding only when
+about $m/100$ series sit at their floor together (the line). Points mark the series tested in the five episodes of
+Section~\ref{sec:episodes} (orange: cleared) and on the live store on 9 December 2026. Weights move the floor of
+$p^w$ (from about 11\% lower for strong sources to nearly three times higher for unvalidated ones), so the line is
+approximate.}
+\label{fig:fdr}
+\end{figure}

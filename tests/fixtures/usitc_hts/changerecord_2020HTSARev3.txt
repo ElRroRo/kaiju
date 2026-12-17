@@ -1,0 +1,40 @@
+                                          CHANGE RECORD (Rev. 3)
+
+  The modifications set forth in this change record reflect updates made to the HTS after Revision 2,
+  published February 6, 2020. The following chapters have been reposted since the posting of Revision 2
+  (not including endnotes or minor nonsubstantive adjustments to the format of any line):
+
+  Chapters 3, 16, 28, 31, 34, 38, 39, 40, 42, 44, 48, 55, 57, 59, 63, 70, 73, 74, 82, 83, 84, 85, 87, 89, 90, 94
+  and 99.
+
+  Notes: For purposes of the HTS Change Record, the terms “added” and “deleted” refer to the insertion
+  or removal of 8‐digit (legal) tariff rate lines or legal notes; the terms “established” or “discontinued”
+  refer to the insertion or removal of 10‐digit (nonlegal) statistical reporting numbers or notes. The term
+  “annotated” refers to the creation of new 10‐digit provisions under a previously unsubdivided rate line;
+  the term “restored” refers to the deletion of all annotations under an existing rate line. The term
+  “modified” may be used with changes in any provision.
+
+
+
+          Item changed                          Nature of change                   Effective date             Source
+US Note 20(e), subch III, ch 99          Modified                              September 24, 2018        Notice
+US Note 20(f), subch III, ch 99          Modified                              September 24, 2018        Notice
+US Note 20(g), subch III, ch 99          Modified                              September 24, 2018        Notice
+US Note 20(i)(6), subch III, ch 99       Modified                              July 6, 2018              Notice
+US Note 20(i)(7), subch III, ch 99       Modified                              July 6, 2018              Notice
+US Note 20(ll)(26), subch III, ch 99     Modified                              September 24, 2018        Notice
+US Note 20(m)(16), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(m)(17), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(m)(18), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(m)(27), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(13), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(14), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(15), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(16), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(17), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(18), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(19), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(20), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(21), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(22), subch III, ch 99      Modified                              July 6, 2018              Notice
+US Note 20(n)(23), subch III, ch 99      Modified                              July 6, 2018              Notice

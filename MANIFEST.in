@@ -1,0 +1,6 @@
+# The source package carries what the wheel's data files are built from (pyproject.toml, [tool.setuptools.data-files])
+graft static
+graft docs/manual
+recursive-include tools *.py
+include LICENSE README.md
+global-exclude *.pyc __pycache__

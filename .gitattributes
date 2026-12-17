@@ -1,0 +1,5 @@
+# Launchers keep their system's line endings in every clone, ZIP download and release archive:
+# cmd.exe misparses some batch files with Unix line endings; sh refuses scripts with Windows ones.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

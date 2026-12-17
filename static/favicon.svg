@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A ranked scan: bars of unequal evidence, one of them flagged. The mark
+       is the product's premise rather than a monogram. -->
+  <rect width="32" height="32" rx="4" fill="#0a0b0d"/>
+  <g fill="#828a95">
+    <rect x="5"  y="18" width="3" height="9" rx="1"/>
+    <rect x="10" y="14" width="3" height="13" rx="1"/>
+    <rect x="20" y="16" width="3" height="11" rx="1"/>
+    <rect x="25" y="21" width="3" height="6" rx="1"/>
+  </g>
+  <rect x="15" y="5" width="3" height="22" rx="1" fill="#4d9dff"/>
+</svg>

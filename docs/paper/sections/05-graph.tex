@@ -1,0 +1,105 @@
+\section{The Entity Graph and Transmission}\label{sec:graph}
+
+Series are about things: economies, sectors, firms, commodities, currencies, shocks. The graph
+(\texttt{kaiju/ontology.py}) holds those things as nodes and what is known about their links as edges, and keeps the
+evidence for each link separate from guesses about it.
+
+\subsection{Nodes, edges and layers}
+On 10 December 2026 the graph held 7,196 nodes: 3,253 sectors, 2,829 indicators, 540 firms, 285 countries, 113
+commodities, 53 regions, 46 currencies, 41 shocks and 36 firm cohorts. It held 166,362 live edges in three
+\emph{layers}:
+\begin{itemize}[nosep]
+\item \textbf{derived} (63,994): computed from a published table, chiefly input--output supply shares;
+\item \textbf{fitted} (101,824): estimated by Kaiju from the data, each carrying a basis string with its method,
+window, sample size and estimation date;
+\item \textbf{asserted} (544): 540 memberships of firms in their industry, from the SEC industry codes as filed, and 4
+links stated by the owner.
+\end{itemize}
+A fourth layer, \emph{suggested}, holds links proposed by agents; it is kept apart and is never evidence. Edges are
+never edited in place. A re-estimate supersedes the old row, which stays in the history (1,919,646 superseded rows on
+that date), so the graph can be read as it stood on any day since it was first built in August 2026.
+
+\subsection{Supply shares from input--output tables}
+Supply edges come from Eurostat's FIGARO inter-country input--output table for 2024. For industries $i$ and $j$, the
+coefficient is the direct share
+\[
+a_{ij}=\frac{z_{ij}}{x_j},
+\]
+the value of $i$'s output used by $j$ per unit of $j$'s output. Kaiju stores only coefficients of at least $0.005$
+over 50 economies, not the tables themselves, and does not invert the matrix: an edge says how much of $j$'s input
+bill comes directly from $i$, never a total multiplier. The 55,217 live supply edges all carry the 2024 basis.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/entities.jpg}
+\caption{Entities, here the United States. The wheel shows whom the economy buys from and sells to, with the basis named above it; the right column lists the measured channels (responses estimated on the entity's series) and the bottom the series attached to the entity and those past due.}\label{fig:entities}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/date-map.jpg}
+\caption{The date page's whole-map view (13 March 2023): where the day's filers sit on the US supply chain. A filled square is an industry with filers that day; arrows are Eurostat FIGARO supply shares, wider for a larger share of the buyer's inputs. Below, each country's largest market move that day.}\label{fig:datemap}
+\end{figure}
+
+\subsection{Measured transmission}
+Fitted edges come from Jord\`a local projections \cite{jorda05}, except 455 exposure links, which are correlations from
+the relationship fits. For a driver $x$ and a response $y$, the response at horizon $h$ is
+the coefficient $\beta_h$ in
+\[
+y_{t+h}=\alpha_h+\beta_h\,x_t+\sum_{\ell=1}^{L}\gamma_{h\ell}\,y_{t-\ell}+\sum_{\ell=1}^{L}\delta_{h\ell}\,x_{t-\ell}+\varepsilon_{t+h},
+\]
+where $x$ and $y$ are the series' changes (Section~\ref{sec:scan}), with Newey--West standard errors \cite{nw87} using $h+1$ lags,
+because overlapping horizons make the residuals serially correlated.
+\begin{itemize}[nosep]
+\item \textbf{Sector to sector} (\texttt{kaiju/projections.py}): 12 monthly horizons, $L=3$ lags plus one augmenting lag,
+at least 120 observations, and a Bonferroni correction over horizons within an edge. Edges are kept at
+Benjamini--Hochberg $q=0.10$.
+\item \textbf{Macro} (\texttt{kaiju/macro.py}): both series of a pair are first residualised on common factors, both
+directions are estimated, and edges are kept under Benjamini--Yekutieli \cite{by01} at $q=0.10$, which allows for dependence between the tests.
+It uses 12 monthly or 26 weekly horizons and at least 120 observations (180 of history).
+\item \textbf{Identified shocks}: the excess bond premium (Gilchrist and Zakraj\v{s}ek, 2012 \cite{gz12}), monetary policy and
+central bank information shocks (Jaroci\'nski and Karadi, 2020 \cite{jk20}), monetary policy surprises (Bauer and Swanson, 2023 \cite{bs23})
+and oil supply news (K\"anzig, 2021 \cite{k21}). Each shock is its own FDR family, and identified shocks are not residualised.
+\end{itemize}
+A live macro basis reads, for example, ``Jorda local projections, M 2008-05-01..2026-10-01, n=222, estimated as of
+2026-12-06''. The refit of 6 December 2026 tested 361 sector pairs (41 kept), 22,410 macro pairs (1,847 kept) and
+70,909 shock responses (1,255 kept). The shock responses cover 41 shock series: the identified shocks above, and
+uncertainty and supply-chain indices (economic policy uncertainty, the GSCPI) tested the same way.
+
+\subsection{Spillover}
+Connectedness follows Diebold and Yilmaz \cite{dy12}: a generalised forecast-error variance decomposition \cite{ps98} at horizon 12 from a
+VAR(2) over at most 150 nodes, estimated with an elastic net ($\ell_1$ ratio $0.5$, $\alpha=0.02$) because the panel is
+wide. Near-duplicate series ($r\ge0.85$) are dropped and no family may exceed a quarter of the panel. The rolling index
+uses 120-month windows every 3 months. The panel is balanced: it keeps only the months in which at least 90\% of its series have a value, so it ends where
+the slowest-published series end (if that leaves too few months, it falls back to 60\%). In the refit of 6 December
+2026 it ran from February 2008 to February 2026 over 139 series: 134 of them had a value for February 2026 but only
+114 for March, against 125 needed, chiefly because the IMF's monthly labour statistics for about twenty economies,
+fetched on 9 December, end in February. It measures forecastability, not causation, and the screen says so. There is
+no significance test on it.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{screens/spillover.jpg}
+\caption{Spillover: the Diebold--Yilmaz connectedness index. The map shows net senders and receivers and the strongest directed links; the matrix gives the share of each family's forecast variance that comes from each other family. The page says that this is forecastability, not proof that one series moves another.}\label{fig:spillover}
+\end{figure}
+
+\subsection{Scenarios and propagation}
+A scenario walks measured edges only (\emph{transmits to}, \emph{responds to}) from a starting node and reports
+\emph{when} each node could plausibly respond, never by how much: multiplying estimated coefficients along a path
+compounds their errors into a number nobody should trust. Propagation over supply edges stops at three hops, at shares
+below $0.01$, or after 60 paths.
+
+\subsection{Nowcasts}
+For each economy with at least four monthly indicators and 96 months of data, a one-factor dynamic factor model with
+mixed frequencies (\texttt{statsmodels} \texttt{DynamicFactorMQ}, factor order 2, AR(1) idiosyncratic errors) gives a
+monthly activity factor. A track record against World Bank annual growth is computed on request.
+No measured nowcast accuracy is claimed in this paper.
+
+\subsection{The weekly refit}
+All fitted edges and the spillover index are re-estimated every Sunday; a run missed while the
+machine was off catches up at the next start. A rewrite in September 2026 cut the refit from 3,731 seconds to 146 seconds:
+about two-thirds of the saving came from replacing statsmodels' regressions with direct algebra
+(\texttt{kaiju/fastols.py}), and one-third from batching the graph writes. The refit of 6 December 2026 took about 75
+seconds of estimation.

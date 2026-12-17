@@ -1,0 +1,1458 @@
+{
+ "_fetched_utc": "2026-09-22T22:09:34",
+ "_note": "real responses, trimmed; see tools/record_fixtures.py",
+ "submissions": {
+  "cik": "0000320193",
+  "name": "Apple Inc.",
+  "formerNames": [
+   {
+    "name": "APPLE INC",
+    "from": "2007-01-10T00:00:00.000Z",
+    "to": "2019-08-05T00:00:00.000Z"
+   },
+   {
+    "name": "APPLE COMPUTER INC",
+    "from": "1994-01-26T00:00:00.000Z",
+    "to": "2007-01-04T00:00:00.000Z"
+   },
+   {
+    "name": "APPLE COMPUTER INC/ FA",
+    "from": "1997-07-28T00:00:00.000Z",
+    "to": "1997-07-28T00:00:00.000Z"
+   }
+  ],
+  "addresses": {
+   "mailing": {
+    "street1": "ONE APPLE PARK WAY",
+    "street2": null,
+    "city": "CUPERTINO",
+    "stateOrCountry": "CA",
+    "zipCode": "95014",
+    "stateOrCountryDescription": "CA",
+    "isForeignLocation": 0,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   },
+   "business": {
+    "street1": "ONE APPLE PARK WAY",
+    "street2": null,
+    "city": "CUPERTINO",
+    "stateOrCountry": "CA",
+    "zipCode": "95014",
+    "stateOrCountryDescription": "CA",
+    "isForeignLocation": null,
+    "foreignStateTerritory": null,
+    "country": null,
+    "countryCode": null
+   }
+  },
+  "stateOfIncorporation": "CA",
+  "lei": null,
+  "ein": "942404110",
+  "tickers": [
+   "AAPL"
+  ],
+  "entityType": "operating"
+ },
+ "gleif_candidates": [
+  {
+   "type": "lei-records",
+   "id": "HWUPKR0MPOU8FGXBT394",
+   "attributes": {
+    "lei": "HWUPKR0MPOU8FGXBT394",
+    "entity": {
+     "legalName": {
+      "name": "Apple Inc.",
+      "language": "en"
+     },
+     "otherNames": [
+      {
+       "name": "Apple Computer, Inc.",
+       "language": "en",
+       "type": "PREVIOUS_LEGAL_NAME"
+      }
+     ],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O C T Corporation System",
+       "330 N. Brand Blvd",
+       "Suite 700"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Glendale",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "91203"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "One Apple Park Way"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Cupertino",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "95014"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "806592",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1977-01-03T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2012-06-06T15:53:00Z",
+     "lastUpdateDate": "2026-03-03T16:34:33Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-03-08T17:27:20Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "806592",
+     "otherValidationAuthorities": []
+    },
+    "bic": [
+     "APLEUS66XXX"
+    ],
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "24937"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/ultimate-parent-reporting-exception"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/direct-children"
+     }
+    },
+    "ultimate-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/ultimate-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/ultimate-children"
+     }
+    },
+    "isins": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/isins"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "2549005SCTNHLTAXCG38",
+   "attributes": {
+    "lei": "2549005SCTNHLTAXCG38",
+    "entity": {
+     "legalName": {
+      "name": "MYFY, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O JACK YANG",
+       "2424 E 26TH ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "VERNON",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "90058"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "2424 E 26TH ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "VERNON",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "90058"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "5245241",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2022-09-13T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-07T11:52:02Z",
+     "lastUpdateDate": "2026-09-07T11:52:02Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-07T11:52:02Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "5245241",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/5245241",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "2020524383"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/2549005SCTNHLTAXCG38"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "98450013DG42FWABFC91",
+   "attributes": {
+    "lei": "98450013DG42FWABFC91",
+    "entity": {
+     "legalName": {
+      "name": "TALNQ INC",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "1032 VIA VENETO"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "SAN RAMON,",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94583"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "2603 Camino Ramon STE 200"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "SAN RAMON,",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94583"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "4673121",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2020-12-17T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-09-03T12:10:55Z",
+     "lastUpdateDate": "2026-09-03T12:10:55Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-09-03T12:10:59Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "4673121",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/4673121",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1906537884"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/98450013DG42FWABFC91"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "254900JFKFV5JTDA7F80",
+   "attributes": {
+    "lei": "254900JFKFV5JTDA7F80",
+    "entity": {
+     "legalName": {
+      "name": "Appeon Inc.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O GKL Corporate/Search, Inc.",
+       "One Capitol Mall",
+       "Suite 350"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Sacramento",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94105"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "425 1st Street",
+       "Unit 1507"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "San Francisco",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "95814"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "4021400",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2017-05-02T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-07-30T15:50:27Z",
+     "lastUpdateDate": "2026-07-30T15:50:27Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-07-30T15:50:27Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "4021400",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/4021400",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1889516575"
+    ],
+    "conformityFlag": "NON_CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900JFKFV5JTDA7F80"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "254900EKDT8QPHOLH459",
+   "attributes": {
+    "lei": "254900EKDT8QPHOLH459",
+    "entity": {
+     "legalName": {
+      "name": "NEDASOFT, INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "c/o Masoud S Tabatabai",
+       "4711 D Street"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Sacramento",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "95819"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "655 University Ave",
+       "Ste 210"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Sacramento",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "95825"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "2325179",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2000-12-29T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-07-08T10:46:33Z",
+     "lastUpdateDate": "2026-07-08T10:46:33Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-07-08T10:46:33Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "2325179",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/2325179",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "2008113896"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900EKDT8QPHOLH459"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "894500N3X3GU36COSP61",
+   "attributes": {
+    "lei": "894500N3X3GU36COSP61",
+    "entity": {
+     "legalName": {
+      "name": "CleanPlay, Inc",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "39 Mesa Street, Suite 210"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "San Francisco",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94403"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "39 Mesa Street, Suite 210"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "San Francisco",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94403"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "B20250344938",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "7CDL",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2024-03-14T22:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-06-08T08:42:23Z",
+     "lastUpdateDate": "2026-09-02T12:52:31Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-06-08T08:42:24Z",
+     "managingLou": "529900F6BNUR3RJ2WH29",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "B20250344938",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/B20250344938",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1949388577"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/894500N3X3GU36COSP61"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "984500EDD46C71FBBQ51",
+   "attributes": {
+    "lei": "984500EDD46C71FBBQ51",
+    "entity": {
+     "legalName": {
+      "name": "MedFuel Inc.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "333 CITY BOULEVARD WEST SUITE 810"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "ORANGE",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "92868"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "333 CITY BOULEVARD WEST SUITE 810"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "ORANGE",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "92868"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "5243629",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2022-09-12T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-03-24T06:49:23Z",
+     "lastUpdateDate": "2026-03-24T06:49:23Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-03-24T06:49:26Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "5243629",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/5243629",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1906538147"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/984500EDD46C71FBBQ51"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "2549006Y7ZEW7MZT6D70",
+   "attributes": {
+    "lei": "2549006Y7ZEW7MZT6D70",
+    "entity": {
+     "legalName": {
+      "name": "IDEAVAULT INC",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O PHILIP HONG",
+       "201 W BROADWAY",
+       "407"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "ANAHEIM",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "92805"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "201 W BROADWAY",
+       "STE 407"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "ANAHEIM",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "92805"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "B20250430896",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2025-12-19T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-01-07T19:12:27Z",
+     "lastUpdateDate": "2026-01-07T19:12:27Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-01-07T19:12:27Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "B20250430896",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/B20250430896",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1977358576"
+    ],
+    "conformityFlag": "NON_CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/2549006Y7ZEW7MZT6D70"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "984500B13A5DWC8B4216",
+   "attributes": {
+    "lei": "984500B13A5DWC8B4216",
+    "entity": {
+     "legalName": {
+      "name": "PPMX, Inc.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "1595 GRANT AVENUE"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o AMANDA GARCIA",
+      "city": "NOVATO",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94945"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "1555 Grant Ave"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o AMANDA GARCIA",
+      "city": "NOVATO",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94945"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "6141923",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2024-03-13T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2026-01-06T10:42:10Z",
+     "lastUpdateDate": "2026-01-06T10:42:10Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-01-06T10:42:13Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "6141923",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/6141923",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1977253450"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/984500B13A5DWC8B4216"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "894500OU49ZG26Q45315",
+   "attributes": {
+    "lei": "894500OU49ZG26Q45315",
+    "entity": {
+     "legalName": {
+      "name": "FOUNDERNEST INC",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "440 N Barranca Ave",
+       "#6979"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Covina",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "91723"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "440 N Barranca Ave",
+       "#6979"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Covina",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "91723"
+     },
+     "registeredAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "registeredAs": "6568880",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2017-10-04T12:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2025-12-04T14:52:44Z",
+     "lastUpdateDate": "2025-12-04T14:52:45Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2026-12-04T14:52:45Z",
+     "managingLou": "529900F6BNUR3RJ2WH29",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000602",
+      "other": null
+     },
+     "validatedAs": "6568880",
+     "otherValidationAuthorities": [
+      {
+       "validatedAt": {
+        "id": "RA000598"
+       },
+       "validatedAs": "4074327"
+      }
+     ]
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/4074327",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "587907541"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/894500OU49ZG26Q45315"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "984500D1FP9BDB50C739",
+   "attributes": {
+    "lei": "984500D1FP9BDB50C739",
+    "entity": {
+     "legalName": {
+      "name": "HEALTHTEK INC.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "20298 MARSHALL ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o Nicholas Murphy III",
+      "city": "CASTRO VALLEY",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94546"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "20298 MARSHALL ST"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": "c/o Nicholas Murphy III",
+      "city": "CASTRO VALLEY",
+      "region": "US-CA",
+      "country": "US",
+      "postalCode": "94546"
+     },
+     "registeredAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "registeredAs": "4815220",
+     "jurisdiction": "US-CA",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "H1UM",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2021-11-29T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2025-12-04T13:07:53Z",
+     "lastUpdateDate": "2025-12-04T13:07:53Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2026-12-04T13:07:55Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000598",
+      "other": null
+     },
+     "validatedAs": "4815220",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": "us_ca/4815220",
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1973150446"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739/ultimate-parent-reporting-exception"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/984500D1FP9BDB50C739"
+   }
+  }
+ ]
+}

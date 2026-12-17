@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Explore</title>
+
+
+<link rel="stylesheet" href="/static/v1/core.css"><link rel="stylesheet" href="/static/wait.css">
+<style>
+#wall { grid-template-columns: 250px minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#wall.max .panel { display: none; } #wall.max .panel.full { display: flex; grid-column: 1 / -1; grid-row: 1 / -1; }
+
+.fac { padding: 8px 12px 12px; }
+.fac h3 { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 12px 0 6px; }
+.fac h3:first-child { margin-top: 2px; }
+.fr { display: grid; grid-template-columns: 1fr 64px 40px; align-items: center; gap: 8px; height: 24px; cursor: pointer; padding: 0 4px; border-radius: 2px; font-size: 12.5px; }
+.fr:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.fr.on { background: color-mix(in oklab, var(--att) 12%, transparent); color: var(--ink); }
+.fr .b { height: 6px; background: var(--panel-2); border-radius: 1px; overflow: hidden; } .fr .b i { display: block; height: 100%; background: var(--ink-2); opacity: .55; }
+.fr.on .b i { background: var(--att); opacity: .85; }
+.fr .n { text-align: right; color: var(--mute); font-size: 11.5px; }
+.search { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--frame); }
+.search input { flex: 1 1 auto; min-width: 0; font: 400 13px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 5px 9px; }
+.search input:focus-visible { outline: 1px solid var(--att); }
+td.grip { width: 18px; color: var(--mute); cursor: grab; text-align: center; user-select: none; }
+tr.pick:hover td.grip { color: var(--att); }
+tr.inchart td { color: var(--ink); } tr.inchart td.grip { color: var(--att); }
+body.dragging, body.dragging * { user-select: none; cursor: grabbing !important; }
+#ghost { position: fixed; z-index: 90; pointer-events: none; background: var(--panel-2); border: 1px solid var(--att); border-radius: var(--r2); padding: 4px 9px; font-size: 12px; color: var(--ink); display: none; max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#p-chart.drop { border-color: var(--att); }
+#chart { height: calc(100% - 0px); display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#chart svg { width: 100%; height: 100%; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--frame); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 2px 4px 2px 8px; max-width: 100%; }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.chip button { font: 600 12px var(--sans); color: var(--mute); background: transparent; border: 0; cursor: pointer; padding: 0 4px; }
+.chip button:hover { color: var(--down); }
+.hint { color: var(--mute); font-size: 12.5px; padding: 16px; line-height: 1.5; }
+</style></head>
+<body>
+<div id="top"></div>
+<main id="wall" class="wall">
+  <section class="panel" id="p-fac"><div class="ph"><h2>Narrow it</h2><span class="sp"></span><button class="act" id="fac-clear">Reset</button></div><div class="pb fac" id="fac"></div></section>
+  <section class="panel" id="p-cat"><div class="ph"><h2>Catalogue</h2><span class="sub" id="cat-sub"></span><span class="sp"></span><button class="act" data-max="p-cat">Expand</button></div>
+    <div class="search"><input id="q" type="search" placeholder="Search titles and codes, e.g. unemployment, DEU, CPIAUCSL" aria-label="Search the catalogue"></div>
+    <div class="pb" id="cat"></div></section>
+  <section class="panel" id="p-chart"><div class="ph"><h2>Side by side</h2><span class="sub" id="chart-sub">rebased to 100 at the first shared date; up to six series</span><span class="sp"></span><button class="act" id="chart-clear" hidden>Clear</button><button class="act" data-max="p-chart">Expand</button></div><div class="pb" id="chart"></div></section>
+</main>
+<div id="ghost"></div>
+<div id="foot"></div>
+<script src="/static/v1/core.js"></script><script src="/static/wait.js"></script><script src="/static/v1/live.js"></script>
+<script>
+boot(["catalog"], () => {
+const CAT = KJ.catalog;
+const S = { q: "", f: { source: new Set(), freq: new Set(), rev: new Set(), age: new Set() }, chart: [] };
+const SLOTS = ["var(--f-series)", "var(--f-revision)", "var(--f-consensus)", "var(--f-contradiction)", "var(--f-convergence)", "var(--up)"];
+$("#top").outerHTML = topbar("Explore", "Explore", `<b>${fmtInt(CAT.length)}</b> live series in the store`);
+$("#foot").outerHTML = footbar("Explore");
+const AS = new Date(KJ.as_of);
+const ageOf = (c) => { const d = (AS - new Date(c.last_ref_date)) / 864e5; return d <= 31 ? "this month" : d <= 92 ? "this quarter" : d <= 366 ? "this year" : "older"; };
+const FREQ = { D: "daily", W: "weekly", M: "monthly", Q: "quarterly", A: "annual" };
+const keyOf = { source: (c) => c.source, freq: (c) => FREQ[c.freq] || c.freq, rev: (c) => (c.revising ? "revises" : "single print"), age: ageOf };
+
+function passes(c, skip) {
+  const q = S.q.toLowerCase();
+  if (q && !(c.title || "").toLowerCase().includes(q) && !(c.source_code || "").toLowerCase().includes(q)) return false;
+  for (const k of Object.keys(S.f)) if (k !== skip && S.f[k].size && !S.f[k].has(keyOf[k](c))) return false;
+  return true;
+}
+function renderFacets() {
+  const groups = [["source", "Source"], ["freq", "How often"], ["age", "Last print"], ["rev", "Revisions"]];
+  $("#fac").innerHTML = groups.map(([k, lab]) => {
+    const cnt = {}; CAT.forEach((c) => { if (passes(c, k)) { const v = keyOf[k](c); cnt[v] = (cnt[v] || 0) + 1; } });
+    const rows = Object.entries(cnt).sort((a, b) => b[1] - a[1]), max = rows[0]?.[1] || 1;
+    return `<h3>${lab}</h3>` + rows.map(([v, n]) => `<div class="fr${S.f[k].has(v) ? " on" : ""}" data-k="${k}" data-v="${esc(v)}"><span>${esc(v)}</span><span class="b"><i style="width:${(100 * n / max).toFixed(0)}%"></i></span><span class="n">${fmtInt(n)}</span></div>`).join("");
+  }).join("");
+}
+function renderCat() {
+  const list = CAT.filter((c) => passes(c)), shown = list.slice(0, 250), inChart = new Set(S.chart);
+  const need = shown.filter((c) => !(String(c.series_id) in KJ.spark)).map((c) => c.series_id);
+  if (need.length) sparks(need, KJ.spark).then(renderCat);
+  $("#cat-sub").textContent = fmtInt(list.length) + " match" + (list.length > 250 ? ", first 250 shown" : "") + "; drag a row onto the chart";
+  if (!CAT.length && ASOF) { $("#cat").innerHTML = `<div class="empty">Kaiju held no series by the end of ${esc(ASOF)}. A rewound catalogue lists only what Kaiju had fetched by then; its store begins in August 2026. Go back to Live to see everything.</div>`; return; }
+  $("#cat").innerHTML = `<table><thead><tr><th></th><th></th><th>Series</th><th>How often</th><th class="num">Last print</th><th class="num">Points</th><th>Source</th></tr></thead><tbody>${shown.map((c) =>
+    `<tr class="pick${inChart.has(c.series_id) ? " inchart" : ""}" data-sid="${c.series_id}"><td class="grip" title="Drag onto the chart, or double-click the row">∷</td><td style="width:70px">${spark(KJ.spark[String(c.series_id)], 64, 18)}</td><td class="t" title="${esc(c.title)}">${esc(c.title)}</td><td class="muted">${esc(FREQ[c.freq] || c.freq)}</td><td class="num">${esc(c.last_ref_date || "")}</td><td class="num">${fmtInt(c.n_obs)}</td><td><code>${esc(c.source)}</code></td></tr>`).join("")}</tbody></table>`;
+}
+function renderChart() {
+  const el = $("#chart"); $("#chart-clear").hidden = !S.chart.length;
+  if (!S.chart.length) { el.innerHTML = `<div class="hint">Drag series here from the catalogue, or double-click a row, to see them on one scale. Each line is rebased to 100 at the first date all of them share.</div>`; return; }
+  // Real dates on the axis (owner, round 3): lines align by date, not by position,
+  // and each is rebased to 100 at the first date every line has.
+  const ser = S.chart.map((sid) => (K4.dated[String(sid)] || []).filter((x) => x[1] != null));
+  const shared = ser.map((s) => s[0]?.[0]).filter(Boolean).sort().pop();
+  const lines = ser.map((s) => { const b = (s.find((x) => x[0] >= shared) || s[0] || [0, 1])[1] || 1; return s.filter((x) => x[0] >= shared).map((x) => [new Date(x[0]), (x[1] / b) * 100]); });
+  const r = el.getBoundingClientRect(), W = Math.max(320, r.width), H = Math.max(200, r.height - 54), pad = { l: 40, r: 12, t: 12, b: 26 };
+  const all = lines.flat();
+  if (!all.length) { el.innerHTML = `<div class="hint">None of these series has an observation in the store yet, so there is nothing to draw. Remove them, or choose series that have history.</div>`; return; }
+  const t0 = Math.min(...all.map((p) => +p[0])), t1 = Math.max(...all.map((p) => +p[0])), lo = Math.min(...all.map((p) => p[1])), hi = Math.max(...all.map((p) => p[1]));
+  const X = (t) => pad.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - pad.l - pad.r), Y = (v) => pad.t + (1 - (v - lo) / (hi - lo || 1)) * (H - pad.t - pad.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  [lo, (lo + hi) / 2, hi].forEach((t) => { s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--frame)"/><text x="${pad.l - 6}" y="${Y(t) + 4}" text-anchor="end" fill="var(--mute)" font-size="10.5">${sgn(t.toFixed(0))}</text>`; });
+  if (lo < 100 && hi > 100) s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--frame-2)"/>`;
+  const span = (t1 - t0) / 864e5, n = Math.max(2, Math.min(7, Math.floor((W - 60) / 90)));
+  for (let k = 0; k < n; k++) { const t = t0 + (k / (n - 1)) * (t1 - t0), d = new Date(t);
+    const lab = span > 730 ? d.toISOString().slice(0, 7) : d.toISOString().slice(0, 10);
+    s += `<line x1="${X(t)}" x2="${X(t)}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--frame-2)"/><text x="${X(t)}" y="${H - 8}" text-anchor="${k === 0 ? "start" : k === n - 1 ? "end" : "middle"}" fill="var(--mute)" font-size="10.5">${lab}</text>`; }
+  lines.forEach((l, i) => { s += `<polyline fill="none" stroke="${SLOTS[i % SLOTS.length]}" stroke-width="1.5" points="${l.map((p) => X(+p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}"/>`; });
+  s += `<text x="${W - pad.r}" y="${pad.t + 10}" text-anchor="end" fill="var(--mute)" font-size="10.5">rebased to 100 at ${esc(shared || "")}</text></svg>`;
+  el.innerHTML = s + `<div class="legend">${S.chart.map((sid, i) => { const c = CAT.find((x) => x.series_id === sid); return `<span class="chip"><span class="dot" style="background:${SLOTS[i % SLOTS.length]}"></span><a href="/series?id=${sid}" title="Open the case file: ${esc(c.title)}" style="color:inherit;text-decoration:none">${esc(c.title)}</a><button data-rm="${sid}" aria-label="Remove ${esc(c.title)}">\u00d7</button></span>`; }).join("")}</div>`;
+}
+async function add(sid) { if (S.chart.includes(sid) || !CAT.some((c) => c.series_id === sid)) return; if (S.chart.length >= 6) { $("#chart-sub").textContent = "the chart holds six series: remove one to add another"; return; } if (!(String(sid) in K4.dated)) await waitWhile("Adding the series to the chart", "Reading its history.", 3, loadDated([sid])); S.chart.push(sid); renderChart(); renderCat(); }
+function all() { renderFacets(); renderCat(); renderChart(); }
+
+// ---- drag a row onto the chart: pointer events, no native drag, no text selection
+let drag = null;
+document.addEventListener("pointerdown", (e) => {
+  const row = e.target.closest("#cat tr.pick"); if (!row || e.button !== 0) return;
+  drag = { sid: +row.dataset.sid, x: e.clientX, y: e.clientY, live: false }; e.preventDefault();
+});
+document.addEventListener("pointermove", (e) => {
+  if (!drag) { const r = e.target.closest("#cat tr.pick"); if (r) { const c = CAT.find((x) => x.series_id === +r.dataset.sid); tip(`<b>${esc(c.title)}</b><br><code>${esc(c.source + "/" + c.source_code)}</code><br>${esc(c.unit || "")}, ${esc(FREQ[c.freq] || c.freq)}, first seen ${esc(c.first_seen)}`, e); } else tip(null); return; }
+  if (!drag.live && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) { drag.live = true; document.body.classList.add("dragging"); const g = $("#ghost"); g.textContent = CAT.find((x) => x.series_id === drag.sid).title; g.style.display = "block"; tip(null); }
+  if (drag.live) { const g = $("#ghost"); g.style.left = e.clientX + 12 + "px"; g.style.top = e.clientY + 10 + "px"; const over = e.target.closest && document.elementFromPoint(e.clientX, e.clientY)?.closest("#p-chart"); $("#p-chart").classList.toggle("drop", !!over); }
+});
+document.addEventListener("pointerup", (e) => {
+  if (!drag) return;
+  const was = drag; drag = null; document.body.classList.remove("dragging"); $("#ghost").style.display = "none"; $("#p-chart").classList.remove("drop");
+  if (was.live && document.elementFromPoint(e.clientX, e.clientY)?.closest("#p-chart")) add(was.sid);
+});
+document.addEventListener("dblclick", (e) => { const r = e.target.closest("#cat tr.pick"); if (r) { add(+r.dataset.sid); window.getSelection()?.removeAllRanges(); } });
+document.addEventListener("click", (e) => {
+  const f = e.target.closest(".fr"); if (f) { const set = S.f[f.dataset.k]; set.has(f.dataset.v) ? set.delete(f.dataset.v) : set.add(f.dataset.v); renderFacets(); renderCat(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { S.chart = S.chart.filter((x) => x !== +rm.dataset.rm); renderChart(); renderCat(); return; }
+  if (e.target.id === "chart-clear") { S.chart = []; renderChart(); renderCat(); return; }
+  if (e.target.id === "fac-clear") { Object.values(S.f).forEach((s) => s.clear()); S.q = ""; $("#q").value = ""; all(); }
+});
+$("#q").addEventListener("input", (e) => { S.q = e.target.value.trim(); renderFacets(); renderCat(); });
+// Expand, as on Today: one panel takes the whole wall; Back restores it.
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-max]"); if (!m) return;
+  const w = $("#wall"), p = $("#" + m.dataset.max), on = !p.classList.contains("full");
+  document.querySelectorAll(".panel").forEach((x) => x.classList.remove("full"));
+  document.querySelectorAll("[data-max]").forEach((b) => (b.textContent = "Expand"));
+  w.classList.toggle("max", on); p.classList.toggle("full", on); m.textContent = on ? "Back" : "Expand";
+  dispatchEvent(new Event("resize"));
+});
+addEventListener("resize", renderChart);
+// open in a working state: Brazil's nominal and real effective exchange rates
+all();
+// ?add=<series id> (from Entities and the other screens) opens with that series on the chart
+if (LQ.get("add")) LQ.get("add").split(",").forEach((x) => add(+x));
+else CAT.filter((c) => /^Brazil - (Nominal|Real) - Broad/.test(c.title)).slice(0, 2).forEach((c) => add(c.series_id));
+});
+</script></body></html>

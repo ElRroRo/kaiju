@@ -1,0 +1,71 @@
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("/static/vendor/fonts/familjen-grotesk-latin-variable.woff2") format("woff2"); }
+@font-face { font-family: "Spline Sans Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("/static/vendor/fonts/spline-sans-mono-latin-500.woff2") format("woff2"); }
+/* Kaiju v1 screens, from the accepted designs. direction: the RoRo signature - an earlier tool's accepted analysis room (Tokyo Night, matte #ff0087), Kaiju Scan round 1 */
+:root {
+  --bg: #16161e; --panel: #1a1b26; --panel-2: #1f2030; --frame: #292e42; --frame-2: #3b4261;
+  --ink: #c0caf5; --ink-2: #a9b1d6; --mute: #7a82ad; --att: #ff0087;
+  --up: #9ece6a; --down: #f7768e; --warn: #e0af68;
+  /* family slots, fixed for life (builder PALETTE order, blue left out of big areas) */
+  --f-series: #e0af68; --f-revision: #bb9af7; --f-consensus: #7dcfff;
+  --f-contradiction: #73daca; --f-convergence: #ff9e64;
+  --sans: "Familjen Grotesk", "Archivo", sans-serif; --code: "Spline Sans Mono", ui-monospace, monospace;
+  --r1: 2px; --r2: 3px; --row: 26px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 13px/1.4 var(--sans); font-variant-numeric: tabular-nums; overflow: hidden; }
+code, .tk { font: 500 11px var(--code); color: var(--ink-2); }
+button { font-family: var(--sans); }
+.top { height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--frame); }
+.top h1 { font-size: 15px; font-weight: 700; margin: 0; letter-spacing: .02em; }
+.top .verdict { max-width: 72ch; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.top .verdict b { color: var(--ink); font-weight: 600; }
+.top .sp { flex: 1 1 auto; }
+.top .asof { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.top .asof b { color: var(--ink); font-weight: 600; }
+.nav { flex: none; display: inline-flex; border: 1px solid var(--frame-2); border-radius: var(--r2); overflow: hidden; }
+.nav button { font: 500 12.5px var(--sans); color: var(--mute); background: transparent; border: 0; padding: 5px 11px; cursor: default; }
+.nav button[aria-selected="true"] { background: var(--frame-2); color: var(--ink); }
+.foot { height: 24px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-top: 1px solid var(--frame); font-size: 11.5px; color: var(--mute); }
+.wall { display: grid; gap: 8px; padding: 8px; height: calc(100% - 44px - 24px); }
+.panel { background: var(--panel); border: 1px solid var(--frame); border-radius: var(--r2); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.ph { height: 32px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--frame); }
+.ph h2 { font-size: 12.5px; font-weight: 600; margin: 0; white-space: nowrap; }
+.ph .sub { color: var(--mute); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ph .sp { flex: 1 1 auto; }
+.ph .act { font: 500 11.5px var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 2px 9px; cursor: pointer; flex: none; }
+.ph .act:hover { color: var(--ink); border-color: var(--att); }
+.pb { flex: 1 1 auto; overflow: auto; min-height: 0; position: relative; }
+.pb::-webkit-scrollbar { width: 8px; height: 8px; } .pb::-webkit-scrollbar-thumb { background: var(--frame-2); border-radius: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--frame-2); border-radius: var(--r2); overflow: hidden; flex: none; }
+.seg button { font: 500 11.5px var(--sans); color: var(--ink-2); background: transparent; border: 0; padding: 2px 9px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--frame-2); color: var(--ink); }
+table { width: 100%; border-collapse: collapse; }
+th { font: 500 11.5px var(--sans); color: var(--mute); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--frame); position: sticky; top: 0; background: var(--panel); z-index: 1; white-space: nowrap; }
+td { padding: 0 8px; height: var(--row); border-bottom: 1px solid color-mix(in oklab, var(--frame) 60%, transparent); white-space: nowrap; }
+td.num, th.num { text-align: right; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+tr.on td { background: color-mix(in oklab, var(--att) 10%, transparent); }
+tr.on td:first-child { box-shadow: inset 2px 0 0 var(--att); }
+.t { overflow: hidden; text-overflow: ellipsis; max-width: 0; width: 100%; }
+.muted { color: var(--mute); }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.tip { position: fixed; z-index: 80; pointer-events: none; background: var(--panel-2); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 6px 9px; font-size: 12px; color: var(--ink-2); max-width: 340px; box-shadow: 0 8px 24px color-mix(in oklab, var(--bg) 70%, transparent); display: none; }
+.tip b { color: var(--ink); font-weight: 600; }
+.case { padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+.case h3 { font-size: 14px; font-weight: 600; margin: 0; line-height: 1.3; }
+.case .why { max-width: 76ch; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; }
+.case dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; font-size: 12px; }
+.case dt { color: var(--mute); } .case dd { margin: 0; color: var(--ink-2); }
+.empty { color: var(--mute); padding: 16px; font-size: 12.5px; }
+.note { font-size: 11.5px; color: var(--mute); }
+svg text { font-family: var(--sans); }
+
+/* live build: the nav is links between real screens, and a screen says when it is still reading */
+.nav a { font: 500 12.5px var(--sans); color: var(--mute); text-decoration: none; padding: 5px 11px; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--frame-2); color: var(--ink); }
+.top .asof a { color: var(--ink-2); margin-left: 6px; }
+.hold { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid var(--frame-2); border-radius: var(--r2); padding: 12px 16px; color: var(--ink-2); max-width: 60ch; z-index: 50; }

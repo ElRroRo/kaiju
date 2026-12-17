@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaiju quarter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The quarter room: the date room's column language (take A, picked by the owner on 4 December 2026) applied to one
+     quarter. Every value comes from /api/quarter: the stored snapshot, plus the industries read when shown. -->
+<link rel="stylesheet" href="/static/date.css"><link rel="stylesheet" href="/static/wait.css">
+<link rel="stylesheet" href="/static/quarter.css"></head>
+<body>
+<header class="top" id="top"></header>
+<main class="wall qwall">
+  <section class="panel" id="q-list"><div class="ph"></div><div class="pb"></div></section>
+  <section class="panel" id="q-time"><div class="ph"></div><div class="pb" style="overflow:hidden"><svg id="tl" role="img" aria-label="The quarter, day by day"></svg><div id="tlt" hidden></div></div><div class="legend"></div></section>
+  <section class="panel" id="q-detail"><div class="ph"><h2>Selected</h2></div><div class="pb"></div></section>
+  <section class="panel" id="q-moves"><div class="ph"><h2>What moved over the quarter</h2><span class="sub"></span></div><div class="pb"></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="/static/wait.js"></script><script src="/static/quarter.js"></script>
+</body></html>

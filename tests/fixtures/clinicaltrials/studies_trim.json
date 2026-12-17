@@ -1,0 +1,311 @@
+{
+ "registered": {
+  "total": 6,
+  "studies": [
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT04308681",
+      "briefTitle": "A Study Measuring the Effectiveness, Safety, and Tolerability of BMS-986278 in Participants With Lung Fibrosis"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2020-03-16"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2025-02-24"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Bristol-Myers Squibb",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "The purpose of this study is to provide an initial evaluation of the effectiveness of BMS-986278 in participants with lung fibrosis, to demonstrate the safety of BMS-986278, and provide information on the drug levels of BMS-986278 in these participants."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Pulmonary Fibrosis"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE2"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT04308395",
+      "briefTitle": "Extension Study of Patidegib Topical Gel, 2% in Subjects With Gorlin Syndrome (Basal Cell Nevus Syndrome)"
+     },
+     "statusModule": {
+      "overallStatus": "TERMINATED",
+      "studyFirstPostDateStruct": {
+       "date": "2020-03-16"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2024-09-24"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Sol-Gel Technologies, Ltd.",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "This is a multicenter, open label extension study evaluating the safety of Patidegib Topical Gel, 2%, applied topically twice daily to the face of adult subjects with Gorlin syndrome."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Basal Cell Nevus Syndrome"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE3"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT04309734",
+      "briefTitle": "Study of AT-777 in Healthy Subjects and AT-777 in Combination With AT-527 in HCV-Infected Subjects"
+     },
+     "statusModule": {
+      "overallStatus": "WITHDRAWN",
+      "studyFirstPostDateStruct": {
+       "date": "2020-03-16"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Atea Pharmaceuticals, Inc.",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "This study has two parts. Part A will assess the safety, tolerability and pharmacokinetics (PK) of AT-777 in healthy subjects. Part B will assess the safety, antiviral activity/efficacy and PK of AT-777 in combination with AT-527 after 8 weeks of treatment in HCV-infected subjects."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Hepatitis C",
+       "Hepatitis C, Chronic",
+       "Chronic Hepatitis C",
+       "Hepatitis C Virus Infection",
+       "HCV Infection"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE1",
+       "PHASE2"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT04308590",
+      "briefTitle": "A Study of the Efficacy and Safety of Relacorilant in Patients With Cortisol-Secreting Adrenal Adenomas"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2020-03-16"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2025-08-03"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Corcept Therapeutics",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "This is a Phase 3, randomized, double-blind, placebo-controlled study to assess the efficacy, and safety of relacorilant to treat hypercortisolism in patients with cortisol-secreting adrenal adenoma or hyperplasia associated with diabetes mellitus/ impaired glucose tolerance (DM/IGT) and/or uncontrolled systolic hypertension (HTN)."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Hypercortisolism"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE3"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "results": {
+  "total": 6,
+  "studies": [
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT02605837",
+      "briefTitle": "A Study in Adolescents and Adults With Eosinophilic Esophagitis (EoE) Measuring Histologic Response and Determine if Reduction in Dysphagia is Achieved"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2015-11-16"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2020-03-16"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Shire",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "A study in adolescents and adults with eosinophilic esophagitis (EoE) to measure the histologic response and determine if any reduction in dysphagia is achieved."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Eosinophilic Esophagitis (EoE)"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE3"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT00525590",
+      "briefTitle": "Exploratory Study, Evaluating the Treatment Effect of Surgery Plus GLIADEL\u00ae Wafer in Patients With Metastatic Brain Cancer"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2007-09-06"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2020-03-16"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Eisai Inc.",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "The purpose of this study is to determine the effect of the surgical intervention and insertion of GLIADEL wafers on the neurocognitive functioning in patients with metastatic brain cancer."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Metastatic Brain Cancer"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE2"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT03198507",
+      "briefTitle": "ERADICATE Hp2 - Treating Helicobacter Pylori With RHB-105 Compared to Active Comparator"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2017-06-26"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2020-03-16"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "RedHill Biopharma Limited",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "The \"test and treat\" strategy for treating dyspeptic patients who are H. pylori positive is rapidly becoming the standard of care. This study will test the effectiveness of RHB-105, a new triple therapy to treat H. pylori infection in dyspeptic patients against an active comparator."
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Helicobacter Pylori Infection",
+       "Dyspepsia"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE3"
+      ]
+     }
+    }
+   },
+   {
+    "protocolSection": {
+     "identificationModule": {
+      "nctId": "NCT02308163",
+      "briefTitle": "A Study to Evaluate Safety and Efficacy of ASP015K in Patients With Rheumatoid Arthritis (RA) Who Had an Inadequate Response to DMARDs"
+     },
+     "statusModule": {
+      "overallStatus": "COMPLETED",
+      "studyFirstPostDateStruct": {
+       "date": "2014-12-04"
+      },
+      "resultsFirstPostDateStruct": {
+       "date": "2020-03-16"
+      }
+     },
+     "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+       "name": "Astellas Pharma Inc",
+       "class": "INDUSTRY"
+      }
+     },
+     "descriptionModule": {
+      "briefSummary": "The objective of this study was to verify the superiority of ASP015K alone or in combination with disease-modifying antirheumatic drugs (DMARDs) over placebo in terms of efficacy in participants with rheumatoid arthritis (RA) who had an inadequate response to DMARDs"
+     },
+     "conditionsModule": {
+      "conditions": [
+       "Rheumatoid Arthritis"
+      ]
+     },
+     "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+       "PHASE3"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

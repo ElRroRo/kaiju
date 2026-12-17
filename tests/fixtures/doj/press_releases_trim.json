@@ -1,0 +1,499 @@
+{
+"metadata": {
+"resultset": {
+"count": 19
+}
+},
+"results": [
+{
+"attachment": [
+{
+"file": {
+"id": "1057246",
+"resource": "file",
+"uuid": "2b91c713-0ae7-4e71-8d77-9459822a0d7e"
+},
+"description": "",
+"display": "1"
+}
+],
+"body": "<p><b>LEXINGTON, Ky. </b><b>\u2013 </b>A Lexington, Kentucky man, Michael Deshawn Glover, 33, was sentenced to 108 months on Thursday, by U.S. District Judge Karen K. Caldwell, for possession with intent to distribute 10 grams or more of a substance containing valerylfentanyl. &nbsp;&nbsp;&nbsp;</p>\n\n<p>",
+"changed": "<time datetime=\"2020-03-16T09:57:06-04:00\">1584367026</time>\n",
+"component": [
+{
+"uuid": "f4eaf2ff-2595-4bee-bcfd-90d9bd09435d",
+"name": "USAO - Kentucky, Eastern"
+}
+],
+"created": "<time datetime=\"2020-03-16T09:56:57-04:00\">1584367017</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "Lexington Man Sentenced to 108 Months for Trafficking Valerylfentanyl",
+"topic": [
+{
+"uuid": "51b9125c-0741-4d24-a339-41f553c87538",
+"name": "Opioids"
+}
+],
+"url": "https://www.justice.gov/usao-edky/pr/lexington-man-sentenced-108-months-trafficking-valerylfentanyl",
+"uuid": "b6c6e19e-53c2-4e7a-9927-d1d72236ec7f"
+},
+{
+"attachment": "",
+"body": "<p>ROCKFORD \u2014 A Rockford man pleaded guilty Friday before U.S. District Judge Philip G. Reinhard to charges of transportation of child pornography via the internet and possession of child pornography.&nbsp;</p>\n\n<p>DONOVAN HEIDENREICH, 25, admitted in a written plea agreement that on Sept. 25, 2017,",
+"changed": "<time datetime=\"2020-03-16T11:11:41-04:00\">1584371501</time>\n",
+"component": [
+{
+"uuid": "dca09ceb-4978-4466-9c30-ce9f5ada2f0a",
+"name": "Federal Bureau of Investigation (FBI)"
+},
+{
+"uuid": "f157cfe4-d5d0-4d1a-89c7-48047a07005f",
+"name": "USAO - Illinois, Northern"
+}
+],
+"created": "<time datetime=\"2020-03-16T11:07:29-04:00\">1584371249</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>Rockford Man Pleads Guilty to Child Pornagraphy Charges</p>\n",
+"title": "Rockford Man Pleads Guilty to Child Pornography Charges ",
+"topic": [
+{
+"uuid": "4fa4c741-0265-444e-a954-076c97457ea1",
+"name": "Cybercrime"
+},
+{
+"uuid": "a898e23f-25bb-4b59-a0db-23aae529cd38",
+"name": "Violent Crime"
+}
+],
+"url": "https://www.justice.gov/usao-ndil/pr/rockford-man-pleads-guilty-child-pornagraphy-charges",
+"uuid": "206d2ae8-b9af-4cb1-9d99-0d3e707ceb94"
+},
+{
+"attachment": "",
+"body": "<p><b>GUILTY PLEA \u2013 ROMELIO RIVERON </b></p>\n\n<p>On March 10, Romelio Riveron, 50, <b>pled guilty to conspiracy to launder money and monetary instruments</b>. Riveron purchased stolen jewelry, gold, and diamonds from individuals who were involved in four major robberies in Bedford, Texas, The Villag",
+"changed": "<time datetime=\"2020-03-17T13:10:53-04:00\">1584465053</time>\n",
+"component": [
+{
+"uuid": "8df05d6d-6610-4258-9c93-cf09539e3683",
+"name": "USAO - Texas, Northern"
+}
+],
+"created": "<time datetime=\"2020-03-16T12:52:17-04:00\">1584377537</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>On March 10, Romelio Riveron, 50, pled guilty to conspiracy to launder money and monetary instruments. Riveron purchased stolen jewelry, gold, and diamonds from individuals who were involved in four major robberies in Bedford, Texas, The Village, Oklahoma, Charlotte, North Carolina, and Houston, Texas.</p>\n",
+"title": "NDTX Round-Up: March 6-12",
+"topic": "",
+"url": "https://www.justice.gov/usao-ndtx/pr/ndtx-round-march-6-12",
+"uuid": "47278cb0-029b-48e4-b469-52041f5e257f"
+},
+{
+"attachment": "",
+"body": "<p><i>NASHVILLE, Tenn. \u2013 March 16, 2020 \u2013 </i>Two illegal aliens have each been sentenced to 10 years in federal prison for possession of firearms in furtherance of drug trafficking crimes, announced U.S. Attorney Don Cochran for the Middle District of Tennessee.&nbsp; Brian Paredes, 22, of San Pedr",
+"changed": "<time datetime=\"2020-03-16T13:05:23-04:00\">1584378323</time>\n",
+"component": [
+{
+"uuid": "ae7c72ba-bf50-4359-9290-5b9c46908ba6",
+"name": "USAO - Tennessee, Middle"
+}
+],
+"created": "<time datetime=\"2020-03-16T13:04:17-04:00\">1584378257</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "Two Illegal Aliens Sentenced To Federal Prison For Firearms Violations",
+"topic": [
+{
+"uuid": "68eea121-fc07-4c11-80e2-587b140b79b1",
+"name": "Drug Trafficking"
+},
+{
+"uuid": "99088e6f-b391-49fb-a07e-9ff953350ded",
+"name": "Immigration"
+}
+],
+"url": "https://www.justice.gov/usao-mdtn/pr/two-illegal-aliens-sentenced-federal-prison-firearms-violations",
+"uuid": "96d44b88-e85f-4460-952c-b7f6e32cdbe6"
+},
+{
+"attachment": "",
+"body": "<p>A man who did not file tax returns for several years in a row pleaded guilty Friday, March 13, 2020, to evading his income taxes, announced Principal Deputy Assistant Attorney General Richard E. Zuckerman of the Justice Department\u2019s Tax Division.</p>\n\n<p>According to court documents and statement",
+"changed": "<time datetime=\"2025-02-05T20:24:41-05:00\">1738805081</time>\n",
+"component": [
+{
+"uuid": "66a0b5f0-dab8-4d8e-9d59-fbaa4a440787",
+"name": "Tax Division"
+}
+],
+"created": "<time datetime=\"2020-03-16T13:12:08-04:00\">1584378728</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "20-319",
+"teaser": "<p>A man who did not file tax returns for several years in a row pleaded guilty Friday, March 13, 2020, to evading his income taxes, announced Principal Deputy Assistant Attorney General Richard E. Zuckerman of the Justice Department\u2019s Tax Division.</p>\n",
+"title": " Serial Non-Filer Pleads Guilty to Tax Evasion",
+"topic": [
+{
+"uuid": "77a2d846-a826-49db-a31a-c5db747e9ad3",
+"name": "Financial Fraud"
+},
+{
+"uuid": "4affbb9a-7e65-46c2-acc4-c22ad80d8561",
+"name": "Tax"
+}
+],
+"url": "https://www.justice.gov/archives/opa/pr/serial-non-filer-pleads-guilty-tax-evasion",
+"uuid": "cdab1db4-8b7b-47f6-ad16-dc3d22d2db6c"
+},
+{
+"attachment": "",
+"body": "<p>John H. Durham, United States Attorney for the District of Connecticut,&nbsp;and David Sundberg\ufeff, Special Agent in Charge of the New Haven Division of the Federal Bureau of Investigation, today announced that ROBERT M. PHELPS, 62, of Torrington, has been charged by federal criminal complaint with",
+"changed": "<time datetime=\"2020-03-16T13:39:42-04:00\">1584380382</time>\n",
+"component": [
+{
+"uuid": "ff874cc1-ca76-4aa4-8013-d253aca40328",
+"name": "USAO - Connecticut"
+}
+],
+"created": "<time datetime=\"2020-03-16T13:25:48-04:00\">1584379548</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "Torrington Man Charged with Threatening to Kill California Congressman",
+"topic": [
+{
+"uuid": "a898e23f-25bb-4b59-a0db-23aae529cd38",
+"name": "Violent Crime"
+}
+],
+"url": "https://www.justice.gov/usao-ct/pr/torrington-man-charged-threatening-kill-california-congressman",
+"uuid": "774ff94c-9d5e-4173-86c8-d63f4c91b6ad"
+},
+{
+"attachment": "",
+"body": "<p>SAN JUAN, P.R. - On March 13, FBI agents arrested Wilson Nieves-Santiago who is facing 27 counts of bank fraud and two counts of money laundering, announced United States Attorney for the District of Puerto Rico, W. Stephen Muldrow.&nbsp;&nbsp;</p>\n\n<p>The indictment alleges that defendant Nieves",
+"changed": "<time datetime=\"2020-03-16T14:26:40-04:00\">1584383200</time>\n",
+"component": [
+{
+"uuid": "0daedbc9-740c-437f-881b-4e602c8e78d7",
+"name": "USAO - Puerto Rico"
+}
+],
+"created": "<time datetime=\"2020-03-16T14:26:09-04:00\">1584383169</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>SAN JUAN, P.R. - On March 13, FBI agents arrested Wilson Nieves-Santiago who is facing 27 counts of bank fraud and two counts of money laundering, announced United States Attorney for the District of Puerto Rico, W. Stephen Muldrow.</p>\n",
+"title": "Individual Indicted And Arrested For Bank Fraud And Money Laundering  ",
+"topic": [
+{
+"uuid": "77a2d846-a826-49db-a31a-c5db747e9ad3",
+"name": "Financial Fraud"
+},
+{
+"uuid": "75e37872-11ad-4299-8469-4254fbc1597e",
+"name": "Elder Justice"
+}
+],
+"url": "https://www.justice.gov/usao-pr/pr/individual-indicted-and-arrested-bank-fraud-and-money-laundering",
+"uuid": "9092796b-907a-4463-a349-c6b4ed2c20e0"
+},
+{
+"attachment": "",
+"body": "<p>PHILADELPHIA \u2013 Last Friday, Philadelphia Police Corporal and SWAT team member, James O\u2019Connor, a proud 23-year veteran of the Department from a family of police officers, was gunned down in the City\u2019s Frankford section while trying to arrest Hassan Elliott, who was wanted for murder.&nbsp; Elliot",
+"changed": "<time datetime=\"2026-01-09T17:35:08-05:00\">1767998108</time>\n",
+"component": [
+{
+"uuid": "6290ca32-97b0-4c9b-b072-26fe2d7544ba",
+"name": "USAO - Pennsylvania, Eastern"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:06:34-04:00\">1584385594</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "Statement of U.S. Attorney William M. McSwain Regarding the Murder of Philadelphia Police Corporal James O\u2019Connor",
+"topic": "",
+"url": "https://www.justice.gov/usao-edpa/pr/statement-us-attorney-william-m-mcswain-regarding-murder-philadelphia-police-corporal",
+"uuid": "d4b5073b-aef3-4a22-b67d-ed97d381bc63"
+},
+{
+"attachment": "",
+"body": "<p>MADISON, WIS. \u2013 Scott C. Blader, United States Attorney for the Western District of Wisconsin, announced that Christopher Kania, 40, Portage, Wisconsin, pleaded guilty on Thursday, March 12, in U.S. District Court in Madison to obtaining oxycodone by use of misrepresentation, fraud, and deception",
+"changed": "<time datetime=\"2020-03-16T15:32:57-04:00\">1584387177</time>\n",
+"component": [
+{
+"uuid": "09a924bc-9cee-4351-b52d-e1c0801de0ce",
+"name": "USAO - Wisconsin, Western"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:32:36-04:00\">1584387156</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "Dentist Pleads Guilty to Oxycodone Diversion",
+"topic": [
+{
+"uuid": "d13d6b86-209f-460e-878e-b4dd44f9435f",
+"name": "Prescription Drugs"
+}
+],
+"url": "https://www.justice.gov/usao-wdwi/pr/dentist-pleads-guilty-oxycodone-diversion",
+"uuid": "d4425de7-01cf-49fa-a37c-7591456658ef"
+},
+{
+"attachment": [
+{
+"file": {
+"id": "1057351",
+"resource": "file",
+"uuid": "ffbc2107-2d70-4a1d-91c7-8ee9087eb634"
+},
+"description": "",
+"display": "1"
+}
+],
+"body": "<p><b>PIKEVILLE, Ky. - </b>A Mayking, Kentucky, man was convicted Friday, by a federal jury sitting in Pikeville, of conspiracy to distribute methamphetamine and firearm offenses.</p>\n\n<p>After 45 minutes of deliberation, following a two-day trial, the jury convicted 64-year-old Danny Collins of tra",
+"changed": "<time datetime=\"2020-03-16T15:33:50-04:00\">1584387230</time>\n",
+"component": [
+{
+"uuid": "f4eaf2ff-2595-4bee-bcfd-90d9bd09435d",
+"name": "USAO - Kentucky, Eastern"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:33:27-04:00\">1584387207</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "",
+"title": " Letcher County Man Convicted of Methamphetamine Trafficking Conspiracy and Firearm Offenses",
+"topic": [
+{
+"uuid": "ef66749a-b1a1-4979-9bad-7f64f14bc118",
+"name": "Project Guardian"
+},
+{
+"uuid": "68fd7404-ffa3-406d-a98c-0a9fd0b95784",
+"name": "Project Safe Neighborhoods"
+}
+],
+"url": "https://www.justice.gov/usao-edky/pr/letcher-county-man-convicted-methamphetamine-trafficking-conspiracy-and-firearm",
+"uuid": "f9ba38e9-50e1-42cd-9776-19286e3844e9"
+},
+{
+"attachment": "",
+"body": "<p>A federal judge found a Quapaw man guilty Monday of sexually abusing a child under 12 years of age in Indian Country, announced U.S. Attorney Trent Shores.</p>\n\n<p>Wilkie Bill Burtrum, 60, was convicted of aggravated sexual abuse of a minor under 12 in Indian Country and with abusive sexual conta",
+"changed": "<time datetime=\"2020-03-16T15:35:49-04:00\">1584387349</time>\n",
+"component": [
+{
+"uuid": "55929f4b-7f27-4550-a43e-46621532d901",
+"name": "USAO - Oklahoma, Northern"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:35:11-04:00\">1584387311</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>TULSA, Okla. \u2013 A federal judge found a Quapaw man guilty Monday of sexually abusing a child under 12 years of age in Indian Country, announced U.S. Attorney Trent Shores.</p>\n",
+"title": "Quapaw Man Convicted of Sexually Abusing a Child Under 12",
+"topic": [
+{
+"uuid": "c99924c1-10c0-48c8-94b6-191166edda32",
+"name": "Indian Country Law and Justice"
+},
+{
+"uuid": "24d5ff01-2591-4b4a-9d78-66db50247093",
+"name": "Project Safe Childhood"
+}
+],
+"url": "https://www.justice.gov/usao-ndok/pr/quapaw-man-convicted-sexually-abusing-child-under-12",
+"uuid": "b8818614-69bd-4180-bd04-9ff4b88919c2"
+},
+{
+"attachment": "",
+"body": "<p>BOSTON&nbsp;\u2013&nbsp;Four individuals were arrested today on charges that they distributed large quantities of fentanyl throughout southeastern Massachusetts.</p>\n\n<p>Filomeno Monteiro, 30, of Brockton; Christina Collins, 18, of Brockton; Eric Marques, 29, of Brockton; and Chayia Chan, 28, of Lynn,",
+"changed": "<time datetime=\"2021-01-11T12:30:06-05:00\">1610386206</time>\n",
+"component": [
+{
+"uuid": "8842e83c-ddc2-4710-b819-99ad3473b01a",
+"name": "USAO - Massachusetts"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:43:45-04:00\">1584387825</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>BOSTON \u2013 Four individuals were arrested today on charges that they distributed large quantities of fentanyl throughout southeastern Massachusetts.</p>\n",
+"title": "Four Charged with Fentanyl Trafficking and Gun Sales",
+"topic": [
+{
+"uuid": "68eea121-fc07-4c11-80e2-587b140b79b1",
+"name": "Drug Trafficking"
+},
+{
+"uuid": "fefd28ee-ccc0-4f66-a585-8a61b66ed5c8",
+"name": "Firearms Offenses"
+}
+],
+"url": "https://www.justice.gov/usao-ma/pr/four-charged-fentanyl-trafficking-and-gun-sales",
+"uuid": "316afa0a-053a-4073-a5ae-ea1631d574d1"
+},
+{
+"attachment": "",
+"body": "<p>MARTINSBURG, WEST VIRGINIA \u2013 Brandy Netz, of Martinsburg, West Virginia, was sentenced today to 151 months incarceration for her role in a cocaine, heroin, and fentanyl distribution operation, U.S. Attorney Bill Powell announced.</p>\n\n<p>Netz, age 35, pled guilty to one count of \u201cAiding and Abett",
+"changed": "<time datetime=\"2020-03-17T12:56:41-04:00\">1584464201</time>\n",
+"component": [
+{
+"uuid": "b2a654da-3abd-4317-aec0-c05c193094cf",
+"name": "USAO - West Virginia, Northern"
+}
+],
+"created": "<time datetime=\"2020-03-16T15:58:53-04:00\">1584388733</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>Brandy Netz, of Martinsburg, West Virginia, was sentenced today to 151 months incarceration for her role in a cocaine, heroin, and fentanyl distribution operation, U.S. Attorney Bill Powell announced. Netz, age 35, pled guilty to one count of \u201cAiding and Abetting Possession with Intent to Distribute Cocaine Hydrochloride\u201d in September 2019.</p>\n",
+"title": "Berkeley County woman sentenced to more than 12 years for role in cocaine, heroin, and fentanyl distribution operation",
+"topic": [
+{
+"uuid": "68eea121-fc07-4c11-80e2-587b140b79b1",
+"name": "Drug Trafficking"
+},
+{
+"uuid": "51b9125c-0741-4d24-a339-41f553c87538",
+"name": "Opioids"
+}
+],
+"url": "https://www.justice.gov/usao-ndwv/pr/berkeley-county-woman-sentenced-more-12-years-role-cocaine-heroin-and-fentanyl",
+"uuid": "560ce0a4-2678-4450-b312-c6aad7d2849a"
+},
+{
+"attachment": "",
+"body": "<p>MARTINSBURG, WEST VIRGINIA \u2013 Steven L. Silverman, of Thurmont, Maryland, was sentenced today to 46 months incarceration for bank robbery, U.S. Attorney Bill Powell announced.</p>\n\n<p>Silverman, age 50, pled guilty to one count of \u201cBank Robbery\u201d in November 2019. Silverman admitted to robbing the ",
+"changed": "<time datetime=\"2020-03-16T16:01:48-04:00\">1584388908</time>\n",
+"component": [
+{
+"uuid": "b2a654da-3abd-4317-aec0-c05c193094cf",
+"name": "USAO - West Virginia, Northern"
+}
+],
+"created": "<time datetime=\"2020-03-16T16:01:42-04:00\">1584388902</time>\n",
+"date": "1584360000",
+"image": "",
+"number": "",
+"teaser": "<p>Steven L. Silverman, of Thurmont, Maryland, was sentenced today to 46 months incarceration for bank robbery, U.S. Attorney Bill Powell announced. Silverman, age 50, pled guilty to one count of \u201cBank Robbery\u201d in November 2019.</p>\n",
+"title": "Maryland man sentenced for bank robbery",
+"topic": "",
+"url": "https://www.justice.gov/usao-ndwv/pr/maryland-man-sentenced-bank-robbery",
+"uuid": "d6abc675-8424-4dbd-887f-93dfcab4e72c"
+},
+{
+"attachment": "",
+"body": "<p>  \"Judge Bell\u2019s long record of public service, especially his efforts to enact FISA and champion civil rights, exemplified his dedication, integrity, and fearless pursuit of justice. He was not only an outstanding Attorney General, but also a true gentleman. The Justice Department mourns his pass",
+"changed": "<time datetime=\"2025-02-05T12:37:10-05:00\">1738777030</time>\n",
+"component": [
+{
+"uuid": "e99b9547-7d65-42c6-9404-68fab0db9543",
+"name": "Office of the Attorney General"
+}
+],
+"created": "<time datetime=\"2009-01-05T14:20:07-05:00\">1231183207</time>\n",
+"date": "1231156800",
+"image": "",
+"number": "09-001",
+"teaser": "\"Judge Bell\u0092s long record of public service, especially his efforts to enact FISA and champion civil rights, exemplified his dedication, integrity, and fearless pursuit of justice. He was not only an outstanding Attorney General, but also a true gentleman. The Justice Department mourns his passing.\"",
+"title": "Statement of Attorney General Michael B. Mukasey on the Death of Former Attorney General Griffin Bell",
+"topic": "",
+"url": "https://www.justice.gov/archives/opa/pr/statement-attorney-general-michael-b-mukasey-death-former-attorney-general-griffin-bell",
+"uuid": "507fae43-85e6-45f6-aed3-94da8447f676"
+},
+{
+"attachment": "",
+"body": "<p>  WASHINGTON   \u2013 John B. Sawyer, a former trooper with the South Carolina Highway Patrol, pleaded guilty today in federal court in Charleston, S.C., to using excessive force during an arrest.</p>    <p>  During his plea, Sawyer acknowledged that he abused his authority as a law enforcement office",
+"changed": "<time datetime=\"2025-02-05T12:19:52-05:00\">1738775992</time>\n",
+"component": [
+{
+"uuid": "da7df438-b3e4-4b73-9250-9974ae754efc",
+"name": "Civil Rights Division"
+}
+],
+"created": "<time datetime=\"2009-01-05T16:50:50-05:00\">1231192250</time>\n",
+"date": "1231156800",
+"image": "",
+"number": "08-002",
+"teaser": "John B. Sawyer, a former trooper with the South Carolina Highway Patrol, pleaded guilty today in federal court in Charleston, S.C., to using excessive force during an arrest.",
+"title": "Former South Carolina Highway Patrol Trooper Pleads Guilty to Civil Rights Violation",
+"topic": "",
+"url": "https://www.justice.gov/archives/opa/pr/former-south-carolina-highway-patrol-trooper-pleads-guilty-civil-rights-violation",
+"uuid": "f5304777-60c9-49b2-9f02-db5176fef320"
+},
+{
+"attachment": "",
+"body": "<p>WASHINGTON - The Department of Justice today announced that it has entered into a settlement agreement with private plaintiffs and the Pickens County, Ala., Board of Education that requires the board to institute a series of educational reforms designed to eliminate the remaining vestiges of its ",
+"changed": "<time datetime=\"2025-02-05T14:57:28-05:00\">1738785448</time>\n",
+"component": [
+{
+"uuid": "da7df438-b3e4-4b73-9250-9974ae754efc",
+"name": "Civil Rights Division"
+},
+{
+"uuid": "781c38e6-513e-4ab2-9590-0ff78dc743a5",
+"name": "Civil Rights - Educational Opportunities Section"
+}
+],
+"created": "<time datetime=\"2011-08-08T16:30:25-04:00\">1312835425</time>\n",
+"date": "1312804800",
+"image": "",
+"number": "11-1025",
+"teaser": "<p>The Department of Justice today announced that it has entered into a settlement agreement with private plaintiffs and the Pickens County, Ala., Board of Education that requires the board to institute a series of educational reforms designed to eliminate the remaining vestiges of its formerly segregated school system.</p>\n",
+"title": "Justice Department Reaches Settlement with Pickens County, Ala., Board of Education to Eliminate Racial Disparities",
+"topic": "",
+"url": "https://www.justice.gov/archives/opa/pr/justice-department-reaches-settlement-pickens-county-ala-board-education-eliminate-racial",
+"uuid": "6a650d77-3335-48d1-9854-b8fb9e8bf0dc"
+},
+{
+"attachment": "",
+"body": "<div class=\"WordSection1\">    <p>  <strong>    &nbsp;</strong></p>    <p>      WASHINGTON \u2013 The United States has intervened and filed a complaint in a whistleblower suit pending under the False Claims Act against Education Management Corp. (EDMC) and several affiliated entities, the Justice Departm",
+"changed": "<time datetime=\"2025-02-05T13:47:10-05:00\">1738781230</time>\n",
+"component": [
+{
+"uuid": "dbbe4f45-4e70-4db6-88ec-c35012cac37d",
+"name": "Civil Division"
+}
+],
+"created": "<time datetime=\"2011-08-08T18:23:14-04:00\">1312842194</time>\n",
+"date": "1312804800",
+"image": "",
+"number": "11-1026",
+"teaser": "The United States has intervened and filed a complaint in a whistleblower suit pending under the False Claims Act against Education Management Corp. (EDMC) and several affiliated entities.",
+"title": "U.S. Files Complaint Against Education Management Corp. Alleging False Claims Act Violations",
+"topic": "",
+"url": "https://www.justice.gov/archives/opa/pr/us-files-complaint-against-education-management-corp-alleging-false-claims-act-violations",
+"uuid": "9abdb3df-932f-42bf-94bc-8a266843635f"
+},
+{
+"attachment": "",
+"body": "<div class=\"presscontenttext\">  \t\t\t\t \t\t\t\t<div> \t\t\t\t  <p>Es un honor para m\u00ed acompa\u00f1arlos. Y agradezco la oportunidad de prestar homenaje al coraje y las contribuciones extraordinarios que definieron, y distinguieron, la vida del Agente Especial Jaime Zapata.</p> \t\t\t\t  <p>El Agente Zapata fue un homb",
+"changed": "<time datetime=\"2014-11-06T21:59:40-05:00\">1415329180</time>\n",
+"component": "",
+"created": "<time datetime=\"2014-11-06T21:59:40-05:00\">1415329180</time>\n",
+"date": "",
+"image": "",
+"number": "",
+"teaser": "",
+"title": "<br />\n  <br />\n    El Secretario de Justicia de los Estados Unidos Eric Holder habla en el servicio conmemorativo en homenaje al Agente Especial del Servicio de Inmigraci\u00f3n y Control de Aduanas Jaime J. Zapata<br />\n  <br />\n  ",
+"topic": "",
+"url": "https://www.justice.gov/es/espanol/pr/el-secretario-de-justicia-de-los-estados-unidos-eric-holder-habla-en-el-servicio",
+"uuid": "c10e3b2f-8541-4dcf-b997-10b450c6ddf4"
+}
+]
+}

@@ -1,0 +1,474 @@
+{
+ "_fetched_utc": "2026-10-08T11:32:35",
+ "_note": "real responses, trimmed; see tools/record_fixtures.py lei_v2",
+ "submissions": {
+  "cik": "0001046179",
+  "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+  "formerNames": [],
+  "addresses": {
+   "mailing": {
+    "street1": "NO. 8, LI-HSIN ROAD 6",
+    "street2": "HSINCHU SCIENCE PARK",
+    "city": "HSINCHU",
+    "stateOrCountry": null,
+    "zipCode": null,
+    "stateOrCountryDescription": null,
+    "isForeignLocation": 1,
+    "foreignStateTerritory": null,
+    "country": "Taiwan",
+    "countryCode": "F5"
+   },
+   "business": {
+    "street1": "NO. 8, LI-HSIN ROAD 6",
+    "street2": "HSINCHU SCIENCE PARK",
+    "city": "HSINCHU",
+    "stateOrCountry": null,
+    "zipCode": null,
+    "stateOrCountryDescription": null,
+    "isForeignLocation": 1,
+    "foreignStateTerritory": null,
+    "country": "Taiwan",
+    "countryCode": "F5"
+   }
+  },
+  "stateOfIncorporation": "",
+  "lei": null,
+  "ein": "000000000",
+  "tickers": [
+   "TSM",
+   "TSMWF"
+  ],
+  "entityType": "other"
+ },
+ "gleif_candidates": [
+  {
+   "type": "lei-records",
+   "id": "254900W3W3WO39B4YU53",
+   "attributes": {
+    "lei": "254900W3W3WO39B4YU53",
+    "entity": {
+     "legalName": {
+      "name": "Taiwan Semiconductor Manufacturing Co. Ltd. ADRhedged(TM)",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O CAPITOL SERVICES, INC.",
+       "108 LAKELAND AVE."
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "DOVER",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19901"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O Precidian Funds LLC",
+       "350 Main Street",
+       "Suite 9"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Bedminster",
+      "region": "US-NJ",
+      "country": "US",
+      "postalCode": "07921"
+     },
+     "registeredAt": {
+      "id": "RA000665",
+      "other": null
+     },
+     "registeredAs": "S000089653",
+     "jurisdiction": "US",
+     "category": "FUND",
+     "legalForm": {
+      "id": "8888",
+      "other": "Sub Fund"
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2025-01-14T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2025-02-26T20:01:32Z",
+     "lastUpdateDate": "2026-01-28T06:35:54Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-02-26T20:01:32Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000665",
+      "other": null
+     },
+     "validatedAs": "S000089653",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1932195052"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/ultimate-parent-reporting-exception"
+     }
+    },
+    "fund-manager": {
+     "links": {
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/fund-manager",
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/fund-manager-relationship"
+     }
+    },
+    "umbrella-fund": {
+     "links": {
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/umbrella-fund",
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/umbrella-fund-relationship"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "254900W3W3WO39B4YU53",
+   "attributes": {
+    "lei": "254900W3W3WO39B4YU53",
+    "entity": {
+     "legalName": {
+      "name": "Taiwan Semiconductor Manufacturing Co. Ltd. ADRhedged(TM)",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O CAPITOL SERVICES, INC.",
+       "108 LAKELAND AVE."
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "DOVER",
+      "region": "US-DE",
+      "country": "US",
+      "postalCode": "19901"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "C/O Precidian Funds LLC",
+       "350 Main Street",
+       "Suite 9"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Bedminster",
+      "region": "US-NJ",
+      "country": "US",
+      "postalCode": "07921"
+     },
+     "registeredAt": {
+      "id": "RA000665",
+      "other": null
+     },
+     "registeredAs": "S000089653",
+     "jurisdiction": "US",
+     "category": "FUND",
+     "legalForm": {
+      "id": "8888",
+      "other": "Sub Fund"
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "2025-01-14T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2025-02-26T20:01:32Z",
+     "lastUpdateDate": "2026-01-28T06:35:54Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-02-26T20:01:32Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000665",
+      "other": null
+     },
+     "validatedAs": "S000089653",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "1932195052"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/ultimate-parent-reporting-exception"
+     }
+    },
+    "fund-manager": {
+     "links": {
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/fund-manager",
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/fund-manager-relationship"
+     }
+    },
+    "umbrella-fund": {
+     "links": {
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/umbrella-fund",
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53/umbrella-fund-relationship"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/254900W3W3WO39B4YU53"
+   }
+  }
+ ],
+ "wikidata_corroboration": {
+  "549300KB6NK5SBD14S87": "Q713418"
+ },
+ "gleif_by_lei": [
+  {
+   "type": "lei-records",
+   "id": "549300KB6NK5SBD14S87",
+   "attributes": {
+    "lei": "549300KB6NK5SBD14S87",
+    "entity": {
+     "legalName": {
+      "name": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+      "language": "zh"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [
+      {
+       "name": "Taiwan Semiconductor Manufacturing Company Limited",
+       "language": "zh",
+       "type": "PREFERRED_ASCII_TRANSLITERATED_LEGAL_NAME"
+      }
+     ],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "No. 8",
+       "Lixing 6th Road"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Hsinchu",
+      "region": null,
+      "country": "TW",
+      "postalCode": "300096"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "No. 8",
+       "Lixing 6th Road"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Hsinchu",
+      "region": null,
+      "country": "TW",
+      "postalCode": "300096"
+     },
+     "registeredAt": {
+      "id": "RA000551",
+      "other": null
+     },
+     "registeredAs": "22099131",
+     "jurisdiction": "TW",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "TD8P",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1987-02-21T00:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2017-12-22T15:34:00Z",
+     "lastUpdateDate": "2025-12-15T17:58:43Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2026-12-19T13:09:21Z",
+     "managingLou": "5493001KJTIIGC8Y1R12",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000551",
+      "other": null
+     },
+     "validatedAs": "22099131",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": "QTW1X4YKY8",
+    "gem": null,
+    "spglobal": [
+     "380075"
+    ],
+    "conformityFlag": "CONFORMING"
+   },
+   "relationships": {
+    "managing-lou": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/managing-lou"
+     }
+    },
+    "lei-issuer": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/lei-issuer"
+     }
+    },
+    "field-modifications": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/field-modifications"
+     }
+    },
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-parent-reporting-exception"
+     }
+    },
+    "direct-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-children"
+     }
+    },
+    "ultimate-children": {
+     "links": {
+      "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-child-relationships",
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-children"
+     }
+    },
+    "isins": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/isins"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87"
+   }
+  }
+ ]
+}
